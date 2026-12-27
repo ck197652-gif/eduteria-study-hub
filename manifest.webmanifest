@@ -1,0 +1,23 @@
+{
+  "name": "Edu Teria Study",
+  "short_name": "Edu Teria",
+  "description": "Watch all 153 Edu Teria 5000 & 7500 MCQ classes with side-by-side notes and planner.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0B0C0F",
+  "theme_color": "#0B0C0F",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
