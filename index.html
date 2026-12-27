@@ -1,0 +1,2739 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cobalt" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="Edu Teria 5000 & 7500 MCQ Course Study Hub by Jagdev Sir — Material 3 Expressive UI with side-by-side notes, timestamps, progress tracking, and tactile haptics." />
+  <title>Edu Teria Study Hub — Complete MCQ Course</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%231F57D6'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='white'%3EET%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       MATERIAL 3 EXPRESSIVE — DYNAMIC TONAL COLOR SCHEMES
+       ===================================================================== */
+    :root {
+      --font-display: "Outfit", "Inter", system-ui, -apple-system, sans-serif;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      /* Expressive Spring Curves */
+      --spring-spatial: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --spring-fast: cubic-bezier(0.2, 1.35, 0.35, 1);
+      --ease-effects: cubic-bezier(0.2, 0, 0, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* Expressive Radii */
+      --r-xs: 10px;
+      --r-sm: 14px;
+      --r-md: 18px;
+      --r-lg: 24px;
+      --r-xl: 28px;
+      --r-2xl: 34px;
+      --r-pill: 9999px;
+
+      /* Default Light Neutrals */
+      --scrim: rgba(15, 23, 42, 0.44);
+      --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
+      --shadow-2: 0 4px 14px rgba(15, 23, 42, 0.08), 0 14px 34px rgba(15, 23, 42, 0.06);
+      --shadow-fab: 0 6px 20px -4px color-mix(in srgb, var(--primary) 42%, transparent);
+    }
+
+    /* Seed: Cobalt (Default Light) */
+    [data-theme="cobalt"][data-mode="light"] {
+      --primary: #1F57D6;
+      --on-primary: #FFFFFF;
+      --primary-container: #DCE6FF;
+      --on-primary-container: #001B5E;
+      --secondary: #485E88;
+      --secondary-container: #E2EAF8;
+      --on-secondary-container: #132A52;
+      --tertiary: #D6456B;
+      --on-tertiary: #FFFFFF;
+      --tertiary-container: #FFE0E7;
+      --on-tertiary-container: #5C0823;
+      --success: #0F8A5F;
+      --success-container: #D3F5E7;
+      --on-success-container: #003824;
+      --warning: #B86B00;
+      --warning-container: #FFECCB;
+      --error: #BA1A1A;
+      --error-container: #FFDAD6;
+      --surface: #F4F6FC;
+      --surface-dim: #E6EBF6;
+      --surface-lowest: #FFFFFF;
+      --surface-low: #EEF2FA;
+      --surface-container: #E9EEF8;
+      --surface-high: #E0E7F4;
+      --surface-highest: #D6DFEF;
+      --on-surface: #141B2D;
+      --on-surface-variant: #4D5871;
+      --outline: #79849E;
+      --outline-variant: #CFD8EA;
+    }
+    [data-theme="cobalt"][data-mode="dark"] {
+      --primary: #A9C2FF;
+      --on-primary: #002C80;
+      --primary-container: #0E3EA8;
+      --on-primary-container: #DCE6FF;
+      --secondary: #B4C7EB;
+      --secondary-container: #2A3956;
+      --on-secondary-container: #DBE6FA;
+      --tertiary: #FFB1C2;
+      --on-tertiary: #650628;
+      --tertiary-container: #8B1C40;
+      --on-tertiary-container: #FFE0E7;
+      --success: #6EE3B3;
+      --success-container: #0D4B34;
+      --on-success-container: #D3F5E7;
+      --warning: #FFCC7A;
+      --warning-container: #543300;
+      --error: #FFB4AB;
+      --error-container: #93000A;
+      --surface: #0D111A;
+      --surface-dim: #090C13;
+      --surface-lowest: #070A10;
+      --surface-low: #131926;
+      --surface-container: #182030;
+      --surface-high: #1F293C;
+      --surface-highest: #28344B;
+      --on-surface: #E5EBF7;
+      --on-surface-variant: #A8B4CD;
+      --outline: #6B7792;
+      --outline-variant: #2D384F;
+    }
+
+    /* Seed: Emerald */
+    [data-theme="emerald"][data-mode="light"] {
+      --primary: #0A7A59;
+      --on-primary: #FFFFFF;
+      --primary-container: #C5F5E1;
+      --on-primary-container: #002A1D;
+      --secondary: #3D6557;
+      --secondary-container: #DCEEE6;
+      --on-secondary-container: #113428;
+      --tertiary: #C4631A;
+      --on-tertiary: #FFFFFF;
+      --tertiary-container: #FFE3CE;
+      --on-tertiary-container: #471D00;
+      --success: #0F8A5F;
+      --success-container: #C5F5E1;
+      --on-success-container: #002A1D;
+      --warning: #B86B00;
+      --warning-container: #FFECCB;
+      --error: #BA1A1A;
+      --error-container: #FFDAD6;
+      --surface: #F2F8F5;
+      --surface-dim: #E3EEE8;
+      --surface-lowest: #FFFFFF;
+      --surface-low: #ECF4F0;
+      --surface-container: #E4EFE9;
+      --surface-high: #DCE9E2;
+      --surface-highest: #D1E1D8;
+      --on-surface: #12201B;
+      --on-surface-variant: #465B53;
+      --outline: #70867D;
+      --outline-variant: #C7D9D1;
+    }
+    [data-theme="emerald"][data-mode="dark"] {
+      --primary: #7CE4BD;
+      --on-primary: #003827;
+      --primary-container: #005B3F;
+      --on-primary-container: #C5F5E1;
+      --secondary: #A9CEC0;
+      --secondary-container: #243F35;
+      --on-secondary-container: #D3ECE2;
+      --tertiary: #FFB785;
+      --on-tertiary: #522300;
+      --tertiary-container: #7C3804;
+      --on-tertiary-container: #FFE3CE;
+      --success: #7CE4BD;
+      --success-container: #0C4B35;
+      --on-success-container: #C5F5E1;
+      --warning: #FFCC7A;
+      --warning-container: #543300;
+      --error: #FFB4AB;
+      --error-container: #93000A;
+      --surface: #0C1411;
+      --surface-dim: #080E0C;
+      --surface-lowest: #060A09;
+      --surface-low: #121D19;
+      --surface-container: #172520;
+      --surface-high: #1E3029;
+      --surface-highest: #273B33;
+      --on-surface: #E1EFE9;
+      --on-surface-variant: #9EB9AE;
+      --outline: #617C72;
+      --outline-variant: #2A3F37;
+    }
+
+    /* Seed: Terracotta */
+    [data-theme="terracotta"][data-mode="light"] {
+      --primary: #C24927;
+      --on-primary: #FFFFFF;
+      --primary-container: #FFE0D5;
+      --on-primary-container: #491200;
+      --secondary: #755449;
+      --secondary-container: #F5E1DA;
+      --on-secondary-container: #311B13;
+      --tertiary: #0F7682;
+      --on-tertiary: #FFFFFF;
+      --tertiary-container: #CCF1F6;
+      --on-tertiary-container: #002F35;
+      --success: #168058;
+      --success-container: #D2F4E5;
+      --on-success-container: #00311F;
+      --warning: #B56900;
+      --warning-container: #FFEBC8;
+      --error: #BA1A1A;
+      --error-container: #FFDAD6;
+      --surface: #FCF6F3;
+      --surface-dim: #F2E6E0;
+      --surface-lowest: #FFFFFF;
+      --surface-low: #F8EFEA;
+      --surface-container: #F3E8E2;
+      --surface-high: #ECE0D9;
+      --surface-highest: #E4D5CD;
+      --on-surface: #231814;
+      --on-surface-variant: #614E46;
+      --outline: #8D766D;
+      --outline-variant: #DFCEC6;
+    }
+    [data-theme="terracotta"][data-mode="dark"] {
+      --primary: #FFB49E;
+      --on-primary: #5D1905;
+      --primary-container: #8F2C0E;
+      --on-primary-container: #FFE0D5;
+      --secondary: #E0BFB3;
+      --secondary-container: #4A332A;
+      --on-secondary-container: #F8E2DA;
+      --tertiary: #84DAE6;
+      --on-tertiary: #00363D;
+      --tertiary-container: #00545E;
+      --on-tertiary-container: #CCF1F6;
+      --success: #71E0B3;
+      --success-container: #0B4A32;
+      --on-success-container: #D2F4E5;
+      --warning: #FFCC7A;
+      --warning-container: #543300;
+      --error: #FFB4AB;
+      --error-container: #93000A;
+      --surface: #17100D;
+      --surface-dim: #110B09;
+      --surface-lowest: #0D0807;
+      --surface-low: #1F1612;
+      --surface-container: #271C17;
+      --surface-high: #31231E;
+      --surface-highest: #3C2C25;
+      --on-surface: #F3E6E0;
+      --on-surface-variant: #C4ADA4;
+      --outline: #836C62;
+      --outline-variant: #44332C;
+    }
+
+    /* Seed: Berry */
+    [data-theme="berry"][data-mode="light"] {
+      --primary: #B82568;
+      --on-primary: #FFFFFF;
+      --primary-container: #FFD9E7;
+      --on-primary-container: #4B0024;
+      --secondary: #754E60;
+      --secondary-container: #F7DFE9;
+      --on-secondary-container: #301622;
+      --tertiary: #7A6300;
+      --on-tertiary: #FFFFFF;
+      --tertiary-container: #FBE9A6;
+      --on-tertiary-container: #2E2400;
+      --success: #0F8A5F;
+      --success-container: #D3F5E7;
+      --on-success-container: #003824;
+      --warning: #B56900;
+      --warning-container: #FFEBC8;
+      --error: #BA1A1A;
+      --error-container: #FFDAD6;
+      --surface: #FCF5F8;
+      --surface-dim: #F2E4EB;
+      --surface-lowest: #FFFFFF;
+      --surface-low: #F8EEF2;
+      --surface-container: #F3E7EC;
+      --surface-high: #ECDEE4;
+      --surface-highest: #E3D2DA;
+      --on-surface: #23161C;
+      --on-surface-variant: #614A54;
+      --outline: #8C737F;
+      --outline-variant: #DECBD4;
+    }
+    [data-theme="berry"][data-mode="dark"] {
+      --primary: #FFAEC9;
+      --on-primary: #630030;
+      --primary-container: #8E114D;
+      --on-primary-container: #FFD9E7;
+      --secondary: #DEB9C9;
+      --secondary-container: #492E3B;
+      --on-secondary-container: #F8DFEA;
+      --tertiary: #E7CE68;
+      --on-tertiary: #3C2F00;
+      --tertiary-container: #584600;
+      --on-tertiary-container: #FBE9A6;
+      --success: #71E0B3;
+      --success-container: #0B4A32;
+      --on-success-container: #D3F5E7;
+      --warning: #FFCC7A;
+      --warning-container: #543300;
+      --error: #FFB4AB;
+      --error-container: #93000A;
+      --surface: #170F13;
+      --surface-dim: #110B0E;
+      --surface-lowest: #0D080A;
+      --surface-low: #1F151A;
+      --surface-container: #271B21;
+      --surface-high: #31222A;
+      --surface-highest: #3C2B34;
+      --on-surface: #F3E5EB;
+      --on-surface-variant: #C4AAB6;
+      --outline: #826A76;
+      --outline-variant: #44313B;
+    }
+
+    /* =====================================================================
+       BASE RESET & LAYOUT
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      transition: background-color 280ms var(--ease-effects), color 220ms var(--ease-effects);
+      overflow-x: hidden;
+    }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    button { border: 0; background: none; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+    @media (min-width: 1080px) {
+      .app-shell {
+        height: 100dvh;
+        overflow: hidden;
+      }
+    }
+
+    /* Thin expressive scrollbar */
+    .scroll-m3::-webkit-scrollbar { width: 7px; height: 7px; }
+    .scroll-m3::-webkit-scrollbar-track { background: transparent; }
+    .scroll-m3::-webkit-scrollbar-thumb {
+      background: color-mix(in srgb, var(--outline) 35%, transparent);
+      border-radius: 999px;
+    }
+    .scroll-m3::-webkit-scrollbar-thumb:hover {
+      background: color-mix(in srgb, var(--outline) 60%, transparent);
+    }
+
+    /* =====================================================================
+       TACTILE RIPPLE + HAPTIC SPRING MICRO-INTERACTIONS
+       ===================================================================== */
+    .haptic-target {
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform 260ms var(--spring-spatial),
+        border-radius 280ms var(--spring-spatial),
+        background-color 180ms var(--ease-effects),
+        color 180ms var(--ease-effects),
+        box-shadow 220ms var(--ease-effects),
+        border-color 180ms var(--ease-effects);
+      user-select: none;
+    }
+    .haptic-target:active {
+      transform: scale(0.95);
+    }
+    .m3-ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: color-mix(in srgb, currentColor 20%, transparent);
+      pointer-events: none;
+      animation: rippleOut 520ms var(--ease-out-expo) forwards;
+    }
+    @keyframes rippleOut {
+      to { transform: scale(2.8); opacity: 0; }
+    }
+    @keyframes pulsePop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .pop-anim { animation: pulsePop 360ms var(--spring-spatial); }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .enter-anim { animation: floatIn 360ms var(--spring-spatial); }
+
+    @keyframes waveShift {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -40; }
+    }
+    .wave-active { animation: waveShift 2.2s linear infinite; }
+
+    /* =====================================================================
+       TOP EXPRESSIVE APP BAR
+       ===================================================================== */
+    .topbar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--surface);
+      z-index: 20;
+    }
+    @media (min-width: 720px) { .topbar { padding: 12px 18px; } }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: var(--primary);
+      color: var(--on-primary);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.04em;
+      box-shadow: var(--shadow-fab);
+      transform: rotate(-3deg);
+      transition: transform 320ms var(--spring-spatial), border-radius 320ms var(--spring-spatial);
+    }
+    .brand-mark:hover { transform: rotate(2deg) scale(1.06); border-radius: 50%; }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (min-width: 640px) { .brand-title { font-size: 18px; } }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Wavy M3 Expressive Progress Pill in Header */
+    .progress-pill {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      background: var(--surface-lowest);
+      box-shadow: var(--shadow-1);
+    }
+    @media (min-width: 820px) { .progress-pill { display: flex; } }
+    .wave-track { width: 108px; height: 14px; display: block; overflow: visible; }
+    .progress-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-pill);
+      display: grid;
+      place-items: center;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { background: var(--surface-highest); border-radius: 14px; }
+    .icon-btn.is-on {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: 14px;
+    }
+
+    .tonal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--r-pill);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .tonal-pill:hover { filter: brightness(0.96); }
+
+    /* Dynamic Seed Palette Dots */
+    .seed-group {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: var(--r-pill);
+      background: var(--surface-container);
+    }
+    @media (min-width: 640px) { .seed-group { display: flex; } }
+    .seed-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 240ms var(--spring-spatial), border-color 180ms;
+    }
+    .seed-dot:hover { transform: scale(1.18); }
+    .seed-dot.active {
+      transform: scale(1.15);
+      border-color: var(--on-surface);
+      box-shadow: 0 0 0 2px var(--surface-lowest) inset;
+    }
+
+    /* =====================================================================
+       WORKSPACE GRID (3 Expressive Tonal Surfaces)
+       ===================================================================== */
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0 12px 16px;
+      min-height: 0;
+    }
+    @media (min-width: 1080px) {
+      .workspace {
+        flex-direction: row;
+        gap: 14px;
+        padding: 0 16px 16px;
+        overflow: hidden;
+      }
+    }
+
+    /* ---- Left Surface: Playlist Sheet ---- */
+    .playlist-card {
+      display: none;
+      flex-direction: column;
+      background: var(--surface-lowest);
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 65%, transparent);
+      border-radius: var(--r-xl);
+      box-shadow: var(--shadow-1);
+      min-height: 0;
+      overflow: hidden;
+    }
+    @media (min-width: 1080px) {
+      .playlist-card {
+        display: flex;
+        width: 344px;
+        flex-shrink: 0;
+      }
+      .playlist-card.is-collapsed { display: none; }
+    }
+
+    .search-shell {
+      padding: 12px 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .m3-searchbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--r-pill);
+      background: var(--surface-container);
+      transition: box-shadow 200ms var(--ease-effects), background-color 200ms;
+    }
+    .m3-searchbar:focus-within {
+      background: var(--surface-high);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+    .m3-searchbar input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      font-size: 13px;
+      outline: none;
+      color: var(--on-surface);
+    }
+    .m3-searchbar input::placeholder { color: var(--on-surface-variant); }
+
+    .chip-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      padding-right: 12px;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%);
+      mask-image: linear-gradient(to right, black 90%, transparent 100%);
+    }
+    .chip-strip::-webkit-scrollbar { display: none; }
+    .m3-chip {
+      flex-shrink: 0;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: var(--r-pill);
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .m3-chip:hover { background: var(--surface-high); color: var(--on-surface); }
+    .m3-chip.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: transparent;
+      border-radius: 10px;
+    }
+
+    .playlist-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 14px 8px;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+    .text-link-btn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+    .text-link-btn:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); }
+
+    .playlist-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 0;
+    }
+    .pl-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 8px;
+      border-radius: var(--r-md);
+      background: transparent;
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-effects), transform 240ms var(--spring-spatial), border-radius 240ms var(--spring-spatial);
+    }
+    .pl-item:hover { background: var(--surface-low); }
+    .pl-item:active { transform: scale(0.975); }
+    .pl-item.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--r-lg);
+    }
+    .pl-thumb-wrap {
+      position: relative;
+      width: 78px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-high);
+    }
+    .pl-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pl-num {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .pl-dur {
+      position: absolute;
+      bottom: 3px;
+      right: 3px;
+      padding: 1px 4px;
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.74);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+    }
+    .pl-item.active .pl-thumb-wrap { box-shadow: 0 0 0 2px var(--primary); }
+    .pl-body { flex: 1; min-width: 0; }
+    .pl-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pl-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--on-surface-variant);
+    }
+    .pl-item.active .pl-badges { color: var(--on-primary-container); opacity: 0.85; }
+    .pl-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--outline-variant);
+      color: transparent;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .pl-check:hover { border-color: var(--primary); }
+    .pl-check.done {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+      border-radius: 10px;
+    }
+
+    /* ---- Center Surface: Expressive Player Stage ---- */
+    .stage-col {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 1080px) {
+      .stage-col { overflow-y: auto; padding-right: 2px; }
+    }
+
+    .player-card {
+      background: var(--surface-lowest);
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 65%, transparent);
+      border-radius: var(--r-2xl);
+      padding: 12px;
+      box-shadow: var(--shadow-2);
+    }
+    @media (min-width: 640px) { .player-card { padding: 14px; } }
+
+    .video-frame-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      background: #0b0f18;
+    }
+    .video-frame-shell iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      z-index: 2;
+    }
+
+    /* Expressive Hero Poster before/if player isn't started */
+    .video-poster {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: #0b0f18;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 280ms var(--ease-effects);
+    }
+    .video-poster.is-hidden { opacity: 0; pointer-events: none; }
+    .video-poster-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.48) saturate(1.15);
+      transform: scale(1.03);
+    }
+    .video-poster-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      max-width: 460px;
+    }
+    .play-fab {
+      width: 78px;
+      height: 78px;
+      border-radius: 28px;
+      background: var(--primary);
+      color: var(--on-primary);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(255, 255, 255, 0.14);
+      font-size: 28px;
+      padding-left: 4px;
+    }
+    .play-fab:hover { transform: scale(1.08); border-radius: 50%; }
+    .poster-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    }
+    .poster-hint {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      padding: 4px 12px;
+      border-radius: var(--r-pill);
+      background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Player Error Recovery Overlay */
+    .player-error-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(11, 15, 24, 0.92);
+      color: #fff;
+      backdrop-filter: blur(8px);
+    }
+    .player-error-overlay.show { display: flex; }
+
+    /* Class Info Row */
+    .stage-info {
+      padding: 14px 4px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-primary { background: var(--primary-container); color: var(--on-primary-container); }
+    .badge-tertiary { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+    .badge-success { background: var(--success-container); color: var(--on-success-container); }
+    .badge-soft { background: var(--surface-container); color: var(--on-surface-variant); }
+
+    .stage-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+    @media (min-width: 640px) { .stage-title { font-size: 22px; } }
+
+    /* Expressive Connected Floating Button Group */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .connected-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px;
+      border-radius: var(--r-pill);
+      background: var(--surface-container);
+    }
+    .conn-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--r-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--on-surface);
+      background: transparent;
+      white-space: nowrap;
+    }
+    .conn-btn:hover { background: var(--surface-highest); }
+    .conn-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .conn-btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0 18px;
+      box-shadow: var(--shadow-fab);
+    }
+    .conn-btn.primary:hover { filter: brightness(1.06); }
+    .conn-btn.completed {
+      background: var(--success);
+      color: #fff;
+      border-radius: 14px;
+    }
+    .conn-btn.saved {
+      background: var(--warning-container);
+      color: var(--warning);
+      border-radius: 14px;
+    }
+    .conn-btn.danger-soft {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    /* Quick Mobile Wavy Progress Card */
+    .mobile-progress-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--r-xl);
+      background: var(--surface-lowest);
+      box-shadow: var(--shadow-1);
+    }
+    @media (min-width: 820px) { .mobile-progress-card { display: none; } }
+
+    /* Mobile Mode Switcher Pill (Class Notes / My Notes / Playlist) */
+    .mobile-nav-pill {
+      display: flex;
+      position: relative;
+      padding: 4px;
+      border-radius: var(--r-pill);
+      background: var(--surface-container);
+      gap: 4px;
+    }
+    @media (min-width: 1080px) { .mobile-nav-pill { display: none; } }
+    .mobile-nav-btn {
+      flex: 1;
+      height: 38px;
+      border-radius: var(--r-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      position: relative;
+      z-index: 1;
+    }
+    .mobile-nav-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-fab);
+    }
+
+    /* Expressive Mode Strip under video */
+    .embed-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: var(--r-xl);
+      background: var(--surface-low);
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      background: var(--surface-lowest);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .mini-pill:hover { background: var(--surface-high); }
+    .mini-pill.active {
+      background: var(--secondary-container);
+      border-color: transparent;
+      color: var(--on-secondary-container);
+    }
+
+    /* ---- Right Surface: Expressive Notes Companion ---- */
+    .notes-card {
+      display: none;
+      flex-direction: column;
+      background: var(--surface-lowest);
+      border: 1px solid color-mix(in srgb, var(--outline-variant) 65%, transparent);
+      border-radius: var(--r-xl);
+      box-shadow: var(--shadow-1);
+      min-height: 0;
+      overflow: hidden;
+    }
+    @media (min-width: 1080px) {
+      .notes-card {
+        display: flex;
+        width: 380px;
+        flex-shrink: 0;
+        transition: width 320ms var(--spring-spatial);
+      }
+      .notes-card.is-wide { width: 520px; }
+    }
+    @media (max-width: 1079px) {
+      #mobile-notes-host .notes-card {
+        display: flex;
+        width: 100%;
+        min-height: 430px;
+      }
+    }
+
+    .notes-head {
+      padding: 12px 12px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--outline-variant);
+      flex-shrink: 0;
+    }
+    .seg-tabs {
+      position: relative;
+      display: inline-flex;
+      padding: 4px;
+      border-radius: var(--r-pill);
+      background: var(--surface-container);
+      gap: 2px;
+    }
+    .seg-tab {
+      position: relative;
+      z-index: 2;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: var(--r-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .seg-tab.active {
+      background: var(--surface-lowest);
+      color: var(--primary);
+      box-shadow: var(--shadow-1);
+    }
+    .save-badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: 4px 9px;
+      border-radius: var(--r-pill);
+      background: var(--surface-low);
+      white-space: nowrap;
+    }
+    .save-badge.ok { background: var(--success-container); color: var(--on-success-container); }
+
+    .notes-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 14px;
+      background: var(--surface-low);
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+    .notes-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .notes-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      min-height: 0;
+    }
+
+    /* Rendered Markdown Notes */
+    .md-view { font-size: 13.5px; line-height: 1.7; word-break: break-word; }
+    .md-view h1 { font-family: var(--font-display); font-size: 18px; margin: 10px 0 8px; border-bottom: 2px solid var(--outline-variant); padding-bottom: 4px; }
+    .md-view h2 { font-family: var(--font-display); font-size: 15.5px; margin: 12px 0 6px; color: var(--primary); }
+    .md-view h3 { font-size: 14px; font-weight: 700; margin: 10px 0 4px; }
+    .md-view p { margin: 5px 0; }
+    .md-view ul, .md-view ol { margin: 5px 0 8px 20px; }
+    .md-view li { margin: 3px 0; }
+    .md-view hr { border: 0; border-top: 1px dashed var(--outline-variant); margin: 12px 0; }
+    .md-view blockquote {
+      margin: 8px 0;
+      padding: 8px 12px;
+      border-radius: 0 14px 14px 0;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 500;
+    }
+    .md-view code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--surface-container);
+    }
+    .md-view .ans-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 10px;
+      background: var(--success-container);
+      color: var(--on-success-container);
+      font-weight: 700;
+    }
+    .md-view .ts-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: var(--r-pill);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Empty Notes State */
+    .empty-notes {
+      height: 100%;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 24px 16px;
+    }
+    .empty-blob {
+      width: 68px;
+      height: 68px;
+      border-radius: 26px 34px 24px 32px;
+      background: var(--primary-container);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      transform: rotate(-4deg);
+    }
+    .empty-notes h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .empty-notes p {
+      margin: 0;
+      max-width: 260px;
+      font-size: 12.5px;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Editor */
+    .editor-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      min-height: 0;
+    }
+    .tool-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .notes-textarea {
+      flex: 1;
+      width: 100%;
+      min-height: 230px;
+      padding: 12px 14px;
+      border-radius: var(--r-lg);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-low);
+      color: var(--on-surface);
+      font-size: 13px;
+      line-height: 1.65;
+      resize: none;
+      outline: none;
+      transition: border-color 180ms, background-color 180ms;
+    }
+    .notes-textarea:focus {
+      border-color: var(--primary);
+      background: var(--surface-lowest);
+    }
+    .editor-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile Playlist Drawer Pane */
+    .mobile-playlist-card {
+      background: var(--surface-lowest);
+      border-radius: var(--r-xl);
+      padding: 12px;
+      box-shadow: var(--shadow-1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Confetti burst for completion */
+    .burst-dot {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Expressive Bottom Sheet / Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--scrim);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface-lowest);
+      border-radius: var(--r-2xl);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: floatIn 300ms var(--spring-spatial);
+    }
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-tile {
+      padding: 12px 8px;
+      border-radius: var(--r-lg);
+      background: var(--surface-low);
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .stat-label { font-size: 11.5px; color: var(--on-surface-variant); margin-top: 3px; }
+
+    /* Toast Snackbar */
+    .toast-host {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .m3-snackbar {
+      padding: 10px 18px;
+      border-radius: var(--r-pill);
+      background: var(--on-surface);
+      color: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-2);
+      animation: floatIn 280ms var(--spring-spatial);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <button id="btn-sidebar-toggle" class="icon-btn haptic-target" title="Toggle playlist" style="display:none">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M4 7h16M4 12h12M4 17h16"/></svg>
+        </button>
+        <div class="brand-mark" aria-hidden="true">ET</div>
+        <div class="brand-text">
+          <h1 class="brand-title">Edu Teria Study Hub</h1>
+          <p class="brand-sub">5000 &amp; 7500 MCQ &bull; Jagdev Sir &bull; 153 Classes</p>
+        </div>
+      </div>
+
+      <!-- Expressive Wavy Progress Indicator -->
+      <div class="progress-pill" title="Overall course progress">
+        <svg class="wave-track" viewBox="0 0 120 14" fill="none">
+          <path d="M2 7 C12 2, 22 12, 32 7 C42 2, 52 12, 62 7 C72 2, 82 12, 92 7 C102 2, 112 12, 118 7" stroke="var(--outline-variant)" stroke-width="3.2" stroke-linecap="round"/>
+          <path id="header-wave-fg" class="wave-active" d="M2 7 C12 2, 22 12, 32 7 C42 2, 52 12, 62 7 C72 2, 82 12, 92 7 C102 2, 112 12, 118 7" stroke="var(--primary)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"/>
+        </svg>
+        <span id="header-progress-readout" class="progress-readout">0 / 153</span>
+      </div>
+
+      <div class="topbar-actions">
+        <!-- Dynamic M3 Color Seeds -->
+        <div class="seed-group" role="group" aria-label="Theme color">
+          <button class="seed-dot haptic-target" data-seed="cobalt" style="background:#1F57D6" title="Cobalt Pulse"></button>
+          <button class="seed-dot haptic-target" data-seed="emerald" style="background:#0A7A59" title="Emerald Focus"></button>
+          <button class="seed-dot haptic-target" data-seed="terracotta" style="background:#C24927" title="Sunset Terracotta"></button>
+          <button class="seed-dot haptic-target" data-seed="berry" style="background:#B82568" title="Berry Spark"></button>
+        </div>
+
+        <!-- Haptics Toggle -->
+        <button id="btn-haptics" class="icon-btn haptic-target is-on" title="Haptics & tactile sound: ON">
+          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect x="7" y="4" width="10" height="16" rx="2.5"/>
+            <path d="M3.5 9.5c-.8 1.6-.8 3.4 0 5M20.5 9.5c.8 1.6.8 3.4 0 5"/>
+          </svg>
+        </button>
+
+        <!-- Light / Dark Toggle -->
+        <button id="btn-mode" class="icon-btn haptic-target" title="Switch light/dark theme">
+          <span id="mode-icon">🌙</span>
+        </button>
+
+        <!-- Backup / Import -->
+        <button id="btn-backup" class="tonal-pill haptic-target">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16"/></svg>
+          <span>Backup</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Surface Workspace -->
+    <div class="workspace">
+      <!-- Left Desktop Playlist Sidebar -->
+      <aside id="playlist-sidebar" class="playlist-card">
+        <div class="search-shell">
+          <div class="m3-searchbar">
+            <svg width="17" height="17" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="search-desk" type="text" placeholder="Search Set # or topic... ( / )" />
+            <button id="clear-desk" class="hidden" style="color:var(--on-surface-variant);font-weight:700;padding:2px 6px">✕</button>
+          </div>
+          <div id="chips-desk" class="chip-strip"></div>
+        </div>
+        <div class="playlist-meta">
+          <span id="meta-count-desk">All 153 classes</span>
+          <button id="btn-jump-active" class="text-link-btn haptic-target">Active class</button>
+        </div>
+        <div id="list-desk" class="playlist-list scroll-m3"></div>
+      </aside>
+
+      <!-- Center Player Stage -->
+      <main class="stage-col scroll-m3">
+        <section class="player-card enter-anim">
+          <div class="video-frame-shell">
+            <div id="yt-mount"></div>
+
+            <!-- Rich Hero Poster Overlay (click to play immediately!) -->
+            <div id="video-poster" class="video-poster">
+              <img id="poster-img" class="video-poster-bg" src="" alt="" />
+              <div class="video-poster-content">
+                <button id="btn-hero-play" class="play-fab haptic-target" aria-label="Play class">
+                  ▶
+                </button>
+                <div id="poster-title" class="poster-title">Loading class...</div>
+                <div class="poster-hint">Click to start class &bull; Side-by-side notes ready</div>
+              </div>
+            </div>
+
+            <!-- Error Recovery Overlay -->
+            <div id="player-error" class="player-error-overlay">
+              <div style="font-size:32px">📺</div>
+              <div style="font-family:var(--font-display);font-size:17px;font-weight:800">Player could not load here</div>
+              <p id="player-error-msg" style="margin:0;max-width:360px;font-size:12.5px;opacity:0.85">
+                YouTube embed could not load in this environment. Switch to Privacy Player or open directly on YouTube.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px">
+                <button id="btn-retry-nocookie" class="conn-btn primary haptic-target">Try Privacy Player</button>
+                <a id="btn-error-yt" href="#" target="_blank" rel="noopener noreferrer" class="conn-btn haptic-target" style="background:rgba(255,255,255,0.16);color:#fff">Open on YouTube ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-info">
+            <div class="meta-badges">
+              <span id="badge-num" class="badge badge-primary">Class 1 / 153</span>
+              <span id="badge-sec" class="badge badge-tertiary">5000 MCQ</span>
+              <span id="badge-dur" class="badge badge-soft">2:20:11</span>
+              <span id="badge-has-note" class="badge badge-success hidden">✓ Notes ready</span>
+            </div>
+
+            <h2 id="stage-title" class="stage-title">Edu Teria 5000 MCQ Book Solution Set 1</h2>
+
+            <!-- Expressive Connected Button Group -->
+            <div class="toolbar-row">
+              <div class="connected-group">
+                <button id="btn-prev" class="conn-btn haptic-target" title="Previous class ([)">← Prev</button>
+                <button id="btn-next" class="conn-btn primary haptic-target" title="Next class (])">Next Class →</button>
+              </div>
+
+              <div class="connected-group">
+                <button id="btn-done" class="conn-btn haptic-target" title="Mark completed (M)">
+                  <span id="done-icon">○</span>
+                  <span id="done-label">Complete</span>
+                </button>
+                <button id="btn-save" class="conn-btn haptic-target" title="Bookmark class">
+                  <span id="save-icon">☆</span>
+                </button>
+                <a id="link-yt" href="#" target="_blank" rel="noopener noreferrer" class="conn-btn danger-soft haptic-target" title="Open directly on YouTube">
+                  YouTube ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Player Engine & Helpful Controls Strip -->
+        <div class="embed-controls">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+            <button id="btn-engine-std" class="mini-pill haptic-target active">Standard Player</button>
+            <button id="btn-engine-nc" class="mini-pill haptic-target">Privacy Player</button>
+            <button id="btn-auto-next" class="mini-pill haptic-target active">Auto-Next: ON</button>
+          </div>
+          <span>Shortcuts: <strong>[</strong> Prev &bull; <strong>]</strong> Next &bull; <strong>M</strong> Done &bull; <strong>/</strong> Search</span>
+        </div>
+
+        <!-- Mobile Wavy Progress Card -->
+        <div class="mobile-progress-card">
+          <div>
+            <div style="font-size:12px;color:var(--on-surface-variant);font-weight:600">Course Progress</div>
+            <div id="mobile-progress-readout" style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--primary)">0 / 153 Done</div>
+          </div>
+          <svg style="width:140px;height:16px" viewBox="0 0 120 14" fill="none">
+            <path d="M2 7 C12 2, 22 12, 32 7 C42 2, 52 12, 62 7 C72 2, 82 12, 92 7 C102 2, 112 12, 118 7" stroke="var(--outline-variant)" stroke-width="3.2" stroke-linecap="round"/>
+            <path id="mobile-wave-fg" class="wave-active" d="M2 7 C12 2, 22 12, 32 7 C42 2, 52 12, 62 7 C72 2, 82 12, 92 7 C102 2, 112 12, 118 7" stroke="var(--primary)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"/>
+          </svg>
+        </div>
+
+        <!-- Mobile Tab Switcher -->
+        <div class="mobile-nav-pill" role="tablist">
+          <button data-mtab="class-notes" class="mobile-nav-btn haptic-target active">Class Notes</button>
+          <button data-mtab="my-notes" class="mobile-nav-btn haptic-target">My Notes</button>
+          <button data-mtab="playlist" class="mobile-nav-btn haptic-target">Playlist (153)</button>
+        </div>
+
+        <!-- Mobile Playlist Pane -->
+        <div id="mobile-playlist-wrap" class="mobile-playlist-card hidden">
+          <div class="m3-searchbar">
+            <svg width="17" height="17" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="search-mob" type="text" placeholder="Search Set # or topic..." />
+          </div>
+          <div id="chips-mob" class="chip-strip"></div>
+          <div id="list-mob" class="playlist-list scroll-m3" style="max-height:58vh;padding:0"></div>
+        </div>
+
+        <!-- Mobile Notes Mount -->
+        <div id="mobile-notes-host"></div>
+      </main>
+
+      <!-- Right Notes Companion (Desktop side-by-side) -->
+      <div id="desktop-notes-host" style="display:flex;min-height:0">
+        <aside id="notes-card" class="notes-card">
+          <div class="notes-head">
+            <div class="seg-tabs" role="tablist">
+              <button id="ntab-class" class="seg-tab haptic-target active">Class Notes</button>
+              <button id="ntab-my" class="seg-tab haptic-target">My Notes</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span id="save-badge" class="save-badge">Saved</span>
+              <button id="btn-widen-notes" class="icon-btn haptic-target" style="width:32px;height:32px;display:none" title="Expand notes">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Class Notes Body -->
+          <div id="body-class-notes" class="notes-body">
+            <div class="notes-subbar">
+              <span id="class-note-title" style="font-weight:700">Class 1 Notes</span>
+              <div style="display:flex;gap:6px">
+                <button id="btn-edit-class" class="mini-pill haptic-target">Edit / Paste</button>
+                <button id="btn-dl-md" class="mini-pill haptic-target" title="Download Markdown">.md</button>
+              </div>
+            </div>
+
+            <div id="preview-wrap" class="notes-scroll scroll-m3">
+              <div id="md-output" class="md-view hidden"></div>
+              <div id="empty-class-notes" class="empty-notes">
+                <div class="empty-blob">📝</div>
+                <h3>No notes for this class yet</h3>
+                <p>Share your notes in chat to pre-load them for every class, or paste your notes directly here to save them locally.</p>
+                <button id="btn-empty-paste" class="conn-btn primary haptic-target">+ Add Class Notes</button>
+              </div>
+            </div>
+
+            <div id="edit-wrap" class="editor-wrap hidden">
+              <div class="tool-row">
+                <button class="mini-pill haptic-target" data-md="## ">H2</button>
+                <button class="mini-pill haptic-target" data-md="**bold**"><strong>B</strong></button>
+                <button class="mini-pill haptic-target" data-md="- ">• List</button>
+                <button class="mini-pill haptic-target" data-md="Q. &#10;Ans: ">Q&amp;A</button>
+                <button class="mini-pill haptic-target" data-md="> ">Callout</button>
+              </div>
+              <textarea id="editor-class" class="notes-textarea scroll-m3" placeholder="Paste Markdown or plain text notes here...&#10;&#10;## Key MCQs&#10;Q. Sample question text...&#10;Ans: Correct answer"></textarea>
+              <div class="editor-foot">
+                <span id="count-class">0 words</span>
+                <button id="btn-done-edit" class="mini-pill haptic-target" style="background:var(--primary);color:var(--on-primary);border:0;padding:6px 14px">Done &amp; Preview</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- My Notes Body -->
+          <div id="body-my-notes" class="notes-body hidden">
+            <div class="editor-wrap">
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--on-surface-variant)">
+                <span>Auto-saving scratchpad</span>
+                <button id="btn-copy-my" class="text-link-btn haptic-target">Copy all</button>
+              </div>
+              <div class="tool-row">
+                <button id="btn-insert-ts" class="mini-pill haptic-target" style="background:var(--primary-container);color:var(--on-primary-container);border:0">⏱ Timestamp</button>
+                <button class="mini-pill haptic-target" data-tag="⭐ Imp MCQ: ">⭐ Imp</button>
+                <button class="mini-pill haptic-target" data-tag="❓ Doubt: ">❓ Doubt</button>
+                <button class="mini-pill haptic-target" data-tag="🔁 Revise: ">🔁 Revise</button>
+              </div>
+              <textarea id="editor-my" class="notes-textarea scroll-m3" placeholder="Write key takeaways, questions, or important MCQ numbers while watching...&#10;&#10;Tip: Click Timestamp to insert a clickable jump link to that exact moment in the video."></textarea>
+              <div class="editor-foot">
+                <span id="count-my">0 chars</span>
+                <button id="btn-clear-my" class="text-link-btn haptic-target" style="color:var(--error)">Clear</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div id="modal-backup" class="modal-backdrop">
+    <div class="modal-sheet">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <h3 style="margin:0;font-family:var(--font-display);font-size:20px;font-weight:800">Backup &amp; Sync</h3>
+        <button id="btn-close-backup" class="icon-btn haptic-target" style="width:36px;height:36px">✕</button>
+      </div>
+      <p style="margin:0;font-size:13px;color:var(--on-surface-variant);line-height:1.5">
+        Your course progress, bookmarks, and notes are saved locally in your browser. Download a backup file to safely keep or restore them anytime.
+      </p>
+      <div class="stat-grid">
+        <div class="stat-tile">
+          <div id="st-done" class="stat-num" style="color:var(--success)">0</div>
+          <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-tile">
+          <div id="st-notes" class="stat-num" style="color:var(--primary)">0</div>
+          <div class="stat-label">With Notes</div>
+        </div>
+        <div class="stat-tile">
+          <div id="st-saved" class="stat-num" style="color:var(--warning)">0</div>
+          <div class="stat-label">Saved</div>
+        </div>
+      </div>
+      <button id="btn-export-json" class="conn-btn primary haptic-target" style="width:100%;height:46px">Download Full Backup (.json)</button>
+      <label class="conn-btn haptic-target" style="width:100%;height:46px;background:var(--secondary-container);color:var(--on-secondary-container);cursor:pointer">
+        Import Backup (.json)
+        <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+      </label>
+      <button id="btn-reset-all" class="conn-btn haptic-target" style="width:100%;height:42px;color:var(--error)">Reset All Local Data</button>
+    </div>
+  </div>
+
+  <!-- Toast Host -->
+  <div id="toast-host" class="toast-host"></div>
+
+  <script>
+    // =====================================================================
+    // 1. COMPLETE PLAYLIST DATA (153 Classes — Edu Teria 5000 & 7500 MCQ)
+    // =====================================================================
+    const PLAYLIST_ID = "PLDeEY0PpkH3uMOz5HO7DHSfkDKS8qx9YV";
+    const VIDEOS = [
+      {"n": 1, "id": "Gwo3Jxu_nGE", "dur": "2:20:11", "t": "Edu Teria 5000 MCQ Book Solution Set 1", "s": "5000"},
+      {"n": 2, "id": "m2M5yG_PN6k", "dur": "2:22:55", "t": "Edu Teria 5000 MCQ Book Solution Set - 2", "s": "5000"},
+      {"n": 3, "id": "oY58uL6uAdQ", "dur": "2:24:38", "t": "Edu Teria 5000 MCQ Book Solutions Day-3 By-Jagdev Sir", "s": "5000"},
+      {"n": 4, "id": "qK9wu8dC8lw", "dur": "2:37:51", "t": "Edu Teria 5000 MCQ Book Solutions Day-4 By-Jagdev Sir", "s": "5000"},
+      {"n": 5, "id": "n4O1Ium_e4M", "dur": "2:31:40", "t": "Edu Teria 5000 Mcq set 5 Solution by jagdev", "s": "5000"},
+      {"n": 6, "id": "vaySs-G-pUU", "dur": "2:23:05", "t": "Edu Teria 5000 MCQ Book Solutions Set-6 By-Jagdev Sir", "s": "5000"},
+      {"n": 7, "id": "16icf1sY5-4", "dur": "34:08", "t": "Edu Teria 5000 MCQ Set 7 Solution by Jagdev Sir | Gk Gs Masti", "s": "5000"},
+      {"n": 8, "id": "8NbP1YxsXR0", "dur": "1:18:20", "t": "Edu Teria 5000 MCQ set 8 Solution", "s": "5000"},
+      {"n": 9, "id": "nq3GJeSbC_M", "dur": "2:02:06", "t": "Edu Teria 5000 MCQ Book Solutions Set-9 By-Jagdev Sir", "s": "5000"},
+      {"n": 10, "id": "exdlQBjW1s8", "dur": "1:36:56", "t": "Edu Teria 5000 MCQ Book Solutions Set-10 By-Jagdev Sir", "s": "5000"},
+      {"n": 11, "id": "pcoa2-xxk74", "dur": "2:22:40", "t": "Edu Teria 5000 MCQ Book Solutions Set-11 By-Jagdev Sir", "s": "5000"},
+      {"n": 12, "id": "l-T2taJYftU", "dur": "1:24:35", "t": "Edu Teria 5000 MCQ Book Solutions Set-12 By-Jagdev Sir", "s": "5000"},
+      {"n": 13, "id": "QRrVClosOCo", "dur": "42:42", "t": "Edu Teria 5000 MCQ Book Solutions Set-1 By-Jagdev Sir", "s": "5000"},
+      {"n": 14, "id": "e6HTASi7aXk", "dur": "2:47:36", "t": "Edu Teria 5000 MCQ Book Solutions Set-14 By-Jagdev Sir", "s": "5000"},
+      {"n": 15, "id": "Oj4JU743J68", "dur": "1:04:14", "t": "Edu Teria 5000 MCQ Book Solutions Set-15 By-Jagdev Sir", "s": "5000"},
+      {"n": 16, "id": "_8Z9Vadu7XU", "dur": "2:21:46", "t": "Edu Teria 5000 MCQ Book Solutions Set-13 & 15 By-Jagdev Sir", "s": "5000"},
+      {"n": 17, "id": "7_1UMd8NNvI", "dur": "2:29:55", "t": "Edu Teria 5000 MCQ Book Solutions Set-16 By-Jagdev Sir", "s": "5000"},
+      {"n": 18, "id": "2LC8eCbpKvQ", "dur": "2:33:55", "t": "Edu Teria 5000 MCQ Book Solutions Set-17 By-Jagdev Sir", "s": "5000"},
+      {"n": 19, "id": "zrO10xG3D4U", "dur": "2:42:21", "t": "Edu Teria 5000 MCQ Book Solutions Set-18 By-Jagdev Sir", "s": "5000"},
+      {"n": 20, "id": "206Zgby8rQU", "dur": "2:36:16", "t": "Edu Teria 5000 MCQ Book Solutions Set-19 By-Jagdev Sir", "s": "5000"},
+      {"n": 21, "id": "1-MIMgKaWc4", "dur": "2:18:31", "t": "Edu Teria 5000 MCQ Book Solutions Set-20 By-Jagdev Sir", "s": "5000"},
+      {"n": 22, "id": "qU-OzG-A-68", "dur": "2:48:35", "t": "Edu Teria 5000 MCQ Book Solutions Set-21 By-Jagdev Sir", "s": "5000"},
+      {"n": 23, "id": "wtLIeKCj1eA", "dur": "2:33:00", "t": "Edu Teria 5000 MCQ Book Solutions Set-22 By-Jagdev Sir", "s": "5000"},
+      {"n": 24, "id": "IoBbuXaXyg4", "dur": "2:13:46", "t": "Edu Teria 5000 MCQ Book Solutions Set-23 By-Jagdev Sir", "s": "5000"},
+      {"n": 25, "id": "KCIn8F9bkus", "dur": "2:18:50", "t": "Edu Teria 5000 mcq set 24", "s": "5000"},
+      {"n": 26, "id": "ZfbccYFh0Xw", "dur": "2:21:35", "t": "Bihar Police Previous Year Set-4 Practice By -Jagdev Sir", "s": "5000"},
+      {"n": 27, "id": "uZGQ9Azf20o", "dur": "2:14:31", "t": "Edu Teria 5000 MCQ Book Solutions Set-25 By-Jagdev Sir", "s": "5000"},
+      {"n": 28, "id": "-I6D5BgSO3Y", "dur": "2:29:16", "t": "Edu Teria 5000 MCQ Book Solutions Set-26 By-Jagdev Sir", "s": "5000"},
+      {"n": 29, "id": "Xjt94XVUX3E", "dur": "2:19:50", "t": "Edu Teria 5000 Mcq set 27 solution by jagdev gk gs masti", "s": "5000"},
+      {"n": 30, "id": "te3E6gRLytE", "dur": "2:26:01", "t": "Edu Teria 5000 Mcq SET 29 Solution By Jagdev Gk Gs Masti", "s": "5000"},
+      {"n": 31, "id": "dmIWWgViq7s", "dur": "2:23:40", "t": "Edu Teria 5000 MCQ Book Solutions Set-30 By - Jagdev Sir", "s": "5000"},
+      {"n": 32, "id": "GbgnSEgIdig", "dur": "2:12:16", "t": "Edu Teria 5000 Mcq Book Solution Set 31 by Jagdev sir . GK Gs Masti", "s": "5000"},
+      {"n": 33, "id": "EgfP9rC2H1g", "dur": "2:40:26", "t": "Edu Teria 5000 Mcq Solution", "s": "5000"},
+      {"n": 34, "id": "Bh4H2OpLjIE", "dur": "8:05", "t": "Edu Teria 5000 Mcq Solution", "s": "5000"},
+      {"n": 35, "id": "bOt2_VnVTHY", "dur": "1:55:00", "t": "Edu Teria 5000 Mcq Solution", "s": "5000"},
+      {"n": 36, "id": "9lugAPVEPiQ", "dur": "2:43:45", "t": "Edu Teria 5000 Mcq Solution", "s": "5000"},
+      {"n": 37, "id": "AePPeekiN6I", "dur": "2:40:00", "t": "Edu Teria 5000 MCQ Book Solutions Set-35 By-Jagdev Sir", "s": "5000"},
+      {"n": 38, "id": "dAiBaGrHp1c", "dur": "2:27:46", "t": "Edu Teria 5000 MCQ Book Solutions Set-36 By-Jagdev Sir | Bihar Police", "s": "5000"},
+      {"n": 39, "id": "q8WbsI-OW-8", "dur": "2:20:55", "t": "Edu Teria 5000 Mcq Solution Set 37 By Jagdev Sir Gk Gs Masti", "s": "5000"},
+      {"n": 40, "id": "Y8iFpjqKaZA", "dur": "2:35:36", "t": "Edu Teria 5000 Mcq Solution Set 38 By Jagdev Sir Gk Gs Masti", "s": "5000"},
+      {"n": 41, "id": "l7kQVdsWrqE", "dur": "2:29:47", "t": "Edu Teria 5000 MCQ Book Solutions Set-39 By-Jagdev Sir", "s": "5000"},
+      {"n": 42, "id": "wfWiwU2uhFo", "dur": "2:15:01", "t": "Edu Teria 5000 Mcq set 40 solution", "s": "5000"},
+      {"n": 43, "id": "OssJwvEusd0", "dur": "2:26:55", "t": "Edu Teria 5000 Mcq set 41 solution by Jagdev Sir", "s": "5000"},
+      {"n": 44, "id": "PS9-_Xy1jYw", "dur": "2:31:10", "t": "Edu Teria 5000 MCQ Practice Set-42 Solutions By-Jagdev Sir", "s": "5000"},
+      {"n": 45, "id": "Ww7WRv8KjR4", "dur": "2:54:21", "t": "Edu Teria 7500 Book Question Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 46, "id": "ERhOI42CjK0", "dur": "2:56:00", "t": "Edu Teria 7500 Book Question Solution Set 44 By - Jagdev Sir", "s": "7500"},
+      {"n": 47, "id": "VVkKT5hYpkA", "dur": "2:59:50", "t": "Edu Teria 7500 Book Question Solution Set 45 By - Jagdev Sir", "s": "7500"},
+      {"n": 48, "id": "Ym8EoSxl_Dw", "dur": "2:38:51", "t": "Edu Teria 7500 Book Question Solution Set 46 By - Jagdev Sir", "s": "7500"},
+      {"n": 49, "id": "RJ0d8SG8JWs", "dur": "2:52:21", "t": "Edu Teria BSSC SET 1 Book Question Solution By - Jagdev Sir", "s": "special"},
+      {"n": 50, "id": "1VWqwtLwE1M", "dur": "2:10:31", "t": "Edu Teria 5000 SET 46 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 51, "id": "oOfdmDZUG2M", "dur": "2:45:40", "t": "Bihar Daroga / Bihar SSC/ BPSC/ BIhar Teacher 50 Most VVI Question . GK GS Masti By Jagdev", "s": "special"},
+      {"n": 52, "id": "wdydJmc31GE", "dur": "2:20:01", "t": "Bihar Daroga Edu Teria 5000 MCQ BY Jagdev Sir GK GS Masti", "s": "5000"},
+      {"n": 53, "id": "3g49xwCrreA", "dur": "2:13:34", "t": "Edu Teria 5000 SET 50 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 54, "id": "iB3uhjRSB3c", "dur": "2:24:10", "t": "Edu Teria 5000 Set-51 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 55, "id": "X3NIGcAIhrI", "dur": "2:34:11", "t": "Bihar Daroga Practice Set - 52 Solution By- Jagdev Sir", "s": "5000"},
+      {"n": 56, "id": "_ZIyJSbLJBM", "dur": "2:28:05", "t": "Bihar Daroga Practice Set - 53 Solution By- Jagdev Sir", "s": "5000"},
+      {"n": 57, "id": "RE2QAyNwqcY", "dur": "2:24:56", "t": "Bihar Daroga Practice Set - 55 Solution By- Jagdev Sir", "s": "5000"},
+      {"n": 58, "id": "DULqvycFYFk", "dur": "1:31:36", "t": "Bihar Daroga Practice Set - 57 Solution By- Jagdev Sir", "s": "5000"},
+      {"n": 59, "id": "eA1J8cN5GTk", "dur": "2:36:19", "t": "Bihar Daroga Practice Set - 59 Solution By- Jagdev Sir", "s": "5000"},
+      {"n": 60, "id": "XkRu1goy2pI", "dur": "21:20", "t": "Bihar Daroga Practice Set - 59 Solution By- Jagdev Sir", "s": "5000"},
+      {"n": 61, "id": "k2s5zLDtd8U", "dur": "2:40:04", "t": "Bihar Daroga Practice Set - 60 Solution By- Jagdev Sir", "s": "5000"},
+      {"n": 62, "id": "WKgL6kO1Vuk", "dur": "2:22:20", "t": "Bihar Daroga Practice Set - 61 Solution By- Jagdev Sir", "s": "5000"},
+      {"n": 63, "id": "4RCzLSpENtg", "dur": "2:15:40", "t": "Edu Teria 5000 Set-62 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 64, "id": "muCktCOcTDs", "dur": "2:40:46", "t": "Bihar Daroga Practice Set - 56 Solution By- Jagdev Sir", "s": "5000"},
+      {"n": 65, "id": "oezFXl6vXoE", "dur": "2:31:55", "t": "Edu Teria 5000 Set-63 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 66, "id": "wNRe0-DKwgg", "dur": "2:47:25", "t": "Edu Teria 5000 Set-64 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 67, "id": "9QV9p_6a-u4", "dur": "2:16:16", "t": "Edu Teria 5000 Set-65 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 68, "id": "qbytWFMLKzA", "dur": "2:37:51", "t": "Edu Teria 5000 Set - 66 Part -2 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 69, "id": "XjWlCmNcIHw", "dur": "2:43:43", "t": "Edu Teria 5000 Set - 67 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 70, "id": "B3CGR7ReObc", "dur": "2:33:41", "t": "Edu Teria 5000 Set - 68 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 71, "id": "caZkaXt9RRU", "dur": "2:40:16", "t": "Edu Teria 5000 Set - 69 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 72, "id": "WbV20YUwYPs", "dur": "2:51:50", "t": "Edu Teria 5000 Set - 70 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 73, "id": "YXPei0JGPkk", "dur": "2:45:55", "t": "Edu Teria 5000 Set - 71 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 74, "id": "6YDsJWOWpI8", "dur": "2:14:31", "t": "Edu Teria 5000 Set - 72 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 75, "id": "dW1RBV2fw1c", "dur": "2:25:01", "t": "Edu Teria 5000 Set - 73 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 76, "id": "76lBRtxrsqQ", "dur": "2:32:55", "t": "Edu Teria 5000 Set - 74 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 77, "id": "L_G6VlmvF1E", "dur": "1:35:04", "t": "Edu Teria 5000 Set - 75 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 78, "id": "63PrEUjs5-8", "dur": "2:17:25", "t": "Edu Teria 5000 Set - 76 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 79, "id": "Zlxpke7Z9rY", "dur": "2:15:56", "t": "Edu Teria 5000 Set - 77 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 80, "id": "yH0Y1E5m0yM", "dur": "2:17:45", "t": "Edu Teria 5000 Set - 78 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 81, "id": "J77xJ8Xtusk", "dur": "2:20:25", "t": "Edu Teria 5000 Set - 79 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 82, "id": "G1UAb6vq4kg", "dur": "2:17:10", "t": "Edu Teria 5000 Set - 80 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 83, "id": "jTLCDcSxgdA", "dur": "1:50:26", "t": "Edu Teria 5000 Set - 81 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 84, "id": "BtR5ye1ziK0", "dur": "2:15:05", "t": "Edu Teria 5000 Set - 82 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 85, "id": "aTphQFapn7Y", "dur": "1:58:06", "t": "Edu Teriya 5000 Set - 84 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 86, "id": "WvsxT2PYUUs", "dur": "2:04:35", "t": "Edu Teriya 5000 Set - 85 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 87, "id": "stJuv-iQTGk", "dur": "2:30:55", "t": "Edu Teriya 5000 Set - 86 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 88, "id": "x7Wvdxin08A", "dur": "2:05:30", "t": "Edu Teriya 5000 Set - 87 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 89, "id": "KoDo5GzSGuw", "dur": "2:01:41", "t": "Edu Teriya 5000 Set - 88 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 90, "id": "2AygCJhzgWY", "dur": "1:53:16", "t": "Edu Teria 5000 Set - 89 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 91, "id": "1EH0yDDPlH8", "dur": "2:07:10", "t": "Edu Teria 5000 Set - 90 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 92, "id": "WcP7HpFI_LI", "dur": "2:36:01", "t": "Edu Teria 5000 Set - 91 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 93, "id": "WRMKpv6fUpE", "dur": "2:24:05", "t": "Edu Teria 5000 Set - 92 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 94, "id": "UjawTmw0bqM", "dur": "2:17:10", "t": "Edu Teria 5000 Set - 93 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 95, "id": "Oowj75iDz4o", "dur": "2:27:50", "t": "Edu Teria 5000 Set- 94 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 96, "id": "f6_LEN52oqI", "dur": "2:19:10", "t": "Edu Teria 5000 Set- 95 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 97, "id": "20UCbKqX7Ls", "dur": "1:59:51", "t": "Edu Teria 5000 Set- 96 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 98, "id": "GbCCSDfLxdM", "dur": "2:13:01", "t": "Edu Teria 5000 Set- 97 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 99, "id": "lFbk5uFXADs", "dur": "2:10:31", "t": "Edu Teria 5000 Set- 98 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 100, "id": "1MP7QPi9Gfg", "dur": "2:13:31", "t": "Edu Teria 5000 Set- 99 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 101, "id": "lw3AxJrYpz8", "dur": "1:59:41", "t": "Edu Teria 5000 Set- 100 Solution By - Jagdev Sir", "s": "5000"},
+      {"n": 102, "id": "0o0L4ds_l_w", "dur": "1:59:45", "t": "Edu Teria 7500 Set-1 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 103, "id": "N5rQigNVGzM", "dur": "2:18:46", "t": "Edu Teria 7500 Set-2 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 104, "id": "s2Ys3jwoi00", "dur": "2:19:50", "t": "Edu Teria 7500 Set-3 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 105, "id": "xo6f8K2xMAE", "dur": "2:25:15", "t": "Edu Teria 7500 Set-4 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 106, "id": "sMac2NurTeA", "dur": "1:41:46", "t": "Edu Teria 7500 Set-5 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 107, "id": "UR9lan1pmwM", "dur": "2:26:06", "t": "Edu Teria 7500 Set-6 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 108, "id": "ysuRUP36Zcs", "dur": "2:06:30", "t": "Edu Teria 7500 Set-7 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 109, "id": "ENtpRekNh1o", "dur": "2:41:25", "t": "Edu Teria 7500 Set-8 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 110, "id": "UXiyDXKy69I", "dur": "2:44:01", "t": "Edu Teria 7500 Set-09 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 111, "id": "CPlwASBPxQc", "dur": "2:33:21", "t": "Edu Teria 7500 Set-10 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 112, "id": "CjnmcDLwwU4", "dur": "2:08:12", "t": "Edu Teria 7500 Set-11 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 113, "id": "UJEjNGAoQ7M", "dur": "2:52:01", "t": "Edu Teria 7500 Set-12 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 114, "id": "UO0AOLccEKo", "dur": "2:38:45", "t": "Edu Teria 7500 Set-13 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 115, "id": "sls_KM--WJw", "dur": "2:30:35", "t": "Edu Teria 7500 Set-14 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 116, "id": "rRjQcMWI7uo", "dur": "2:24:32", "t": "Edu Teria 7500 Set-15 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 117, "id": "4AF0FabMwCU", "dur": "2:22:25", "t": "Edu Teria 7500 Set-16 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 118, "id": "7aSOKTYrOAU", "dur": "2:13:05", "t": "Edu Teria 7500 Set-17 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 119, "id": "Y1Ay_wzKZFk", "dur": "2:35:16", "t": "Edu Teria 7500 Set-18 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 120, "id": "ze3CuCzhAI0", "dur": "2:36:43", "t": "Edu Teria 7500 Set-19 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 121, "id": "VPzqChBOmU0", "dur": "2:19:08", "t": "Edu Teria 7500 Set-20 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 122, "id": "2nMiItdSV2A", "dur": "2:08:40", "t": "Edu Teria 7500 Set-21 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 123, "id": "8y98DCKUBoo", "dur": "2:51:05", "t": "Edu Teria 7500 Set-22 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 124, "id": "bVbxJS52K0E", "dur": "2:31:39", "t": "Edu Teria 7500 Set-23 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 125, "id": "I2gWEa7Y5-A", "dur": "2:41:01", "t": "Edu Teria 7500 Set-24 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 126, "id": "YbDq6atrsPE", "dur": "15:20", "t": "Edu Teria 7500 Set-25 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 127, "id": "zLSBsm7BiTw", "dur": "2:49:55", "t": "Edu Teria 7500 Set-25 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 128, "id": "qWNBfE2-cbg", "dur": "2:51:45", "t": "Edu Teria 7500 Set-26 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 129, "id": "a5w3vjw2Cwk", "dur": "2:24:31", "t": "Edu Teria 7500 Set-27 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 130, "id": "g8Ocbqi5M4s", "dur": "2:45:09", "t": "Edu Teria 7500 Set-28 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 131, "id": "nB2tSI90Tks", "dur": "2:51:01", "t": "Edu Teria 7500 Set-29 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 132, "id": "u4GhhzWay3s", "dur": "2:26:04", "t": "Edu Teria 7500 Set-30 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 133, "id": "kWKTwRlnLtw", "dur": "2:49:46", "t": "Edu Teria 7500 Set-31 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 134, "id": "qiw1aQiRmBI", "dur": "2:20:50", "t": "Edu Teria 7500 Set-32 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 135, "id": "5hdszu0qK_I", "dur": "1:47:31", "t": "Edu Teria 7500 Set-33 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 136, "id": "alz9UaLZ0lE", "dur": "2:19:15", "t": "Edu Teria 7500 Set-34 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 137, "id": "ijndu3dA3dE", "dur": "2:55:41", "t": "Edu Teria 7500 Set-35 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 138, "id": "2VHIxc6zdbc", "dur": "2:08:55", "t": "Edu Teria 7500 Set-36 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 139, "id": "9rlvlTW6URI", "dur": "1:59:15", "t": "Edu Teria 7500 Set-37 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 140, "id": "sli9SOP6TC0", "dur": "2:13:16", "t": "Edu Teria 7500 Set-38 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 141, "id": "HiyjtA1mXrs", "dur": "2:23:49", "t": "Edu Teria 7500 Set-39 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 142, "id": "LsC8x4cBsNE", "dur": "2:10:46", "t": "Edu Teria 7500 Set - 40 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 143, "id": "Z5RbbHEEBQE", "dur": "2:16:40", "t": "Edu Teria 7500 Set - 41 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 144, "id": "QqwdC3Mjfr4", "dur": "23:13", "t": "Edu Teria 7500 Set - 43 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 145, "id": "eptbMe1FHhs", "dur": "2:22:40", "t": "Edu Teria 7500 Set - 42 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 146, "id": "T9a5V262Kxk", "dur": "2:24:39", "t": "Edu Teria 7500 Set - 43 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 147, "id": "JaSMSIwmyOY", "dur": "2:11:16", "t": "Edu Teria 7500 Set - 44 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 148, "id": "VVFz4YqEuSU", "dur": "2:27:20", "t": "Edu Teria 7500 Set - 45 Solution By - Jagdev Sir", "s": "7500"},
+      {"n": 149, "id": "BVGSUj20LIU", "dur": "2:26:05", "t": "Edu Teria 7500 Set-46 Solution By -Jagdev Sir", "s": "7500"},
+      {"n": 150, "id": "FC_9bfV9avQ", "dur": "1:57:46", "t": "Edu Teria 7500 Set-47 Solution By -Jagdev Sir", "s": "7500"},
+      {"n": 151, "id": "DQHm0M2tnAk", "dur": "2:06:30", "t": "Edu Teria 7500 Set-48 Solution By -Jagdev Sir", "s": "7500"},
+      {"n": 152, "id": "dlD0fNsWXcE", "dur": "1:54:04", "t": "Edu Teria 7500 Set-49 Solution By -Jagdev Sir", "s": "7500"},
+      {"n": 153, "id": "9HfqkY15OaM", "dur": "2:21:45", "t": "Edu Teria 7500 Set-50 Solution By -Jagdev Sir", "s": "7500"}
+    ];
+
+    // Drop user-provided class notes here (keyed by YouTube video id)
+    const COURSE_NOTES_DEFAULT = {};
+
+    // =====================================================================
+    // 2. MATERIAL HAPTIC ENGINE (Vibration + Web Audio Micro-Tactile Sound)
+    // =====================================================================
+    const Haptics = (() => {
+      let audioCtx = null;
+      const patterns = {
+        tap: [10],
+        select: [12, 18, 12],
+        toggleOn: [16, 22, 26],
+        toggleOff: [14],
+        complete: [20, 28, 34, 24, 52],
+        error: [38, 28, 38],
+        nav: [14]
+      };
+      const tones = {
+        tap: { f1: 520, f2: 360, dur: 0.028, gain: 0.035 },
+        select: { f1: 420, f2: 640, dur: 0.045, gain: 0.04 },
+        toggleOn: { f1: 500, f2: 780, dur: 0.06, gain: 0.045 },
+        toggleOff: { f1: 480, f2: 320, dur: 0.04, gain: 0.032 },
+        complete: { f1: 523.25, f2: 783.99, dur: 0.14, gain: 0.055 },
+        error: { f1: 240, f2: 180, dur: 0.11, gain: 0.05 },
+        nav: { f1: 440, f2: 520, dur: 0.036, gain: 0.03 }
+      };
+
+      function getCtx() {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function fire(kind = "tap") {
+        if (!state.haptics) return;
+        // Real physical vibration (Android / supported mobile browsers)
+        try {
+          if (navigator.vibrate) navigator.vibrate(patterns[kind] || patterns.tap);
+        } catch {}
+        // Subtle tactile micro-sound for desktop & iOS
+        try {
+          const ctx = getCtx();
+          const t = tones[kind] || tones.tap;
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = kind === "complete" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(t.f1, now);
+          osc.frequency.exponentialRampToValueAtTime(t.f2, now + t.dur);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(t.gain, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + t.dur + 0.02);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + t.dur + 0.03);
+        } catch {}
+      }
+      return { fire };
+    })();
+
+    // Global ink ripple listener for all .haptic-target controls
+    document.addEventListener("pointerdown", (e) => {
+      const target = e.target.closest(".haptic-target");
+      if (!target || target.disabled) return;
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const rip = document.createElement("span");
+      rip.className = "m3-ripple";
+      rip.style.width = rip.style.height = `${size}px`;
+      rip.style.left = `${e.clientX - rect.left - size / 2}px`;
+      rip.style.top = `${e.clientY - rect.top - size / 2}px`;
+      target.appendChild(rip);
+      setTimeout(() => rip.remove(), 560);
+    }, { passive: true });
+
+    // Expressive celebratory confetti burst when completing a class
+    function celebrationBurst(originEl) {
+      const rect = originEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const colors = ["var(--primary)", "var(--tertiary)", "var(--success)", "#FFB800", "#FF6B6B"];
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement("span");
+        dot.className = "burst-dot";
+        dot.style.left = `${cx}px`;
+        dot.style.top = `${cy}px`;
+        dot.style.background = colors[i % colors.length];
+        dot.style.borderRadius = i % 2 === 0 ? "50%" : "3px";
+        document.body.appendChild(dot);
+        const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.4;
+        const dist = 48 + Math.random() * 56;
+        const dx = Math.cos(angle) * dist;
+        const dy = Math.sin(angle) * dist - 20;
+        dot.animate([
+          { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.3) rotate(${Math.random() * 240}deg)`, opacity: 0 }
+        ], { duration: 640 + Math.random() * 220, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }).onfinish = () => dot.remove();
+      }
+    }
+
+    // =====================================================================
+    // 3. STATE & SAFE STORAGE
+    // =====================================================================
+    const STORAGE_KEY = "eduteria_m3_expressive_v2";
+    function defaultState() {
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      return {
+        currentId: VIDEOS[0].id,
+        completed: {},
+        bookmarks: {},
+        courseNotes: { ...COURSE_NOTES_DEFAULT },
+        myNotes: {},
+        seed: "cobalt",
+        mode: prefersDark ? "dark" : "light",
+        haptics: true,
+        engine: "standard", // standard | nocookie
+        autoNext: true
+      };
+    }
+
+    let memState = null;
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("eduteria_course_hub_v1");
+        if (!raw) return defaultState();
+        const p = JSON.parse(raw);
+        const d = defaultState();
+        return {
+          currentId: VIDEOS.some(v => v.id === p.currentId) ? p.currentId : d.currentId,
+          completed: p.completed || {},
+          bookmarks: p.bookmarks || {},
+          courseNotes: { ...COURSE_NOTES_DEFAULT, ...(p.courseNotes || {}) },
+          myNotes: p.myNotes || {},
+          seed: ["cobalt", "emerald", "terracotta", "berry"].includes(p.seed) ? p.seed : d.seed,
+          mode: p.mode === "dark" || p.mode === "light" ? p.mode : d.mode,
+          haptics: typeof p.haptics === "boolean" ? p.haptics : true,
+          engine: p.engine === "nocookie" ? "nocookie" : "standard",
+          autoNext: typeof p.autoNext === "boolean" ? p.autoNext : true
+        };
+      } catch {
+        return memState || defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        memState = JSON.parse(JSON.stringify(state));
+      }
+      const badge = $("save-badge");
+      if (badge) {
+        badge.textContent = "Saved ✓";
+        badge.classList.add("ok");
+        clearTimeout(saveState._t);
+        saveState._t = setTimeout(() => badge.classList.remove("ok"), 1500);
+      }
+    }
+
+    let state = loadState();
+    let activeFilter = "all";
+    let searchQuery = "";
+    let notesTab = "class-notes";
+    let mobileTab = "class-notes";
+    let editingClass = false;
+    let sidebarHidden = false;
+    let notesWide = false;
+    let saveTimer = null;
+
+    // =====================================================================
+    // 4. YOUTUBE PLAYER CONTROLLER (IFrame API + Safe Direct Fallback)
+    // =====================================================================
+    let ytPlayer = null;
+    let ytApiReady = false;
+    let playerLoadedId = null;
+    let playerStarted = false;
+
+    function loadYouTubeApi() {
+      if (window.YT && window.YT.Player) { ytApiReady = true; return; }
+      if (document.getElementById("yt-api-script")) return;
+      const tag = document.createElement("script");
+      tag.id = "yt-api-script";
+      tag.src = "https://www.youtube.com/iframe_api";
+      tag.onerror = () => { ytApiReady = false; };
+      document.head.appendChild(tag);
+    }
+
+    window.onYouTubeIframeAPIReady = () => {
+      ytApiReady = true;
+      if (playerStarted) mountPlayer(state.currentId, true);
+    };
+
+    function clearPlayer() {
+      if (ytPlayer && typeof ytPlayer.destroy === "function") {
+        try { ytPlayer.destroy(); } catch {}
+      }
+      ytPlayer = null;
+      const mount = $("yt-mount");
+      if (mount) mount.innerHTML = "";
+    }
+
+    function mountPlayer(videoId, autoplay = false) {
+      $("player-error").classList.remove("show");
+      playerLoadedId = videoId;
+      const host = state.engine === "nocookie"
+        ? "https://www.youtube-nocookie.com"
+        : "https://www.youtube.com";
+      const isHttps = window.location.protocol === "https:";
+
+      if (state.engine === "standard" && ytApiReady && window.YT && window.YT.Player) {
+        clearPlayer();
+        const div = document.createElement("div");
+        div.id = "yt-api-holder";
+        $("yt-mount").appendChild(div);
+        const playerVars = {
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          autoplay: autoplay ? 1 : 0
+        };
+        if (isHttps) playerVars.origin = window.location.origin;
+        ytPlayer = new YT.Player("yt-api-holder", {
+          videoId,
+          width: "100%",
+          height: "100%",
+          host,
+          playerVars,
+          events: {
+            onStateChange: (ev) => {
+              if (ev.data === YT.PlayerState.ENDED && state.autoNext) {
+                const idx = getCurrent().n - 1;
+                if (!state.completed[videoId]) {
+                  state.completed[videoId] = true;
+                  saveState();
+                  renderAll();
+                }
+                if (idx < VIDEOS.length - 1) {
+                  showToast("Starting next class...");
+                  selectVideo(VIDEOS[idx + 1].id, true);
+                }
+              }
+            },
+            onError: (ev) => {
+              const code = ev.data;
+              Haptics.fire("error");
+              const msgMap = {
+                100: "Error 100: This video is private or has been removed.",
+                101: "Error 101: Embedded playback is blocked on this domain or network. Try Privacy Player or open on YouTube.",
+                150: "Error 150: Embedded playback is unavailable here. Try Privacy Player or open directly on YouTube.",
+                152: "Error 152: Player configuration error. Please try Privacy Player.",
+                153: "Error 153: Missing HTTP Referer. Open this app from an HTTPS link instead of a local file."
+              };
+              $("player-error-msg").textContent = msgMap[code] || `YouTube player error (${code}). Try Privacy Player or open on YouTube.`;
+              $("player-error").classList.add("show");
+            }
+          }
+        });
+      } else {
+        clearPlayer();
+        const iframe = document.createElement("iframe");
+        iframe.src = `${host}/embed/${videoId}?rel=0&modestbranding=1&playsinline=1${autoplay ? "&autoplay=1" : ""}`;
+        iframe.title = "YouTube class player";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        $("yt-mount").appendChild(iframe);
+      }
+
+      $("video-poster").classList.add("is-hidden");
+      playerStarted = true;
+    }
+
+    function seekToSeconds(sec) {
+      if (!playerStarted) mountPlayer(state.currentId, true);
+      if (ytPlayer && typeof ytPlayer.seekTo === "function") {
+        ytPlayer.seekTo(sec, true);
+        if (ytPlayer.playVideo) ytPlayer.playVideo();
+        showToast(`Jumped to ${fmtTime(sec)}`);
+      } else {
+        const host = state.engine === "nocookie" ? "https://www.youtube-nocookie.com" : "https://www.youtube.com";
+        const f = $("yt-mount").querySelector("iframe");
+        if (f) f.src = `${host}/embed/${state.currentId}?rel=0&playsinline=1&autoplay=1&start=${sec}`;
+        showToast(`Jumped to ${fmtTime(sec)}`);
+      }
+    }
+
+    function getCurrentTimestamp() {
+      try {
+        if (ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
+          return Math.floor(ytPlayer.getCurrentTime() || 0);
+        }
+      } catch {}
+      return 0;
+    }
+
+    function fmtTime(sec) {
+      const h = Math.floor(sec / 3600);
+      const m = Math.floor((sec % 3600) / 60);
+      const s = sec % 60;
+      return h > 0
+        ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
+        : `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    // =====================================================================
+    // 5. HELPERS
+    // =====================================================================
+    const $ = (id) => document.getElementById(id);
+    const getCurrent = () => VIDEOS.find(v => v.id === state.currentId) || VIDEOS[0];
+    const secLabel = (s) => s === "5000" ? "5000 MCQ" : s === "7500" ? "7500 MCQ" : "Special";
+    const hasNotes = (id) => !!(state.courseNotes[id] || "").trim() || !!(state.myNotes[id] || "").trim();
+    const wordCount = (t) => (t || "").trim() ? t.trim().split(/\s+/).length : 0;
+
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+
+    function formatInline(text) {
+      let out = esc(text);
+      // Clickable timestamps like [12:34] or [1:02:10]
+      out = out.replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, (m, ts) => {
+        const parts = ts.split(":").map(Number);
+        const sec = parts.length === 3 ? parts[0]*3600 + parts[1]*60 + parts[2] : parts[0]*60 + parts[1];
+        return `<button type="button" class="ts-chip haptic-target" data-seek="${sec}">⏱ ${ts}</button>`;
+      });
+      out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
+      out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      if (/^\s*(ans|answer)\s*[:\-–]/i.test(text)) {
+        out = `<span class="ans-pill">${out}</span>`;
+      }
+      return out;
+    }
+
+    function renderMd(md) {
+      if (!md || !md.trim()) return "";
+      const lines = md.replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let ul = false, ol = false;
+      const close = () => { if (ul) { out.push("</ul>"); ul = false; } if (ol) { out.push("</ol>"); ol = false; } };
+      for (const raw of lines) {
+        const t = raw.trim();
+        if (!t) { close(); continue; }
+        if (/^-{3,}$/.test(t)) { close(); out.push("<hr/>"); continue; }
+        if (t.startsWith("### ")) { close(); out.push(`<h3>${formatInline(t.slice(4))}</h3>`); continue; }
+        if (t.startsWith("## ")) { close(); out.push(`<h2>${formatInline(t.slice(3))}</h2>`); continue; }
+        if (t.startsWith("# ")) { close(); out.push(`<h1>${formatInline(t.slice(2))}</h1>`); continue; }
+        if (t.startsWith("> ")) { close(); out.push(`<blockquote>${formatInline(t.slice(2))}</blockquote>`); continue; }
+        if (/^[-*•]\s+/.test(t)) { if (ol) { out.push("</ol>"); ol = false; } if (!ul) { out.push("<ul>"); ul = true; } out.push(`<li>${formatInline(t.replace(/^[-*•]\s+/, ""))}</li>`); continue; }
+        if (/^\d+\.\s+/.test(t)) { if (ul) { out.push("</ul>"); ul = false; } if (!ol) { out.push("<ol>"); ol = true; } out.push(`<li>${formatInline(t.replace(/^\d+\.\s+/, ""))}</li>`); continue; }
+        close();
+        out.push(`<p>${formatInline(t)}</p>`);
+      }
+      close();
+      return out.join("\n");
+    }
+
+    function showToast(msg) {
+      const host = $("toast-host");
+      host.innerHTML = "";
+      const el = document.createElement("div");
+      el.className = "m3-snackbar";
+      el.textContent = msg;
+      host.appendChild(el);
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 200ms";
+        setTimeout(() => { if (el.parentNode) el.remove(); }, 220);
+      }, 2100);
+    }
+
+    function dlFile(name, text, type) {
+      const b = new Blob([text], { type });
+      const u = URL.createObjectURL(b);
+      const a = document.createElement("a");
+      a.href = u; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 400);
+    }
+
+    // =====================================================================
+    // 6. THEME & RESPONSIVE MOUNT
+    // =====================================================================
+    function applyTheme() {
+      document.documentElement.dataset.theme = state.seed;
+      document.documentElement.dataset.mode = state.mode;
+      $("mode-icon").textContent = state.mode === "dark" ? "☀️" : "🌙";
+      document.querySelectorAll(".seed-dot").forEach(d => {
+        d.classList.toggle("active", d.dataset.seed === state.seed);
+      });
+      const hBtn = $("btn-haptics");
+      hBtn.classList.toggle("is-on", state.haptics);
+      hBtn.title = `Haptics & tactile sound: ${state.haptics ? "ON" : "OFF"}`;
+      $("btn-engine-std").classList.toggle("active", state.engine === "standard");
+      $("btn-engine-nc").classList.toggle("active", state.engine === "nocookie");
+      $("btn-auto-next").textContent = `Auto-Next: ${state.autoNext ? "ON" : "OFF"}`;
+      $("btn-auto-next").classList.toggle("active", state.autoNext);
+    }
+
+    function syncResponsiveLayout() {
+      const isDesk = window.innerWidth >= 1080;
+      const card = $("notes-card");
+      const deskHost = $("desktop-notes-host");
+      const mobHost = $("mobile-notes-host");
+      $("btn-sidebar-toggle").style.display = isDesk ? "grid" : "none";
+      $("btn-widen-notes").style.display = isDesk ? "grid" : "none";
+
+      if (isDesk) {
+        if (card.parentElement !== deskHost) deskHost.appendChild(card);
+        deskHost.classList.remove("hidden");
+        mobHost.classList.add("hidden");
+        $("mobile-playlist-wrap").classList.add("hidden");
+      } else {
+        deskHost.classList.add("hidden");
+        if (card.parentElement !== mobHost) mobHost.appendChild(card);
+        const showNotes = mobileTab === "class-notes" || mobileTab === "my-notes";
+        mobHost.classList.toggle("hidden", !showNotes);
+        $("mobile-playlist-wrap").classList.toggle("hidden", mobileTab !== "playlist");
+        if (showNotes) notesTab = mobileTab;
+      }
+      document.querySelectorAll(".mobile-nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.mtab === mobileTab);
+      });
+    }
+
+    // =====================================================================
+    // 7. RENDERERS
+    // =====================================================================
+    function renderProgress() {
+      const done = VIDEOS.filter(v => state.completed[v.id]).length;
+      const ratio = done / VIDEOS.length;
+      const offset = 140 * (1 - ratio);
+      $("header-wave-fg").setAttribute("stroke-dashoffset", String(offset));
+      $("mobile-wave-fg").setAttribute("stroke-dashoffset", String(offset));
+      $("header-progress-readout").textContent = `${done} / ${VIDEOS.length} (${Math.round(ratio * 100)}%)`;
+      $("mobile-progress-readout").textContent = `${done} / ${VIDEOS.length} Done`;
+    }
+
+    function getFiltered() {
+      const q = searchQuery.trim().toLowerCase();
+      return VIDEOS.filter(v => {
+        if (activeFilter === "5000" && v.s !== "5000") return false;
+        if (activeFilter === "7500" && v.s !== "7500") return false;
+        if (activeFilter === "special" && v.s !== "special") return false;
+        if (activeFilter === "done" && !state.completed[v.id]) return false;
+        if (activeFilter === "notes" && !hasNotes(v.id)) return false;
+        if (activeFilter === "saved" && !state.bookmarks[v.id]) return false;
+        if (q) return `${v.n} class ${v.n} set ${v.t} ${secLabel(v.s)}`.toLowerCase().includes(q);
+        return true;
+      });
+    }
+
+    function renderChips(id) {
+      const done = VIDEOS.filter(v => state.completed[v.id]).length;
+      const nt = VIDEOS.filter(v => hasNotes(v.id)).length;
+      const sv = VIDEOS.filter(v => state.bookmarks[v.id]).length;
+      const defs = [
+        ["all", `All (${VIDEOS.length})`],
+        ["5000", "5000 MCQ"],
+        ["7500", "7500 MCQ"],
+        ["special", "Special"],
+        ["done", `Done (${done})`],
+        ["notes", `Notes (${nt})`],
+        ["saved", `Saved (${sv})`]
+      ];
+      const wrap = $(id);
+      wrap.innerHTML = defs.map(([k, lbl]) =>
+        `<button type="button" data-f="${k}" class="m3-chip haptic-target ${activeFilter === k ? "active" : ""}">${lbl}</button>`
+      ).join("");
+      wrap.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          Haptics.fire("tap");
+          activeFilter = btn.dataset.f;
+          renderPlaylist();
+        });
+      });
+    }
+
+    function renderPlaylist() {
+      renderChips("chips-desk");
+      renderChips("chips-mob");
+      const list = getFiltered();
+      $("meta-count-desk").textContent = list.length === VIDEOS.length ? `All ${VIDEOS.length} classes` : `Showing ${list.length} of ${VIDEOS.length}`;
+      $("clear-desk").classList.toggle("hidden", !searchQuery);
+
+      const html = list.length ? list.map(v => {
+        const active = v.id === state.currentId;
+        const done = !!state.completed[v.id];
+        const saved = !!state.bookmarks[v.id];
+        const noted = hasNotes(v.id);
+        return `
+          <div class="pl-item ${active ? "active" : ""}" data-vid="${v.id}">
+            <div class="pl-thumb-wrap">
+              <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy" />
+              <span class="pl-num">#${v.n}</span>
+              <span class="pl-dur">${v.dur}</span>
+            </div>
+            <div class="pl-body">
+              <div class="pl-title">${esc(v.t)}</div>
+              <div class="pl-badges">
+                <span>${secLabel(v.s)}</span>
+                ${noted ? `<span style="color:var(--success);font-weight:700">&bull; Notes</span>` : ""}
+                ${saved ? `<span style="color:var(--warning)">★</span>` : ""}
+              </div>
+            </div>
+            <button type="button" class="pl-check haptic-target ${done ? "done" : ""}" data-chk="${v.id}" title="${done ? "Mark incomplete" : "Mark completed"}">✓</button>
+          </div>
+        `;
+      }).join("") : `<div style="text-align:center;padding:30px 12px;color:var(--on-surface-variant);font-size:13px">No matching classes found. Try clearing your search or filter.</div>`;
+
+      ["list-desk", "list-mob"].forEach(id => {
+        const el = $(id);
+        el.innerHTML = html;
+        el.querySelectorAll("[data-vid]").forEach(row => {
+          row.addEventListener("click", (e) => {
+            const c = e.target.closest("[data-chk]");
+            if (c) { e.stopPropagation(); toggleDone(c.dataset.chk, c); return; }
+            selectVideo(row.dataset.vid, true);
+          });
+        });
+      });
+    }
+
+    function renderStage() {
+      const v = getCurrent();
+      const idx = v.n - 1;
+      $("badge-num").textContent = `Class ${v.n} / ${VIDEOS.length}`;
+      $("badge-sec").textContent = secLabel(v.s);
+      $("badge-dur").textContent = v.dur;
+      $("badge-has-note").classList.toggle("hidden", !(state.courseNotes[v.id] || "").trim());
+      $("stage-title").textContent = v.t;
+      $("poster-title").textContent = `Class ${v.n}: ${v.t}`;
+      $("poster-img").src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+
+      const ytUrl = `https://www.youtube.com/watch?v=${v.id}&list=${PLAYLIST_ID}`;
+      $("link-yt").href = ytUrl;
+      $("btn-error-yt").href = ytUrl;
+
+      $("btn-prev").disabled = idx <= 0;
+      $("btn-next").disabled = idx >= VIDEOS.length - 1;
+
+      const done = !!state.completed[v.id];
+      $("done-icon").textContent = done ? "✓" : "○";
+      $("done-label").textContent = done ? "Completed" : "Complete";
+      $("btn-done").classList.toggle("completed", done);
+
+      const saved = !!state.bookmarks[v.id];
+      $("save-icon").textContent = saved ? "★" : "☆";
+      $("btn-save").classList.toggle("saved", saved);
+
+      if (playerStarted && playerLoadedId !== v.id) {
+        mountPlayer(v.id, true);
+      } else if (!playerStarted) {
+        $("video-poster").classList.remove("is-hidden");
+      }
+    }
+
+    function renderNotes() {
+      const v = getCurrent();
+      $("ntab-class").classList.toggle("active", notesTab === "class-notes");
+      $("ntab-my").classList.toggle("active", notesTab === "my-notes");
+      $("body-class-notes").classList.toggle("hidden", notesTab !== "class-notes");
+      $("body-my-notes").classList.toggle("hidden", notesTab !== "my-notes");
+      $("class-note-title").textContent = `Class ${v.n} Notes`;
+
+      const cn = state.courseNotes[v.id] || "";
+      $("editor-class").value = cn;
+      $("count-class").textContent = `${wordCount(cn)} words`;
+
+      if (editingClass) {
+        $("preview-wrap").classList.add("hidden");
+        $("edit-wrap").classList.remove("hidden");
+        $("btn-edit-class").textContent = "Preview";
+      } else {
+        $("edit-wrap").classList.add("hidden");
+        $("preview-wrap").classList.remove("hidden");
+        $("btn-edit-class").textContent = cn.trim() ? "Edit" : "Edit / Paste";
+        if (cn.trim()) {
+          $("empty-class-notes").classList.add("hidden");
+          $("md-output").classList.remove("hidden");
+          $("md-output").innerHTML = renderMd(cn);
+          $("md-output").querySelectorAll("[data-seek]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              Haptics.fire("select");
+              seekToSeconds(Number(btn.dataset.seek));
+            });
+          });
+        } else {
+          $("md-output").classList.add("hidden");
+          $("empty-class-notes").classList.remove("hidden");
+        }
+      }
+
+      const mn = state.myNotes[v.id] || "";
+      $("editor-my").value = mn;
+      $("count-my").textContent = `${mn.length} chars`;
+    }
+
+    function renderAll() {
+      applyTheme();
+      syncResponsiveLayout();
+      renderProgress();
+      renderStage();
+      renderNotes();
+      renderPlaylist();
+    }
+
+    // =====================================================================
+    // 8. ACTIONS & EVENTS
+    // =====================================================================
+    function selectVideo(id, autoPlay = false) {
+      if (!VIDEOS.some(v => v.id === id)) return;
+      Haptics.fire("select");
+      state.currentId = id;
+      editingClass = false;
+      saveState();
+      if (window.innerWidth < 1080 && mobileTab === "playlist") mobileTab = "class-notes";
+      renderAll();
+      if (autoPlay) mountPlayer(id, true);
+      const activeEl = $("list-desk").querySelector(`[data-vid="${id}"]`);
+      if (activeEl) activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+
+    function toggleDone(id, btnEl) {
+      if (state.completed[id]) {
+        delete state.completed[id];
+        Haptics.fire("toggleOff");
+      } else {
+        state.completed[id] = true;
+        Haptics.fire("complete");
+        if (btnEl) {
+          btnEl.classList.remove("pop-anim");
+          void btnEl.offsetWidth;
+          btnEl.classList.add("pop-anim");
+          celebrationBurst(btnEl);
+        }
+        showToast("Class marked complete");
+      }
+      saveState();
+      renderProgress();
+      renderStage();
+      renderPlaylist();
+    }
+
+    function toggleBookmark(id) {
+      if (state.bookmarks[id]) {
+        delete state.bookmarks[id];
+        Haptics.fire("toggleOff");
+        showToast("Bookmark removed");
+      } else {
+        state.bookmarks[id] = true;
+        Haptics.fire("toggleOn");
+        showToast("Class saved ★");
+      }
+      saveState();
+      renderStage();
+      renderPlaylist();
+    }
+
+    function insertText(ta, text) {
+      const s = ta.selectionStart ?? ta.value.length;
+      const e = ta.selectionEnd ?? ta.value.length;
+      ta.value = ta.value.slice(0, s) + text + ta.value.slice(e);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = s + text.length;
+      ta.dispatchEvent(new Event("input"));
+    }
+
+    function scheduleSave(fn) {
+      const badge = $("save-badge");
+      if (badge) { badge.textContent = "Saving..."; badge.classList.remove("ok"); }
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { fn(); saveState(); }, 260);
+    }
+
+    // Bind Controls
+    $("btn-hero-play").addEventListener("click", () => {
+      Haptics.fire("select");
+      mountPlayer(state.currentId, true);
+    });
+
+    $("btn-prev").addEventListener("click", () => {
+      const idx = getCurrent().n - 1;
+      if (idx > 0) selectVideo(VIDEOS[idx - 1].id, playerStarted);
+    });
+    $("btn-next").addEventListener("click", () => {
+      const idx = getCurrent().n - 1;
+      if (idx < VIDEOS.length - 1) selectVideo(VIDEOS[idx + 1].id, playerStarted);
+    });
+    $("btn-done").addEventListener("click", (e) => toggleDone(state.currentId, e.currentTarget));
+    $("btn-save").addEventListener("click", () => toggleBookmark(state.currentId));
+
+    $("btn-engine-std").addEventListener("click", () => {
+      Haptics.fire("tap");
+      state.engine = "standard";
+      saveState(); applyTheme();
+      if (playerStarted) mountPlayer(state.currentId, true);
+      showToast("Switched to Standard YouTube Player");
+    });
+    $("btn-engine-nc").addEventListener("click", () => {
+      Haptics.fire("tap");
+      state.engine = "nocookie";
+      saveState(); applyTheme();
+      if (playerStarted) mountPlayer(state.currentId, true);
+      showToast("Switched to Privacy Player");
+    });
+    $("btn-retry-nocookie").addEventListener("click", () => {
+      Haptics.fire("tap");
+      state.engine = "nocookie";
+      saveState(); applyTheme();
+      mountPlayer(state.currentId, true);
+    });
+    $("btn-auto-next").addEventListener("click", () => {
+      state.autoNext = !state.autoNext;
+      Haptics.fire(state.autoNext ? "toggleOn" : "toggleOff");
+      saveState(); applyTheme();
+    });
+
+    $("btn-haptics").addEventListener("click", () => {
+      state.haptics = !state.haptics;
+      saveState(); applyTheme();
+      if (state.haptics) Haptics.fire("toggleOn");
+      showToast(`Haptics ${state.haptics ? "ON" : "OFF"}`);
+    });
+    $("btn-mode").addEventListener("click", () => {
+      Haptics.fire("toggleOn");
+      state.mode = state.mode === "dark" ? "light" : "dark";
+      saveState(); applyTheme();
+    });
+    document.querySelectorAll(".seed-dot").forEach(dot => {
+      dot.addEventListener("click", () => {
+        Haptics.fire("select");
+        state.seed = dot.dataset.seed;
+        saveState(); applyTheme();
+        showToast(`Theme: ${dot.title}`);
+      });
+    });
+
+    $("btn-sidebar-toggle").addEventListener("click", () => {
+      Haptics.fire("tap");
+      sidebarHidden = !sidebarHidden;
+      $("playlist-sidebar").classList.toggle("is-collapsed", sidebarHidden);
+    });
+    $("btn-widen-notes").addEventListener("click", () => {
+      Haptics.fire("tap");
+      notesWide = !notesWide;
+      $("notes-card").classList.toggle("is-wide", notesWide);
+    });
+    $("btn-jump-active").addEventListener("click", () => {
+      Haptics.fire("tap");
+      const el = $("list-desk").querySelector(`[data-vid="${state.currentId}"]`);
+      if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
+
+    const onSearch = (val) => {
+      searchQuery = val;
+      if ($("search-desk").value !== val) $("search-desk").value = val;
+      if ($("search-mob").value !== val) $("search-mob").value = val;
+      renderPlaylist();
+    };
+    $("search-desk").addEventListener("input", e => onSearch(e.target.value));
+    $("search-mob").addEventListener("input", e => onSearch(e.target.value));
+    $("clear-desk").addEventListener("click", () => { Haptics.fire("tap"); onSearch(""); });
+
+    $("ntab-class").addEventListener("click", () => {
+      Haptics.fire("tap"); notesTab = "class-notes";
+      if (window.innerWidth < 1080) mobileTab = "class-notes";
+      syncResponsiveLayout(); renderNotes();
+    });
+    $("ntab-my").addEventListener("click", () => {
+      Haptics.fire("tap"); notesTab = "my-notes";
+      if (window.innerWidth < 1080) mobileTab = "my-notes";
+      syncResponsiveLayout(); renderNotes();
+    });
+    document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        Haptics.fire("tap");
+        mobileTab = btn.dataset.mtab;
+        if (mobileTab !== "playlist") notesTab = mobileTab;
+        syncResponsiveLayout(); renderNotes();
+      });
+    });
+
+    $("btn-edit-class").addEventListener("click", () => {
+      Haptics.fire("tap"); editingClass = !editingClass; renderNotes();
+      if (editingClass) $("editor-class").focus();
+    });
+    $("btn-empty-paste").addEventListener("click", () => {
+      Haptics.fire("tap"); editingClass = true; renderNotes(); $("editor-class").focus();
+    });
+    $("btn-done-edit").addEventListener("click", () => {
+      Haptics.fire("toggleOn"); editingClass = false; renderNotes(); renderStage(); renderPlaylist();
+    });
+    $("editor-class").addEventListener("input", (e) => {
+      const val = e.target.value;
+      const vid = state.currentId;
+      $("count-class").textContent = `${wordCount(val)} words`;
+      scheduleSave(() => {
+        if (val.trim()) state.courseNotes[vid] = val; else delete state.courseNotes[vid];
+        renderStage(); renderPlaylist();
+      });
+    });
+    document.querySelectorAll("[data-md]").forEach(btn => {
+      btn.addEventListener("click", () => { Haptics.fire("tap"); insertText($("editor-class"), btn.dataset.md); });
+    });
+
+    $("editor-my").addEventListener("input", (e) => {
+      const val = e.target.value;
+      const vid = state.currentId;
+      $("count-my").textContent = `${val.length} chars`;
+      scheduleSave(() => {
+        if (val.trim()) state.myNotes[vid] = val; else delete state.myNotes[vid];
+        renderPlaylist();
+      });
+    });
+    $("btn-insert-ts").addEventListener("click", () => {
+      Haptics.fire("select");
+      const ts = fmtTime(getCurrentTimestamp());
+      const ta = $("editor-my");
+      const pre = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+      insertText(ta, `${pre}[${ts}] `);
+      showToast(`Timestamp [${ts}] added`);
+    });
+    document.querySelectorAll("[data-tag]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        Haptics.fire("tap");
+        const ta = $("editor-my");
+        const pre = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+        insertText(ta, pre + btn.dataset.tag);
+      });
+    });
+    $("btn-copy-my").addEventListener("click", async () => {
+      const txt = $("editor-my").value;
+      if (!txt.trim()) { showToast("No personal notes to copy"); return; }
+      try { await navigator.clipboard.writeText(txt); Haptics.fire("toggleOn"); showToast("Copied ✓"); }
+      catch { showToast("Copy unavailable"); }
+    });
+    $("btn-clear-my").addEventListener("click", () => {
+      if (!(state.myNotes[state.currentId] || "").trim()) return;
+      if (!confirm("Clear your personal notes for this class?")) return;
+      Haptics.fire("toggleOff");
+      delete state.myNotes[state.currentId];
+      saveState(); renderNotes(); renderPlaylist();
+    });
+    $("btn-dl-md").addEventListener("click", () => {
+      Haptics.fire("select");
+      const v = getCurrent();
+      const md = `# Class ${v.n}: ${v.t}\n\nVideo: https://www.youtube.com/watch?v=${v.id}&list=${PLAYLIST_ID}\nDuration: ${v.dur}\n\n## Class Notes\n\n${state.courseNotes[v.id] || "_Not added yet._"}\n\n## My Notes\n\n${state.myNotes[v.id] || "_Empty._"}\n`;
+      dlFile(`eduteria-class-${v.n}.md`, md, "text/markdown;charset=utf-8");
+      showToast(`Saved eduteria-class-${v.n}.md`);
+    });
+
+    // Backup Modal
+    const openModal = () => {
+      Haptics.fire("tap");
+      $("st-done").textContent = VIDEOS.filter(v => state.completed[v.id]).length;
+      $("st-notes").textContent = VIDEOS.filter(v => hasNotes(v.id)).length;
+      $("st-saved").textContent = VIDEOS.filter(v => state.bookmarks[v.id]).length;
+      $("modal-backup").classList.add("open");
+    };
+    $("btn-backup").addEventListener("click", openModal);
+    $("btn-close-backup").addEventListener("click", () => { Haptics.fire("tap"); $("modal-backup").classList.remove("open"); });
+    $("modal-backup").addEventListener("click", e => { if (e.target === $("modal-backup")) $("modal-backup").classList.remove("open"); });
+
+    $("btn-export-json").addEventListener("click", () => {
+      Haptics.fire("select");
+      dlFile("eduteria-backup.json", JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2), "application/json");
+      showToast("Backup downloaded!");
+    });
+    $("input-import-json").addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(String(r.result));
+          if (d.completed) state.completed = { ...state.completed, ...d.completed };
+          if (d.bookmarks) state.bookmarks = { ...state.bookmarks, ...d.bookmarks };
+          if (d.courseNotes) state.courseNotes = { ...state.courseNotes, ...d.courseNotes };
+          if (d.myNotes) state.myNotes = { ...state.myNotes, ...d.myNotes };
+          if (d.currentId && VIDEOS.some(v => v.id === d.currentId)) state.currentId = d.currentId;
+          saveState(); renderAll(); openModal(); Haptics.fire("complete");
+          showToast("Backup imported ✓");
+        } catch {
+          Haptics.fire("error");
+          showToast("Invalid JSON file");
+        }
+      };
+      r.readAsText(f);
+      e.target.value = "";
+    });
+    $("btn-reset-all").addEventListener("click", () => {
+      if (!confirm("Reset all saved progress, bookmarks, and notes?")) return;
+      Haptics.fire("error");
+      state = defaultState();
+      saveState(); renderAll(); openModal();
+      showToast("Local data reset");
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "[") { const i = getCurrent().n - 1; if (i > 0) selectVideo(VIDEOS[i - 1].id, playerStarted); }
+      else if (e.key === "]") { const i = getCurrent().n - 1; if (i < VIDEOS.length - 1) selectVideo(VIDEOS[i + 1].id, playerStarted); }
+      else if (e.key === "m" || e.key === "M") toggleDone(state.currentId, $("btn-done"));
+      else if (e.key === "/") { e.preventDefault(); if (window.innerWidth >= 1080) $("search-desk").focus(); else { mobileTab = "playlist"; syncResponsiveLayout(); $("search-mob").focus(); } }
+    });
+
+    window.addEventListener("resize", syncResponsiveLayout);
+
+    // Boot!
+    loadYouTubeApi();
+    renderAll();
+  </script>
+</body>
+</html>
