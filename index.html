@@ -1,1660 +1,1085 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="cobalt" data-mode="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="description" content="Edu Teria 5000 & 7500 MCQ Course Study Hub by Jagdev Sir — Material 3 Expressive UI with side-by-side notes, timestamps, progress tracking, and tactile haptics." />
-  <title>Edu Teria Study Hub — Complete MCQ Course</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='20' fill='%231F57D6'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='white'%3EET%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0B0C0F" />
+  <meta name="description" content="Edu Teria Study Hub — Watch all 153 Edu Teria 5000 & 7500 MCQ classes with side-by-side notes, clickable timestamps, and a smart study planner." />
+  <title>Edu Teria Study</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F59E0B'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%230B0C0F'%3EET%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
-       MATERIAL 3 EXPRESSIVE — DYNAMIC TONAL COLOR SCHEMES
+       DESIGN TOKENS — OLED DARK, AMBER ACCENT, CORAL WATCH PILL
        ===================================================================== */
     :root {
+      --bg: #0B0C0F;
+      --bg-elev: #12141A;
+      --card: #161820;
+      --card-hover: #1C1F2A;
+      --card-soft: #222633;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #F7F8FA;
+      --text-muted: #9398A6;
+      --text-dim: #6C7280;
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --coral: #EF4444;
+      --coral-hover: #F25757;
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --nav-bg: rgba(14, 15, 20, 0.9);
       --font-display: "Outfit", "Inter", system-ui, -apple-system, sans-serif;
       --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-      /* Expressive Spring Curves */
-      --spring-spatial: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --spring-fast: cubic-bezier(0.2, 1.35, 0.35, 1);
-      --ease-effects: cubic-bezier(0.2, 0, 0, 1);
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-
-      /* Expressive Radii */
-      --r-xs: 10px;
-      --r-sm: 14px;
-      --r-md: 18px;
-      --r-lg: 24px;
-      --r-xl: 28px;
-      --r-2xl: 34px;
-      --r-pill: 9999px;
-
-      /* Default Light Neutrals */
-      --scrim: rgba(15, 23, 42, 0.44);
-      --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.04);
-      --shadow-2: 0 4px 14px rgba(15, 23, 42, 0.08), 0 14px 34px rgba(15, 23, 42, 0.06);
-      --shadow-fab: 0 6px 20px -4px color-mix(in srgb, var(--primary) 42%, transparent);
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease: cubic-bezier(0.2, 0, 0, 1);
+      --r-sm: 12px;
+      --r-md: 16px;
+      --r-lg: 22px;
+      --r-xl: 26px;
+      --pill: 9999px;
+      --nav-h: 68px;
+      --max-w: 820px;
     }
 
-    /* Seed: Cobalt (Default Light) */
-    [data-theme="cobalt"][data-mode="light"] {
-      --primary: #1F57D6;
-      --on-primary: #FFFFFF;
-      --primary-container: #DCE6FF;
-      --on-primary-container: #001B5E;
-      --secondary: #485E88;
-      --secondary-container: #E2EAF8;
-      --on-secondary-container: #132A52;
-      --tertiary: #D6456B;
-      --on-tertiary: #FFFFFF;
-      --tertiary-container: #FFE0E7;
-      --on-tertiary-container: #5C0823;
-      --success: #0F8A5F;
-      --success-container: #D3F5E7;
-      --on-success-container: #003824;
-      --warning: #B86B00;
-      --warning-container: #FFECCB;
-      --error: #BA1A1A;
-      --error-container: #FFDAD6;
-      --surface: #F4F6FC;
-      --surface-dim: #E6EBF6;
-      --surface-lowest: #FFFFFF;
-      --surface-low: #EEF2FA;
-      --surface-container: #E9EEF8;
-      --surface-high: #E0E7F4;
-      --surface-highest: #D6DFEF;
-      --on-surface: #141B2D;
-      --on-surface-variant: #4D5871;
-      --outline: #79849E;
-      --outline-variant: #CFD8EA;
-    }
-    [data-theme="cobalt"][data-mode="dark"] {
-      --primary: #A9C2FF;
-      --on-primary: #002C80;
-      --primary-container: #0E3EA8;
-      --on-primary-container: #DCE6FF;
-      --secondary: #B4C7EB;
-      --secondary-container: #2A3956;
-      --on-secondary-container: #DBE6FA;
-      --tertiary: #FFB1C2;
-      --on-tertiary: #650628;
-      --tertiary-container: #8B1C40;
-      --on-tertiary-container: #FFE0E7;
-      --success: #6EE3B3;
-      --success-container: #0D4B34;
-      --on-success-container: #D3F5E7;
-      --warning: #FFCC7A;
-      --warning-container: #543300;
-      --error: #FFB4AB;
-      --error-container: #93000A;
-      --surface: #0D111A;
-      --surface-dim: #090C13;
-      --surface-lowest: #070A10;
-      --surface-low: #131926;
-      --surface-container: #182030;
-      --surface-high: #1F293C;
-      --surface-highest: #28344B;
-      --on-surface: #E5EBF7;
-      --on-surface-variant: #A8B4CD;
-      --outline: #6B7792;
-      --outline-variant: #2D384F;
-    }
-
-    /* Seed: Emerald */
-    [data-theme="emerald"][data-mode="light"] {
-      --primary: #0A7A59;
-      --on-primary: #FFFFFF;
-      --primary-container: #C5F5E1;
-      --on-primary-container: #002A1D;
-      --secondary: #3D6557;
-      --secondary-container: #DCEEE6;
-      --on-secondary-container: #113428;
-      --tertiary: #C4631A;
-      --on-tertiary: #FFFFFF;
-      --tertiary-container: #FFE3CE;
-      --on-tertiary-container: #471D00;
-      --success: #0F8A5F;
-      --success-container: #C5F5E1;
-      --on-success-container: #002A1D;
-      --warning: #B86B00;
-      --warning-container: #FFECCB;
-      --error: #BA1A1A;
-      --error-container: #FFDAD6;
-      --surface: #F2F8F5;
-      --surface-dim: #E3EEE8;
-      --surface-lowest: #FFFFFF;
-      --surface-low: #ECF4F0;
-      --surface-container: #E4EFE9;
-      --surface-high: #DCE9E2;
-      --surface-highest: #D1E1D8;
-      --on-surface: #12201B;
-      --on-surface-variant: #465B53;
-      --outline: #70867D;
-      --outline-variant: #C7D9D1;
-    }
-    [data-theme="emerald"][data-mode="dark"] {
-      --primary: #7CE4BD;
-      --on-primary: #003827;
-      --primary-container: #005B3F;
-      --on-primary-container: #C5F5E1;
-      --secondary: #A9CEC0;
-      --secondary-container: #243F35;
-      --on-secondary-container: #D3ECE2;
-      --tertiary: #FFB785;
-      --on-tertiary: #522300;
-      --tertiary-container: #7C3804;
-      --on-tertiary-container: #FFE3CE;
-      --success: #7CE4BD;
-      --success-container: #0C4B35;
-      --on-success-container: #C5F5E1;
-      --warning: #FFCC7A;
-      --warning-container: #543300;
-      --error: #FFB4AB;
-      --error-container: #93000A;
-      --surface: #0C1411;
-      --surface-dim: #080E0C;
-      --surface-lowest: #060A09;
-      --surface-low: #121D19;
-      --surface-container: #172520;
-      --surface-high: #1E3029;
-      --surface-highest: #273B33;
-      --on-surface: #E1EFE9;
-      --on-surface-variant: #9EB9AE;
-      --outline: #617C72;
-      --outline-variant: #2A3F37;
-    }
-
-    /* Seed: Terracotta */
-    [data-theme="terracotta"][data-mode="light"] {
-      --primary: #C24927;
-      --on-primary: #FFFFFF;
-      --primary-container: #FFE0D5;
-      --on-primary-container: #491200;
-      --secondary: #755449;
-      --secondary-container: #F5E1DA;
-      --on-secondary-container: #311B13;
-      --tertiary: #0F7682;
-      --on-tertiary: #FFFFFF;
-      --tertiary-container: #CCF1F6;
-      --on-tertiary-container: #002F35;
-      --success: #168058;
-      --success-container: #D2F4E5;
-      --on-success-container: #00311F;
-      --warning: #B56900;
-      --warning-container: #FFEBC8;
-      --error: #BA1A1A;
-      --error-container: #FFDAD6;
-      --surface: #FCF6F3;
-      --surface-dim: #F2E6E0;
-      --surface-lowest: #FFFFFF;
-      --surface-low: #F8EFEA;
-      --surface-container: #F3E8E2;
-      --surface-high: #ECE0D9;
-      --surface-highest: #E4D5CD;
-      --on-surface: #231814;
-      --on-surface-variant: #614E46;
-      --outline: #8D766D;
-      --outline-variant: #DFCEC6;
-    }
-    [data-theme="terracotta"][data-mode="dark"] {
-      --primary: #FFB49E;
-      --on-primary: #5D1905;
-      --primary-container: #8F2C0E;
-      --on-primary-container: #FFE0D5;
-      --secondary: #E0BFB3;
-      --secondary-container: #4A332A;
-      --on-secondary-container: #F8E2DA;
-      --tertiary: #84DAE6;
-      --on-tertiary: #00363D;
-      --tertiary-container: #00545E;
-      --on-tertiary-container: #CCF1F6;
-      --success: #71E0B3;
-      --success-container: #0B4A32;
-      --on-success-container: #D2F4E5;
-      --warning: #FFCC7A;
-      --warning-container: #543300;
-      --error: #FFB4AB;
-      --error-container: #93000A;
-      --surface: #17100D;
-      --surface-dim: #110B09;
-      --surface-lowest: #0D0807;
-      --surface-low: #1F1612;
-      --surface-container: #271C17;
-      --surface-high: #31231E;
-      --surface-highest: #3C2C25;
-      --on-surface: #F3E6E0;
-      --on-surface-variant: #C4ADA4;
-      --outline: #836C62;
-      --outline-variant: #44332C;
-    }
-
-    /* Seed: Berry */
-    [data-theme="berry"][data-mode="light"] {
-      --primary: #B82568;
-      --on-primary: #FFFFFF;
-      --primary-container: #FFD9E7;
-      --on-primary-container: #4B0024;
-      --secondary: #754E60;
-      --secondary-container: #F7DFE9;
-      --on-secondary-container: #301622;
-      --tertiary: #7A6300;
-      --on-tertiary: #FFFFFF;
-      --tertiary-container: #FBE9A6;
-      --on-tertiary-container: #2E2400;
-      --success: #0F8A5F;
-      --success-container: #D3F5E7;
-      --on-success-container: #003824;
-      --warning: #B56900;
-      --warning-container: #FFEBC8;
-      --error: #BA1A1A;
-      --error-container: #FFDAD6;
-      --surface: #FCF5F8;
-      --surface-dim: #F2E4EB;
-      --surface-lowest: #FFFFFF;
-      --surface-low: #F8EEF2;
-      --surface-container: #F3E7EC;
-      --surface-high: #ECDEE4;
-      --surface-highest: #E3D2DA;
-      --on-surface: #23161C;
-      --on-surface-variant: #614A54;
-      --outline: #8C737F;
-      --outline-variant: #DECBD4;
-    }
-    [data-theme="berry"][data-mode="dark"] {
-      --primary: #FFAEC9;
-      --on-primary: #630030;
-      --primary-container: #8E114D;
-      --on-primary-container: #FFD9E7;
-      --secondary: #DEB9C9;
-      --secondary-container: #492E3B;
-      --on-secondary-container: #F8DFEA;
-      --tertiary: #E7CE68;
-      --on-tertiary: #3C2F00;
-      --tertiary-container: #584600;
-      --on-tertiary-container: #FBE9A6;
-      --success: #71E0B3;
-      --success-container: #0B4A32;
-      --on-success-container: #D3F5E7;
-      --warning: #FFCC7A;
-      --warning-container: #543300;
-      --error: #FFB4AB;
-      --error-container: #93000A;
-      --surface: #170F13;
-      --surface-dim: #110B0E;
-      --surface-lowest: #0D080A;
-      --surface-low: #1F151A;
-      --surface-container: #271B21;
-      --surface-high: #31222A;
-      --surface-highest: #3C2B34;
-      --on-surface: #F3E5EB;
-      --on-surface-variant: #C4AAB6;
-      --outline: #826A76;
-      --outline-variant: #44313B;
-    }
-
-    /* =====================================================================
-       BASE RESET & LAYOUT
-       ===================================================================== */
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--surface);
-      color: var(--on-surface);
+      background: var(--bg);
+      color: var(--text);
       font-family: var(--font-sans);
       font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
-      transition: background-color 280ms var(--ease-effects), color 220ms var(--ease-effects);
       overflow-x: hidden;
     }
     button, input, textarea { font-family: inherit; color: inherit; }
     button { border: 0; background: none; cursor: pointer; }
     a { color: inherit; text-decoration: none; }
 
-    .app-shell {
-      display: flex;
-      flex-direction: column;
-      min-height: 100dvh;
-    }
-    @media (min-width: 1080px) {
-      .app-shell {
-        height: 100dvh;
-        overflow: hidden;
-      }
-    }
-
-    /* Thin expressive scrollbar */
-    .scroll-m3::-webkit-scrollbar { width: 7px; height: 7px; }
-    .scroll-m3::-webkit-scrollbar-track { background: transparent; }
-    .scroll-m3::-webkit-scrollbar-thumb {
-      background: color-mix(in srgb, var(--outline) 35%, transparent);
-      border-radius: 999px;
-    }
-    .scroll-m3::-webkit-scrollbar-thumb:hover {
-      background: color-mix(in srgb, var(--outline) 60%, transparent);
-    }
-
-    /* =====================================================================
-       TACTILE RIPPLE + HAPTIC SPRING MICRO-INTERACTIONS
-       ===================================================================== */
-    .haptic-target {
+    /* Haptic tactile + ink ripple */
+    .haptic {
       position: relative;
       overflow: hidden;
-      transition:
-        transform 260ms var(--spring-spatial),
-        border-radius 280ms var(--spring-spatial),
-        background-color 180ms var(--ease-effects),
-        color 180ms var(--ease-effects),
-        box-shadow 220ms var(--ease-effects),
-        border-color 180ms var(--ease-effects);
+      transition: transform 220ms var(--spring), background-color 180ms var(--ease), opacity 180ms, border-color 180ms;
       user-select: none;
     }
-    .haptic-target:active {
-      transform: scale(0.95);
-    }
-    .m3-ripple {
+    .haptic:active { transform: scale(0.95); }
+    .ripple {
       position: absolute;
       border-radius: 50%;
       transform: scale(0);
-      background: color-mix(in srgb, currentColor 20%, transparent);
+      background: rgba(255, 255, 255, 0.22);
       pointer-events: none;
-      animation: rippleOut 520ms var(--ease-out-expo) forwards;
+      animation: ripOut 480ms ease-out forwards;
     }
-    @keyframes rippleOut {
-      to { transform: scale(2.8); opacity: 0; }
+    @keyframes ripOut { to { transform: scale(2.8); opacity: 0; } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes pulsePop {
-      0% { transform: scale(1); }
-      40% { transform: scale(1.12); }
-      100% { transform: scale(1); }
-    }
-    .pop-anim { animation: pulsePop 360ms var(--spring-spatial); }
+    .fade-up { animation: fadeUp 320ms var(--ease); }
 
-    @keyframes floatIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .enter-anim { animation: floatIn 360ms var(--spring-spatial); }
-
-    @keyframes waveShift {
-      from { stroke-dashoffset: 0; }
-      to { stroke-dashoffset: -40; }
-    }
-    .wave-active { animation: waveShift 2.2s linear infinite; }
+    /* Scrollbars */
+    .scroll-dark::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scroll-dark::-webkit-scrollbar-track { background: transparent; }
+    .scroll-dark::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 999px; }
 
     /* =====================================================================
-       TOP EXPRESSIVE APP BAR
+       APP CONTAINER & TABS
        ===================================================================== */
-    .topbar {
-      flex-shrink: 0;
+    .app-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 14px calc(var(--nav-h) + 28px + env(safe-area-inset-bottom));
+      min-height: 100dvh;
+    }
+    @media (min-width: 640px) {
+      .app-wrap { padding: 18px 20px calc(var(--nav-h) + 34px); }
+    }
+
+    .tab-view { display: none; }
+    .tab-view.active { display: block; animation: fadeUp 260ms var(--ease); }
+
+    /* Compact Header */
+    .mini-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      background: var(--surface);
-      z-index: 20;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    @media (min-width: 720px) { .topbar { padding: 12px 18px; } }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-    .brand-mark {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      border-radius: 16px;
-      background: var(--primary);
-      color: var(--on-primary);
-      display: grid;
-      place-items: center;
+    .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--amber);
+      color: #0B0C0F;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.04em;
-      box-shadow: var(--shadow-fab);
-      transform: rotate(-3deg);
-      transition: transform 320ms var(--spring-spatial), border-radius 320ms var(--spring-spatial);
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
-    .brand-mark:hover { transform: rotate(2deg) scale(1.06); border-radius: 50%; }
-
-    .brand-text { min-width: 0; }
-    .brand-title {
+    .brand-name {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
-    @media (min-width: 640px) { .brand-title { font-size: 18px; } }
-    .brand-sub {
-      margin: 2px 0 0;
-      font-size: 12px;
-      color: var(--on-surface-variant);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Wavy M3 Expressive Progress Pill in Header */
-    .progress-pill {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 14px;
-      border-radius: var(--r-pill);
-      background: var(--surface-lowest);
-      box-shadow: var(--shadow-1);
-    }
-    @media (min-width: 820px) { .progress-pill { display: flex; } }
-    .wave-track { width: 108px; height: 14px; display: block; overflow: visible; }
-    .progress-readout {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--primary);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--r-pill);
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-pill {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--pill);
+      background: var(--card);
+      border: 1px solid var(--border);
       display: grid;
       place-items: center;
-      background: var(--surface-container);
-      color: var(--on-surface);
-      font-size: 16px;
-      flex-shrink: 0;
+      color: var(--text-muted);
+      font-size: 15px;
     }
-    .icon-btn:hover { background: var(--surface-highest); border-radius: 14px; }
-    .icon-btn.is-on {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-radius: 14px;
-    }
-
-    .tonal-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 40px;
-      padding: 0 14px;
-      border-radius: var(--r-pill);
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .tonal-pill:hover { filter: brightness(0.96); }
-
-    /* Dynamic Seed Palette Dots */
-    .seed-group {
-      display: none;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 8px;
-      border-radius: var(--r-pill);
-      background: var(--surface-container);
-    }
-    @media (min-width: 640px) { .seed-group { display: flex; } }
-    .seed-dot {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 240ms var(--spring-spatial), border-color 180ms;
-    }
-    .seed-dot:hover { transform: scale(1.18); }
-    .seed-dot.active {
-      transform: scale(1.15);
-      border-color: var(--on-surface);
-      box-shadow: 0 0 0 2px var(--surface-lowest) inset;
-    }
+    .icon-pill:hover { background: var(--card-hover); color: var(--text); }
+    .icon-pill.on { color: var(--amber); border-color: rgba(245, 158, 11, 0.4); background: var(--amber-soft); }
 
     /* =====================================================================
-       WORKSPACE GRID (3 Expressive Tonal Surfaces)
+       HOME — HERO CAROUSEL
        ===================================================================== */
-    .workspace {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding: 0 12px 16px;
-      min-height: 0;
-    }
-    @media (min-width: 1080px) {
-      .workspace {
-        flex-direction: row;
-        gap: 14px;
-        padding: 0 16px 16px;
-        overflow: hidden;
-      }
-    }
-
-    /* ---- Left Surface: Playlist Sheet ---- */
-    .playlist-card {
-      display: none;
-      flex-direction: column;
-      background: var(--surface-lowest);
-      border: 1px solid color-mix(in srgb, var(--outline-variant) 65%, transparent);
-      border-radius: var(--r-xl);
-      box-shadow: var(--shadow-1);
-      min-height: 0;
-      overflow: hidden;
-    }
-    @media (min-width: 1080px) {
-      .playlist-card {
-        display: flex;
-        width: 344px;
-        flex-shrink: 0;
-      }
-      .playlist-card.is-collapsed { display: none; }
-    }
-
-    .search-shell {
-      padding: 12px 12px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .m3-searchbar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      height: 44px;
-      padding: 0 14px;
-      border-radius: var(--r-pill);
-      background: var(--surface-container);
-      transition: box-shadow 200ms var(--ease-effects), background-color 200ms;
-    }
-    .m3-searchbar:focus-within {
-      background: var(--surface-high);
-      box-shadow: 0 0 0 2px var(--primary);
-    }
-    .m3-searchbar input {
-      flex: 1;
-      min-width: 0;
-      border: 0;
-      background: transparent;
-      font-size: 13px;
-      outline: none;
-      color: var(--on-surface);
-    }
-    .m3-searchbar input::placeholder { color: var(--on-surface-variant); }
-
-    .chip-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      padding-right: 12px;
-      scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(to right, black 90%, transparent 100%);
-      mask-image: linear-gradient(to right, black 90%, transparent 100%);
-    }
-    .chip-strip::-webkit-scrollbar { display: none; }
-    .m3-chip {
-      flex-shrink: 0;
-      height: 30px;
-      padding: 0 12px;
-      border-radius: var(--r-pill);
-      background: var(--surface-low);
-      border: 1px solid var(--outline-variant);
-      color: var(--on-surface-variant);
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .m3-chip:hover { background: var(--surface-high); color: var(--on-surface); }
-    .m3-chip.active {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: transparent;
-      border-radius: 10px;
-    }
-
-    .playlist-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 4px 14px 8px;
-      font-size: 12px;
-      color: var(--on-surface-variant);
-      flex-shrink: 0;
-    }
-    .text-link-btn {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--primary);
-      padding: 2px 6px;
-      border-radius: 8px;
-    }
-    .text-link-btn:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); }
-
-    .playlist-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 0 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-height: 0;
-    }
-    .pl-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 8px;
-      border-radius: var(--r-md);
-      background: transparent;
-      cursor: pointer;
-      transition: background-color 180ms var(--ease-effects), transform 240ms var(--spring-spatial), border-radius 240ms var(--spring-spatial);
-    }
-    .pl-item:hover { background: var(--surface-low); }
-    .pl-item:active { transform: scale(0.975); }
-    .pl-item.active {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      border-radius: var(--r-lg);
-    }
-    .pl-thumb-wrap {
-      position: relative;
-      width: 78px;
-      height: 46px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--surface-high);
-    }
-    .pl-thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .pl-num {
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      padding: 1px 5px;
-      border-radius: 6px;
-      background: rgba(0, 0, 0, 0.72);
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-    }
-    .pl-dur {
-      position: absolute;
-      bottom: 3px;
-      right: 3px;
-      padding: 1px 4px;
-      border-radius: 5px;
-      background: rgba(0, 0, 0, 0.74);
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-    }
-    .pl-item.active .pl-thumb-wrap { box-shadow: 0 0 0 2px var(--primary); }
-    .pl-body { flex: 1; min-width: 0; }
-    .pl-title {
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.3;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .pl-badges {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 3px;
-      font-size: 11px;
-      color: var(--on-surface-variant);
-    }
-    .pl-item.active .pl-badges { color: var(--on-primary-container); opacity: 0.85; }
-    .pl-check {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border: 2px solid var(--outline-variant);
-      color: transparent;
-      font-size: 12px;
-      font-weight: 800;
-    }
-    .pl-check:hover { border-color: var(--primary); }
-    .pl-check.done {
-      background: var(--success);
-      border-color: var(--success);
-      color: #fff;
-      border-radius: 10px;
-    }
-
-    /* ---- Center Surface: Expressive Player Stage ---- */
-    .stage-col {
-      flex: 1;
-      min-width: 0;
-      min-height: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    @media (min-width: 1080px) {
-      .stage-col { overflow-y: auto; padding-right: 2px; }
-    }
-
-    .player-card {
-      background: var(--surface-lowest);
-      border: 1px solid color-mix(in srgb, var(--outline-variant) 65%, transparent);
-      border-radius: var(--r-2xl);
-      padding: 12px;
-      box-shadow: var(--shadow-2);
-    }
-    @media (min-width: 640px) { .player-card { padding: 14px; } }
-
-    .video-frame-shell {
+    .hero-card {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: var(--r-xl);
       overflow: hidden;
-      background: #0b0f18;
+      background: #14161D;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
     }
-    .video-frame-shell iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-      z-index: 2;
+    @media (max-width: 520px) {
+      .hero-card { aspect-ratio: 4 / 3; border-radius: 22px; }
     }
-
-    /* Expressive Hero Poster before/if player isn't started */
-    .video-poster {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      background: #0b0f18;
-      color: #fff;
-      padding: 20px;
-      text-align: center;
-      transition: opacity 280ms var(--ease-effects);
-    }
-    .video-poster.is-hidden { opacity: 0; pointer-events: none; }
-    .video-poster-bg {
+    .hero-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.48) saturate(1.15);
-      transform: scale(1.03);
+      transition: opacity 360ms ease, transform 4.5s ease-out;
     }
-    .video-poster-content {
-      position: relative;
-      z-index: 2;
+    .hero-card:hover .hero-img { transform: scale(1.03); }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 12, 15, 0.12) 0%,
+        rgba(11, 12, 15, 0.35) 40%,
+        rgba(11, 12, 15, 0.94) 100%
+      );
+    }
+    .hero-content {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 18px 18px 18px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      max-width: 460px;
+      gap: 6px;
+      z-index: 2;
     }
-    .play-fab {
-      width: 78px;
-      height: 78px;
-      border-radius: 28px;
-      background: var(--primary);
-      color: var(--on-primary);
+    @media (min-width: 640px) { .hero-content { padding: 26px 26px 22px; gap: 8px; } }
+    .hero-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--amber);
+      letter-spacing: 0.01em;
+    }
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #fff;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+    @media (min-width: 640px) { .hero-title { font-size: 22px; } }
+    .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 6px; }
+
+    .btn-watch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: var(--pill);
+      background: var(--coral);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px -4px rgba(239, 68, 68, 0.45);
+    }
+    .btn-watch:hover { background: var(--coral-hover); }
+    .btn-watch.sm { height: 32px; padding: 0 13px; font-size: 12px; gap: 5px; box-shadow: none; }
+
+    .btn-notes {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: var(--pill);
+      background: rgba(42, 46, 58, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #F4F5F7;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .btn-notes:hover { background: rgba(58, 63, 79, 0.95); }
+    .btn-notes.sm { height: 32px; padding: 0 12px; font-size: 12px; gap: 5px; background: var(--card-soft); }
+
+    /* Hero dots */
+    .hero-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 14px 0 20px;
+    }
+    .hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--pill);
+      background: rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: width 260ms var(--spring), background-color 200ms;
+    }
+    .hero-dot.active { width: 26px; background: var(--amber); }
+
+    /* =====================================================================
+       HOME — PROGRESS & COMPLETE BOOK CARD
+       ===================================================================== */
+    .progress-block { margin-bottom: 18px; }
+    .prog-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .prog-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .prog-right {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .prog-sub {
+      margin: 3px 0 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .prog-track {
+      position: relative;
+      height: 5px;
+      width: 100%;
+      border-radius: var(--pill);
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .prog-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      border-radius: var(--pill);
+      background: var(--amber);
+      transition: width 420ms var(--ease);
+    }
+    .prog-thumb {
+      position: absolute;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--amber);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.22);
+      transition: left 420ms var(--ease);
+    }
+
+    .book-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--r-lg);
+      background: var(--card);
+      border: 1px solid var(--border);
+      text-align: left;
+      margin-bottom: 22px;
+    }
+    .book-card:hover { background: var(--card-hover); border-color: var(--border-strong); }
+    .book-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--amber-soft);
+      color: var(--amber);
       display: grid;
       place-items: center;
-      box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(255, 255, 255, 0.14);
-      font-size: 28px;
-      padding-left: 4px;
+      flex-shrink: 0;
     }
-    .play-fab:hover { transform: scale(1.08); border-radius: 50%; }
-    .poster-title {
+    .book-body { flex: 1; min-width: 0; }
+    .book-title {
       font-family: var(--font-display);
       font-size: 16px;
       font-weight: 700;
-      line-height: 1.3;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+      color: var(--text);
     }
-    .poster-hint {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.85);
-      padding: 4px 12px;
-      border-radius: var(--r-pill);
-      background: rgba(0, 0, 0, 0.48);
-      backdrop-filter: blur(8px);
-    }
+    .book-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Player Error Recovery Overlay */
-    .player-error-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 20px;
-      text-align: center;
-      background: rgba(11, 15, 24, 0.92);
-      color: #fff;
-      backdrop-filter: blur(8px);
-    }
-    .player-error-overlay.show { display: flex; }
-
-    /* Class Info Row */
-    .stage-info {
-      padding: 14px 4px 4px;
+    /* Section Header */
+    .sec-head {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .meta-badges {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
+      justify-content: space-between;
+      margin-bottom: 12px;
     }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: var(--r-pill);
-      font-size: 12px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .badge-primary { background: var(--primary-container); color: var(--on-primary-container); }
-    .badge-tertiary { background: var(--tertiary-container); color: var(--on-tertiary-container); }
-    .badge-success { background: var(--success-container); color: var(--on-success-container); }
-    .badge-soft { background: var(--surface-container); color: var(--on-surface-variant); }
-
-    .stage-title {
+    .sec-title {
       margin: 0;
       font-family: var(--font-display);
       font-size: 19px;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.28;
     }
-    @media (min-width: 640px) { .stage-title { font-size: 22px; } }
-
-    /* Expressive Connected Floating Button Group */
-    .toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .connected-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 4px;
-      border-radius: var(--r-pill);
-      background: var(--surface-container);
-    }
-    .conn-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 40px;
-      padding: 0 14px;
-      border-radius: var(--r-pill);
+    .sec-link {
       font-size: 13px;
       font-weight: 600;
-      color: var(--on-surface);
-      background: transparent;
-      white-space: nowrap;
+      color: var(--amber);
+      padding: 4px 8px;
+      border-radius: 8px;
     }
-    .conn-btn:hover { background: var(--surface-highest); }
-    .conn-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .conn-btn.primary {
-      background: var(--primary);
-      color: var(--on-primary);
-      padding: 0 18px;
-      box-shadow: var(--shadow-fab);
-    }
-    .conn-btn.primary:hover { filter: brightness(1.06); }
-    .conn-btn.completed {
-      background: var(--success);
-      color: #fff;
-      border-radius: 14px;
-    }
-    .conn-btn.saved {
-      background: var(--warning-container);
-      color: var(--warning);
-      border-radius: 14px;
-    }
-    .conn-btn.danger-soft {
-      background: var(--tertiary-container);
-      color: var(--on-tertiary-container);
-    }
+    .sec-link:hover { background: var(--amber-soft); }
 
-    /* Quick Mobile Wavy Progress Card */
-    .mobile-progress-card {
+    /* Stacked Video Cards */
+    .card-list { display: flex; flex-direction: column; gap: 10px; }
+    .vid-card {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      padding: 12px 16px;
-      border-radius: var(--r-xl);
-      background: var(--surface-lowest);
-      box-shadow: var(--shadow-1);
+      padding: 10px;
+      border-radius: var(--r-lg);
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: background-color 180ms, border-color 180ms, transform 200ms var(--spring);
     }
-    @media (min-width: 820px) { .mobile-progress-card { display: none; } }
-
-    /* Mobile Mode Switcher Pill (Class Notes / My Notes / Playlist) */
-    .mobile-nav-pill {
-      display: flex;
+    .vid-card:hover { background: var(--card-hover); border-color: var(--border-strong); }
+    .vid-thumb {
       position: relative;
-      padding: 4px;
-      border-radius: var(--r-pill);
-      background: var(--surface-container);
-      gap: 4px;
-    }
-    @media (min-width: 1080px) { .mobile-nav-pill { display: none; } }
-    .mobile-nav-btn {
-      flex: 1;
-      height: 38px;
-      border-radius: var(--r-pill);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--on-surface-variant);
-      position: relative;
-      z-index: 1;
-    }
-    .mobile-nav-btn.active {
-      background: var(--primary);
-      color: var(--on-primary);
-      box-shadow: var(--shadow-fab);
-    }
-
-    /* Expressive Mode Strip under video */
-    .embed-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: var(--r-xl);
-      background: var(--surface-low);
-      font-size: 12px;
-      color: var(--on-surface-variant);
-    }
-    .mini-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
-      border-radius: var(--r-pill);
-      background: var(--surface-lowest);
-      border: 1px solid var(--outline-variant);
-      color: var(--on-surface);
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .mini-pill:hover { background: var(--surface-high); }
-    .mini-pill.active {
-      background: var(--secondary-container);
-      border-color: transparent;
-      color: var(--on-secondary-container);
-    }
-
-    /* ---- Right Surface: Expressive Notes Companion ---- */
-    .notes-card {
-      display: none;
-      flex-direction: column;
-      background: var(--surface-lowest);
-      border: 1px solid color-mix(in srgb, var(--outline-variant) 65%, transparent);
-      border-radius: var(--r-xl);
-      box-shadow: var(--shadow-1);
-      min-height: 0;
+      width: 112px;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
       overflow: hidden;
-    }
-    @media (min-width: 1080px) {
-      .notes-card {
-        display: flex;
-        width: 380px;
-        flex-shrink: 0;
-        transition: width 320ms var(--spring-spatial);
-      }
-      .notes-card.is-wide { width: 520px; }
-    }
-    @media (max-width: 1079px) {
-      #mobile-notes-host .notes-card {
-        display: flex;
-        width: 100%;
-        min-height: 430px;
-      }
-    }
-
-    .notes-head {
-      padding: 12px 12px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      border-bottom: 1px solid var(--outline-variant);
+      background: #101218;
       flex-shrink: 0;
-    }
-    .seg-tabs {
-      position: relative;
-      display: inline-flex;
-      padding: 4px;
-      border-radius: var(--r-pill);
-      background: var(--surface-container);
-      gap: 2px;
-    }
-    .seg-tab {
-      position: relative;
-      z-index: 2;
-      height: 32px;
-      padding: 0 13px;
-      border-radius: var(--r-pill);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--on-surface-variant);
-    }
-    .seg-tab.active {
-      background: var(--surface-lowest);
-      color: var(--primary);
-      box-shadow: var(--shadow-1);
-    }
-    .save-badge {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--on-surface-variant);
-      padding: 4px 9px;
-      border-radius: var(--r-pill);
-      background: var(--surface-low);
-      white-space: nowrap;
-    }
-    .save-badge.ok { background: var(--success-container); color: var(--on-success-container); }
-
-    .notes-subbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 14px;
-      background: var(--surface-low);
-      font-size: 12.5px;
-      flex-shrink: 0;
-    }
-    .notes-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-      overflow: hidden;
-    }
-    .notes-scroll {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      min-height: 0;
-    }
-
-    /* Rendered Markdown Notes */
-    .md-view { font-size: 13.5px; line-height: 1.7; word-break: break-word; }
-    .md-view h1 { font-family: var(--font-display); font-size: 18px; margin: 10px 0 8px; border-bottom: 2px solid var(--outline-variant); padding-bottom: 4px; }
-    .md-view h2 { font-family: var(--font-display); font-size: 15.5px; margin: 12px 0 6px; color: var(--primary); }
-    .md-view h3 { font-size: 14px; font-weight: 700; margin: 10px 0 4px; }
-    .md-view p { margin: 5px 0; }
-    .md-view ul, .md-view ol { margin: 5px 0 8px 20px; }
-    .md-view li { margin: 3px 0; }
-    .md-view hr { border: 0; border-top: 1px dashed var(--outline-variant); margin: 12px 0; }
-    .md-view blockquote {
-      margin: 8px 0;
-      padding: 8px 12px;
-      border-radius: 0 14px 14px 0;
-      border-left: 4px solid var(--primary);
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-weight: 500;
-    }
-    .md-view code {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: var(--surface-container);
-    }
-    .md-view .ans-pill {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 10px;
-      background: var(--success-container);
-      color: var(--on-success-container);
-      font-weight: 700;
-    }
-    .md-view .ts-chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 1px 7px;
-      border-radius: var(--r-pill);
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      font-weight: 600;
       cursor: pointer;
     }
-
-    /* Empty Notes State */
-    .empty-notes {
-      height: 100%;
-      min-height: 260px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 12px;
-      padding: 24px 16px;
+    @media (min-width: 560px) { .vid-thumb { width: 138px; } }
+    .vid-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .vid-dur {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
     }
-    .empty-blob {
-      width: 68px;
-      height: 68px;
-      border-radius: 26px 34px 24px 32px;
-      background: var(--primary-container);
-      color: var(--primary);
+    .vid-info { flex: 1; min-width: 0; }
+    .vid-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .vid-title {
+      margin: 2px 0 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .vid-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .check-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 2px solid rgba(255, 255, 255, 0.22);
       display: grid;
       place-items: center;
-      font-size: 28px;
-      transform: rotate(-4deg);
-    }
-    .empty-notes h3 {
-      margin: 0;
-      font-family: var(--font-display);
-      font-size: 16px;
+      color: transparent;
+      font-size: 13px;
       font-weight: 800;
     }
-    .empty-notes p {
-      margin: 0;
-      max-width: 260px;
-      font-size: 12.5px;
-      color: var(--on-surface-variant);
-      line-height: 1.5;
-    }
+    .check-circle:hover { border-color: var(--amber); }
+    .check-circle.done { background: var(--green); border-color: var(--green); color: #0B0C0F; }
 
-    /* Editor */
-    .editor-wrap {
-      flex: 1;
+    /* =====================================================================
+       VIDEOS TAB — SEARCH & FILTERS
+       ===================================================================== */
+    .search-box {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 12px;
-      min-height: 0;
+      align-items: center;
+      gap: 9px;
+      height: 46px;
+      padding: 0 15px;
+      border-radius: var(--pill);
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
     }
-    .tool-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .notes-textarea {
+    .search-box:focus-within { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14); }
+    .search-box input {
       flex: 1;
-      width: 100%;
-      min-height: 230px;
-      padding: 12px 14px;
-      border-radius: var(--r-lg);
-      border: 1.5px solid var(--outline-variant);
-      background: var(--surface-low);
-      color: var(--on-surface);
-      font-size: 13px;
-      line-height: 1.65;
-      resize: none;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      font-size: 13.5px;
+      color: var(--text);
       outline: none;
-      transition: border-color 180ms, background-color 180ms;
     }
-    .notes-textarea:focus {
-      border-color: var(--primary);
-      background: var(--surface-lowest);
-    }
-    .editor-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--on-surface-variant);
-    }
+    .search-box input::placeholder { color: var(--text-dim); }
 
-    /* Mobile Playlist Drawer Pane */
-    .mobile-playlist-card {
-      background: var(--surface-lowest);
-      border-radius: var(--r-xl);
-      padding: 12px;
-      box-shadow: var(--shadow-1);
+    .chip-row {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
     }
+    .chip-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: var(--pill);
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .chip:hover { color: var(--text); border-color: var(--border-strong); }
+    .chip.active { background: var(--amber); color: #0B0C0F; border-color: var(--amber); }
 
-    /* Confetti burst for completion */
-    .burst-dot {
-      position: fixed;
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-      pointer-events: none;
-      z-index: 90;
-    }
-
-    /* Expressive Bottom Sheet / Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: var(--scrim);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-sheet {
-      width: 100%;
-      max-width: 440px;
-      background: var(--surface-lowest);
-      border-radius: var(--r-2xl);
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      animation: floatIn 300ms var(--spring-spatial);
-    }
+    /* =====================================================================
+       PLANNER TAB
+       ===================================================================== */
     .stat-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .stat-tile {
-      padding: 12px 8px;
+    @media (min-width: 560px) { .stat-grid { grid-template-columns: repeat(4, 1fr); } }
+    .stat-card {
+      padding: 15px 14px;
       border-radius: var(--r-lg);
-      background: var(--surface-low);
-      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
     }
-    .stat-num {
+    .stat-val {
       font-family: var(--font-display);
       font-size: 24px;
       font-weight: 800;
+      letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
-      line-height: 1.1;
     }
-    .stat-label { font-size: 11.5px; color: var(--on-surface-variant); margin-top: 3px; }
+    .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .planner-card {
+      padding: 16px;
+      border-radius: var(--r-lg);
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .goal-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .goal-pill {
+      padding: 8px 16px;
+      border-radius: var(--pill);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .goal-pill.active { background: var(--amber); color: #0B0C0F; border-color: var(--amber); }
 
-    /* Toast Snackbar */
-    .toast-host {
+    /* =====================================================================
+       BOTTOM NAVIGATION BAR (Home • Videos • Planner)
+       ===================================================================== */
+    .bottom-nav {
       position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 80;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .nav-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .nav-btn svg { width: 22px; height: 22px; transition: transform 220ms var(--spring); }
+    .nav-btn.active { color: var(--amber); }
+    .nav-btn.active svg { transform: translateY(-2px) scale(1.06); }
+
+    /* =====================================================================
+       FULL-SCREEN WATCH & SIDE-BY-SIDE NOTES MODAL
+       ===================================================================== */
+    .player-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .player-modal.open { display: flex; animation: fadeUp 240ms var(--ease); }
+    .pm-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+    .pm-bar-title {
+      flex: 1;
+      min-width: 0;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pm-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    @media (min-width: 980px) {
+      .pm-layout { flex-direction: row; overflow: hidden; }
+    }
+    .pm-video-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+    @media (min-width: 980px) { .pm-video-col { overflow-y: auto; padding: 18px 20px; } }
+    .pm-aspect {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+    @media (min-width: 980px) { .pm-aspect { border-radius: var(--r-lg); border: 1px solid var(--border); } }
+    .pm-aspect iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .pm-meta { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    @media (min-width: 980px) { .pm-meta { padding: 14px 2px; } }
+    .pm-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .pm-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .pm-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: var(--pill);
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .pm-btn:hover { background: var(--card-hover); }
+    .pm-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .pm-btn.primary { background: var(--amber); color: #0B0C0F; border-color: var(--amber); }
+    .pm-btn.done { background: var(--green); color: #0B0C0F; border-color: var(--green); }
+    .pm-btn.coral { background: var(--coral); color: #fff; border-color: var(--coral); }
+
+    /* Side Notes Pane inside Player Modal */
+    .pm-notes-col {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elev);
+      border-top: 1px solid var(--border);
+      min-height: 380px;
+    }
+    @media (min-width: 980px) {
+      .pm-notes-col {
+        width: 400px;
+        flex-shrink: 0;
+        border-top: 0;
+        border-left: 1px solid var(--border);
+        min-height: 0;
+      }
+    }
+    .notes-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
       gap: 8px;
+      flex-shrink: 0;
+    }
+    .seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--pill);
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      padding: 6px 13px;
+      border-radius: var(--pill);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .seg-btn.active { background: var(--amber); color: #0B0C0F; }
+    .notes-body { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 14px; gap: 10px; }
+    .notes-scroll { flex: 1; overflow-y: auto; min-height: 0; }
+    .notes-ta {
+      flex: 1;
+      width: 100%;
+      min-height: 220px;
+      padding: 12px 14px;
+      border-radius: var(--r-md);
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.65;
+      resize: none;
+      outline: none;
+    }
+    .notes-ta:focus { border-color: var(--amber); }
+
+    /* Markdown rendering */
+    .md { font-size: 13.5px; line-height: 1.7; color: #E8EAF0; }
+    .md h1, .md h2, .md h3 { font-family: var(--font-display); margin: 10px 0 6px; color: #fff; }
+    .md h2 { font-size: 16px; color: var(--amber); }
+    .md p { margin: 5px 0; }
+    .md ul, .md ol { margin: 5px 0 8px 20px; }
+    .md blockquote {
+      margin: 8px 0; padding: 8px 12px;
+      border-left: 3px solid var(--amber);
+      background: var(--amber-soft);
+      border-radius: 0 10px 10px 0;
+    }
+    .md code { font-family: var(--font-mono); font-size: 12px; padding: 1px 6px; border-radius: 5px; background: var(--card-soft); }
+    .md .ans {
+      display: inline-block; padding: 2px 9px; border-radius: 8px;
+      background: var(--green-soft); color: var(--green); font-weight: 700;
+    }
+    .md .ts-btn {
+      display: inline-flex; padding: 1px 7px; border-radius: var(--pill);
+      background: var(--amber-soft); color: var(--amber);
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+    }
+
+    /* Empty state */
+    .empty-notes {
+      text-align: center;
+      padding: 36px 14px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Backup / Book Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-xl);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeUp 240ms var(--ease);
+    }
+
+    /* Snackbar */
+    .toast-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + 16px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 80;
       pointer-events: none;
     }
-    .m3-snackbar {
-      padding: 10px 18px;
-      border-radius: var(--r-pill);
-      background: var(--on-surface);
-      color: var(--surface);
+    .toast {
+      padding: 9px 18px;
+      border-radius: var(--pill);
+      background: #F4F5F7;
+      color: #0B0C0F;
       font-size: 13px;
-      font-weight: 600;
-      box-shadow: var(--shadow-2);
-      animation: floatIn 280ms var(--spring-spatial);
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      animation: fadeUp 220ms var(--spring);
     }
 
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top App Bar -->
-    <header class="topbar">
-      <div class="brand-group">
-        <button id="btn-sidebar-toggle" class="icon-btn haptic-target" title="Toggle playlist" style="display:none">
-          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><path d="M4 7h16M4 12h12M4 17h16"/></svg>
-        </button>
-        <div class="brand-mark" aria-hidden="true">ET</div>
-        <div class="brand-text">
-          <h1 class="brand-title">Edu Teria Study Hub</h1>
-          <p class="brand-sub">5000 &amp; 7500 MCQ &bull; Jagdev Sir &bull; 153 Classes</p>
-        </div>
+  <div class="app-wrap">
+    <!-- Compact App Header -->
+    <header class="mini-top">
+      <div class="brand-row">
+        <div class="brand-icon">ET</div>
+        <h1 class="brand-name">Edu Teria Study</h1>
       </div>
-
-      <!-- Expressive Wavy Progress Indicator -->
-      <div class="progress-pill" title="Overall course progress">
-        <svg class="wave-track" viewBox="0 0 120 14" fill="none">
-          <path d="M2 7 C12 2, 22 12, 32 7 C42 2, 52 12, 62 7 C72 2, 82 12, 92 7 C102 2, 112 12, 118 7" stroke="var(--outline-variant)" stroke-width="3.2" stroke-linecap="round"/>
-          <path id="header-wave-fg" class="wave-active" d="M2 7 C12 2, 22 12, 32 7 C42 2, 52 12, 62 7 C72 2, 82 12, 92 7 C102 2, 112 12, 118 7" stroke="var(--primary)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"/>
-        </svg>
-        <span id="header-progress-readout" class="progress-readout">0 / 153</span>
-      </div>
-
-      <div class="topbar-actions">
-        <!-- Dynamic M3 Color Seeds -->
-        <div class="seed-group" role="group" aria-label="Theme color">
-          <button class="seed-dot haptic-target" data-seed="cobalt" style="background:#1F57D6" title="Cobalt Pulse"></button>
-          <button class="seed-dot haptic-target" data-seed="emerald" style="background:#0A7A59" title="Emerald Focus"></button>
-          <button class="seed-dot haptic-target" data-seed="terracotta" style="background:#C24927" title="Sunset Terracotta"></button>
-          <button class="seed-dot haptic-target" data-seed="berry" style="background:#B82568" title="Berry Spark"></button>
-        </div>
-
-        <!-- Haptics Toggle -->
-        <button id="btn-haptics" class="icon-btn haptic-target is-on" title="Haptics & tactile sound: ON">
-          <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <rect x="7" y="4" width="10" height="16" rx="2.5"/>
-            <path d="M3.5 9.5c-.8 1.6-.8 3.4 0 5M20.5 9.5c.8 1.6.8 3.4 0 5"/>
-          </svg>
+      <div class="top-actions">
+        <button id="btn-haptics" class="icon-pill haptic on" title="Haptics ON">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="16" rx="2.5"/><path d="M3.5 9.5c-.7 1.6-.7 3.4 0 5M20.5 9.5c.7 1.6.7 3.4 0 5"/></svg>
         </button>
-
-        <!-- Light / Dark Toggle -->
-        <button id="btn-mode" class="icon-btn haptic-target" title="Switch light/dark theme">
-          <span id="mode-icon">🌙</span>
-        </button>
-
-        <!-- Backup / Import -->
-        <button id="btn-backup" class="tonal-pill haptic-target">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16"/></svg>
-          <span>Backup</span>
+        <button id="btn-open-backup" class="icon-pill haptic" title="Backup & Export">
+          <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 16V4m0 12l-4-4m4 4l4-4M4 20h16"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- Main 3-Surface Workspace -->
-    <div class="workspace">
-      <!-- Left Desktop Playlist Sidebar -->
-      <aside id="playlist-sidebar" class="playlist-card">
-        <div class="search-shell">
-          <div class="m3-searchbar">
-            <svg width="17" height="17" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input id="search-desk" type="text" placeholder="Search Set # or topic... ( / )" />
-            <button id="clear-desk" class="hidden" style="color:var(--on-surface-variant);font-weight:700;padding:2px 6px">✕</button>
+    <!-- ===================== HOME TAB ===================== -->
+    <section id="tab-home" class="tab-view active">
+      <!-- Featured Hero Carousel -->
+      <div class="hero-card" id="hero-card">
+        <img id="hero-img" class="hero-img" src="" alt="Featured class thumbnail" />
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <div id="hero-meta" class="hero-meta">Set 1 &middot; 5000 MCQ &middot; 2h 20m</div>
+          <h2 id="hero-title" class="hero-title">Edu Teria 5000 MCQ Book Solution Set 1</h2>
+          <div class="btn-row">
+            <button id="hero-watch" class="btn-watch haptic">▶ Watch</button>
+            <button id="hero-notes" class="btn-notes haptic">📄 Notes</button>
           </div>
-          <div id="chips-desk" class="chip-strip"></div>
         </div>
-        <div class="playlist-meta">
-          <span id="meta-count-desk">All 153 classes</span>
-          <button id="btn-jump-active" class="text-link-btn haptic-target">Active class</button>
-        </div>
-        <div id="list-desk" class="playlist-list scroll-m3"></div>
-      </aside>
-
-      <!-- Center Player Stage -->
-      <main class="stage-col scroll-m3">
-        <section class="player-card enter-anim">
-          <div class="video-frame-shell">
-            <div id="yt-mount"></div>
-
-            <!-- Rich Hero Poster Overlay (click to play immediately!) -->
-            <div id="video-poster" class="video-poster">
-              <img id="poster-img" class="video-poster-bg" src="" alt="" />
-              <div class="video-poster-content">
-                <button id="btn-hero-play" class="play-fab haptic-target" aria-label="Play class">
-                  ▶
-                </button>
-                <div id="poster-title" class="poster-title">Loading class...</div>
-                <div class="poster-hint">Click to start class &bull; Side-by-side notes ready</div>
-              </div>
-            </div>
-
-            <!-- Error Recovery Overlay -->
-            <div id="player-error" class="player-error-overlay">
-              <div style="font-size:32px">📺</div>
-              <div style="font-family:var(--font-display);font-size:17px;font-weight:800">Player could not load here</div>
-              <p id="player-error-msg" style="margin:0;max-width:360px;font-size:12.5px;opacity:0.85">
-                YouTube embed could not load in this environment. Switch to Privacy Player or open directly on YouTube.
-              </p>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px">
-                <button id="btn-retry-nocookie" class="conn-btn primary haptic-target">Try Privacy Player</button>
-                <a id="btn-error-yt" href="#" target="_blank" rel="noopener noreferrer" class="conn-btn haptic-target" style="background:rgba(255,255,255,0.16);color:#fff">Open on YouTube ↗</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="stage-info">
-            <div class="meta-badges">
-              <span id="badge-num" class="badge badge-primary">Class 1 / 153</span>
-              <span id="badge-sec" class="badge badge-tertiary">5000 MCQ</span>
-              <span id="badge-dur" class="badge badge-soft">2:20:11</span>
-              <span id="badge-has-note" class="badge badge-success hidden">✓ Notes ready</span>
-            </div>
-
-            <h2 id="stage-title" class="stage-title">Edu Teria 5000 MCQ Book Solution Set 1</h2>
-
-            <!-- Expressive Connected Button Group -->
-            <div class="toolbar-row">
-              <div class="connected-group">
-                <button id="btn-prev" class="conn-btn haptic-target" title="Previous class ([)">← Prev</button>
-                <button id="btn-next" class="conn-btn primary haptic-target" title="Next class (])">Next Class →</button>
-              </div>
-
-              <div class="connected-group">
-                <button id="btn-done" class="conn-btn haptic-target" title="Mark completed (M)">
-                  <span id="done-icon">○</span>
-                  <span id="done-label">Complete</span>
-                </button>
-                <button id="btn-save" class="conn-btn haptic-target" title="Bookmark class">
-                  <span id="save-icon">☆</span>
-                </button>
-                <a id="link-yt" href="#" target="_blank" rel="noopener noreferrer" class="conn-btn danger-soft haptic-target" title="Open directly on YouTube">
-                  YouTube ↗
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Player Engine & Helpful Controls Strip -->
-        <div class="embed-controls">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
-            <button id="btn-engine-std" class="mini-pill haptic-target active">Standard Player</button>
-            <button id="btn-engine-nc" class="mini-pill haptic-target">Privacy Player</button>
-            <button id="btn-auto-next" class="mini-pill haptic-target active">Auto-Next: ON</button>
-          </div>
-          <span>Shortcuts: <strong>[</strong> Prev &bull; <strong>]</strong> Next &bull; <strong>M</strong> Done &bull; <strong>/</strong> Search</span>
-        </div>
-
-        <!-- Mobile Wavy Progress Card -->
-        <div class="mobile-progress-card">
-          <div>
-            <div style="font-size:12px;color:var(--on-surface-variant);font-weight:600">Course Progress</div>
-            <div id="mobile-progress-readout" style="font-family:var(--font-display);font-size:16px;font-weight:800;color:var(--primary)">0 / 153 Done</div>
-          </div>
-          <svg style="width:140px;height:16px" viewBox="0 0 120 14" fill="none">
-            <path d="M2 7 C12 2, 22 12, 32 7 C42 2, 52 12, 62 7 C72 2, 82 12, 92 7 C102 2, 112 12, 118 7" stroke="var(--outline-variant)" stroke-width="3.2" stroke-linecap="round"/>
-            <path id="mobile-wave-fg" class="wave-active" d="M2 7 C12 2, 22 12, 32 7 C42 2, 52 12, 62 7 C72 2, 82 12, 92 7 C102 2, 112 12, 118 7" stroke="var(--primary)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="140" stroke-dashoffset="140"/>
-          </svg>
-        </div>
-
-        <!-- Mobile Tab Switcher -->
-        <div class="mobile-nav-pill" role="tablist">
-          <button data-mtab="class-notes" class="mobile-nav-btn haptic-target active">Class Notes</button>
-          <button data-mtab="my-notes" class="mobile-nav-btn haptic-target">My Notes</button>
-          <button data-mtab="playlist" class="mobile-nav-btn haptic-target">Playlist (153)</button>
-        </div>
-
-        <!-- Mobile Playlist Pane -->
-        <div id="mobile-playlist-wrap" class="mobile-playlist-card hidden">
-          <div class="m3-searchbar">
-            <svg width="17" height="17" fill="none" stroke="var(--on-surface-variant)" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <input id="search-mob" type="text" placeholder="Search Set # or topic..." />
-          </div>
-          <div id="chips-mob" class="chip-strip"></div>
-          <div id="list-mob" class="playlist-list scroll-m3" style="max-height:58vh;padding:0"></div>
-        </div>
-
-        <!-- Mobile Notes Mount -->
-        <div id="mobile-notes-host"></div>
-      </main>
-
-      <!-- Right Notes Companion (Desktop side-by-side) -->
-      <div id="desktop-notes-host" style="display:flex;min-height:0">
-        <aside id="notes-card" class="notes-card">
-          <div class="notes-head">
-            <div class="seg-tabs" role="tablist">
-              <button id="ntab-class" class="seg-tab haptic-target active">Class Notes</button>
-              <button id="ntab-my" class="seg-tab haptic-target">My Notes</button>
-            </div>
-            <div style="display:flex;align-items:center;gap:6px">
-              <span id="save-badge" class="save-badge">Saved</span>
-              <button id="btn-widen-notes" class="icon-btn haptic-target" style="width:32px;height:32px;display:none" title="Expand notes">
-                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Class Notes Body -->
-          <div id="body-class-notes" class="notes-body">
-            <div class="notes-subbar">
-              <span id="class-note-title" style="font-weight:700">Class 1 Notes</span>
-              <div style="display:flex;gap:6px">
-                <button id="btn-edit-class" class="mini-pill haptic-target">Edit / Paste</button>
-                <button id="btn-dl-md" class="mini-pill haptic-target" title="Download Markdown">.md</button>
-              </div>
-            </div>
-
-            <div id="preview-wrap" class="notes-scroll scroll-m3">
-              <div id="md-output" class="md-view hidden"></div>
-              <div id="empty-class-notes" class="empty-notes">
-                <div class="empty-blob">📝</div>
-                <h3>No notes for this class yet</h3>
-                <p>Share your notes in chat to pre-load them for every class, or paste your notes directly here to save them locally.</p>
-                <button id="btn-empty-paste" class="conn-btn primary haptic-target">+ Add Class Notes</button>
-              </div>
-            </div>
-
-            <div id="edit-wrap" class="editor-wrap hidden">
-              <div class="tool-row">
-                <button class="mini-pill haptic-target" data-md="## ">H2</button>
-                <button class="mini-pill haptic-target" data-md="**bold**"><strong>B</strong></button>
-                <button class="mini-pill haptic-target" data-md="- ">• List</button>
-                <button class="mini-pill haptic-target" data-md="Q. &#10;Ans: ">Q&amp;A</button>
-                <button class="mini-pill haptic-target" data-md="> ">Callout</button>
-              </div>
-              <textarea id="editor-class" class="notes-textarea scroll-m3" placeholder="Paste Markdown or plain text notes here...&#10;&#10;## Key MCQs&#10;Q. Sample question text...&#10;Ans: Correct answer"></textarea>
-              <div class="editor-foot">
-                <span id="count-class">0 words</span>
-                <button id="btn-done-edit" class="mini-pill haptic-target" style="background:var(--primary);color:var(--on-primary);border:0;padding:6px 14px">Done &amp; Preview</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- My Notes Body -->
-          <div id="body-my-notes" class="notes-body hidden">
-            <div class="editor-wrap">
-              <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--on-surface-variant)">
-                <span>Auto-saving scratchpad</span>
-                <button id="btn-copy-my" class="text-link-btn haptic-target">Copy all</button>
-              </div>
-              <div class="tool-row">
-                <button id="btn-insert-ts" class="mini-pill haptic-target" style="background:var(--primary-container);color:var(--on-primary-container);border:0">⏱ Timestamp</button>
-                <button class="mini-pill haptic-target" data-tag="⭐ Imp MCQ: ">⭐ Imp</button>
-                <button class="mini-pill haptic-target" data-tag="❓ Doubt: ">❓ Doubt</button>
-                <button class="mini-pill haptic-target" data-tag="🔁 Revise: ">🔁 Revise</button>
-              </div>
-              <textarea id="editor-my" class="notes-textarea scroll-m3" placeholder="Write key takeaways, questions, or important MCQ numbers while watching...&#10;&#10;Tip: Click Timestamp to insert a clickable jump link to that exact moment in the video."></textarea>
-              <div class="editor-foot">
-                <span id="count-my">0 chars</span>
-                <button id="btn-clear-my" class="text-link-btn haptic-target" style="color:var(--error)">Clear</button>
-              </div>
-            </div>
-          </div>
-        </aside>
       </div>
+
+      <div id="hero-dots" class="hero-dots"></div>
+
+      <!-- Course Progress -->
+      <div class="progress-block">
+        <div class="prog-head">
+          <h2 class="prog-title">Edu Teria 5000 &amp; 7500 MCQ</h2>
+          <span id="home-prog-right" class="prog-right">0/153 videos</span>
+        </div>
+        <p id="home-prog-sub" class="prog-sub">Jagdev Sir &middot; 351h 30m total &middot; 0 completed</p>
+        <div class="prog-track">
+          <div id="home-prog-fill" class="prog-fill" style="width: 0%"></div>
+          <div id="home-prog-thumb" class="prog-thumb" style="left: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Complete Book / Notes Card -->
+      <button id="btn-complete-book" class="book-card haptic">
+        <div class="book-badge">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <div class="book-body">
+          <div class="book-title">Complete Notes &amp; Backup</div>
+          <div id="book-sub" class="book-sub">All 153 classes &middot; 0 saved notes &middot; Export Markdown / JSON</div>
+        </div>
+        <svg width="20" height="20" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+      </button>
+
+      <!-- Continue List -->
+      <div class="sec-head">
+        <h3 class="sec-title">Continue</h3>
+        <button id="btn-all-videos" class="sec-link haptic">All 153 &rarr;</button>
+      </div>
+      <div id="continue-list" class="card-list"></div>
+    </section>
+
+    <!-- ===================== VIDEOS TAB ===================== -->
+    <section id="tab-videos" class="tab-view">
+      <div class="search-box">
+        <svg width="17" height="17" fill="none" stroke="var(--text-muted)" stroke-width="2.2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="videos-search" type="text" placeholder="Search set number or title..." />
+        <button id="videos-clear" class="hidden" style="color:var(--text-muted);font-weight:700;padding:4px">✕</button>
+      </div>
+      <div id="videos-chips" class="chip-row"></div>
+      <div id="videos-count" style="font-size:12px;color:var(--text-muted);margin-bottom:10px">153 classes</div>
+      <div id="videos-list" class="card-list"></div>
+    </section>
+
+    <!-- ===================== PLANNER TAB ===================== -->
+    <section id="tab-planner" class="tab-view">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div id="pl-done" class="stat-val" style="color:var(--green)">0</div>
+          <div class="stat-lbl">Completed</div>
+        </div>
+        <div class="stat-card">
+          <div id="pl-left" class="stat-val" style="color:var(--amber)">153</div>
+          <div class="stat-lbl">Remaining</div>
+        </div>
+        <div class="stat-card">
+          <div id="pl-notes" class="stat-val">0</div>
+          <div class="stat-lbl">With Notes</div>
+        </div>
+        <div class="stat-card">
+          <div id="pl-eta" class="stat-val" style="font-size:18px;padding-top:4px">77 days</div>
+          <div class="stat-lbl">Est. Finish</div>
+        </div>
+      </div>
+
+      <div class="planner-card">
+        <div style="font-family:var(--font-display);font-size:16px;font-weight:700">Daily Target</div>
+        <p style="margin:3px 0 0;font-size:13px;color:var(--text-muted)">Choose how many classes you want to finish each day.</p>
+        <div class="goal-pills">
+          <button class="goal-pill haptic" data-goal="1">1 / day</button>
+          <button class="goal-pill haptic" data-goal="2">2 / day</button>
+          <button class="goal-pill haptic" data-goal="3">3 / day</button>
+          <button class="goal-pill haptic" data-goal="5">5 / day</button>
+        </div>
+      </div>
+
+      <div class="sec-head">
+        <h3 class="sec-title">Up Next for Today</h3>
+        <span id="today-goal-label" style="font-size:12.5px;color:var(--amber);font-weight:600">2 classes</span>
+      </div>
+      <div id="planner-list" class="card-list"></div>
+    </section>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn haptic active" data-nav="home">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn haptic" data-nav="videos">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="M16 10l6-3v10l-6-3z"/></svg>
+        <span>Videos</span>
+      </button>
+      <button class="nav-btn haptic" data-nav="planner">
+        <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2v4M16 2v4M3 9h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+        <span>Planner</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Full-Screen Video + Side-by-Side Notes Player Modal -->
+  <div id="player-modal" class="player-modal" role="dialog" aria-modal="true">
+    <div class="pm-bar">
+      <button id="pm-close" class="icon-pill haptic" title="Back">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div id="pm-bar-title" class="pm-bar-title">Class 1</div>
+      <a id="pm-ext-yt" href="#" target="_blank" rel="noopener noreferrer" class="pm-btn coral haptic" style="height:32px;padding:0 12px;font-size:12px">YouTube ↗</a>
+    </div>
+
+    <div class="pm-layout">
+      <div class="pm-video-col scroll-dark">
+        <div class="pm-aspect">
+          <div id="pm-iframe-mount"></div>
+        </div>
+        <div class="pm-meta">
+          <div id="pm-meta-line" class="hero-meta">CLASS 1 / 153 &middot; 5000 MCQ &middot; 2:20:11</div>
+          <h2 id="pm-title" class="pm-title">Edu Teria 5000 MCQ Book Solution Set 1</h2>
+          <div class="pm-controls">
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <button id="pm-prev" class="pm-btn haptic">&larr; Prev</button>
+              <button id="pm-next" class="pm-btn primary haptic">Next &rarr;</button>
+            </div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <button id="pm-done" class="pm-btn haptic">○ Complete</button>
+              <button id="pm-save" class="pm-btn haptic">☆ Save</button>
+              <button id="pm-engine" class="pm-btn haptic" title="Switch Standard / Privacy YouTube player">Privacy Mode</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Notes Panel -->
+      <aside class="pm-notes-col">
+        <div class="notes-tabs">
+          <div class="seg">
+            <button id="ntab-class" class="seg-btn haptic active">Class Notes</button>
+            <button id="ntab-my" class="seg-btn haptic">My Notes</button>
+          </div>
+          <span id="save-status" style="font-size:11.5px;color:var(--text-muted);font-weight:600">Saved</span>
+        </div>
+
+        <!-- Class Notes -->
+        <div id="pane-class" class="notes-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <span id="cn-label" style="font-size:13px;font-weight:700">Class 1 Notes</span>
+            <div style="display:flex;gap:6px">
+              <button id="btn-cn-edit" class="pm-btn haptic" style="height:30px;padding:0 11px;font-size:11.5px">Edit</button>
+              <button id="btn-cn-md" class="pm-btn haptic" style="height:30px;padding:0 11px;font-size:11.5px">.md</button>
+            </div>
+          </div>
+
+          <div id="cn-preview" class="notes-scroll scroll-dark">
+            <div id="cn-md" class="md hidden"></div>
+            <div id="cn-empty" class="empty-notes">
+              <div style="font-size:32px">📄</div>
+              <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--text)">No notes added yet</div>
+              <p style="margin:0;max-width:250px;font-size:12.5px">Send your notes in chat to pre-load them for every class, or paste them here directly.</p>
+              <button id="btn-cn-add" class="pm-btn primary haptic">+ Paste Class Notes</button>
+            </div>
+          </div>
+
+          <div id="cn-editor-wrap" class="hidden" style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:0">
+            <textarea id="cn-editor" class="notes-ta scroll-dark" placeholder="Paste Markdown or plain text notes here...&#10;&#10;## Key MCQs&#10;Q. Sample question&#10;Ans: Correct answer"></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted)">
+              <span id="cn-words">0 words</span>
+              <button id="btn-cn-done" class="pm-btn primary haptic" style="height:32px">Done &amp; Preview</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- My Notes -->
+        <div id="pane-my" class="notes-body hidden">
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <button id="btn-ts" class="pm-btn haptic" style="height:30px;padding:0 11px;font-size:11.5px;background:var(--amber-soft);color:var(--amber);border-color:rgba(245,158,11,0.3)">⏱ Timestamp</button>
+            <button class="pm-btn haptic" data-qtag="Important: " style="height:30px;padding:0 11px;font-size:11.5px">★ Important</button>
+            <button class="pm-btn haptic" data-qtag="Doubt: " style="height:30px;padding:0 11px;font-size:11.5px">? Doubt</button>
+            <button class="pm-btn haptic" data-qtag="Revise: " style="height:30px;padding:0 11px;font-size:11.5px">↻ Revise</button>
+          </div>
+          <textarea id="mn-editor" class="notes-ta scroll-dark" placeholder="Write quick notes, doubts, or important MCQ numbers while watching..."></textarea>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted)">
+            <span id="mn-chars">0 chars</span>
+            <div style="display:flex;gap:10px">
+              <button id="btn-mn-copy" style="color:var(--amber);font-weight:600">Copy</button>
+              <button id="btn-mn-clear" style="color:var(--coral);font-weight:600">Clear</button>
+            </div>
+          </div>
+        </div>
+      </aside>
     </div>
   </div>
 
   <!-- Backup Modal -->
-  <div id="modal-backup" class="modal-backdrop">
-    <div class="modal-sheet">
+  <div id="modal-backup" class="backdrop">
+    <div class="sheet">
       <div style="display:flex;align-items:center;justify-content:space-between">
-        <h3 style="margin:0;font-family:var(--font-display);font-size:20px;font-weight:800">Backup &amp; Sync</h3>
-        <button id="btn-close-backup" class="icon-btn haptic-target" style="width:36px;height:36px">✕</button>
+        <h3 style="margin:0;font-family:var(--font-display);font-size:19px;font-weight:700">Backup &amp; Restore</h3>
+        <button id="btn-close-backup" class="icon-pill haptic" style="width:32px;height:32px">✕</button>
       </div>
-      <p style="margin:0;font-size:13px;color:var(--on-surface-variant);line-height:1.5">
-        Your course progress, bookmarks, and notes are saved locally in your browser. Download a backup file to safely keep or restore them anytime.
-      </p>
-      <div class="stat-grid">
-        <div class="stat-tile">
-          <div id="st-done" class="stat-num" style="color:var(--success)">0</div>
-          <div class="stat-label">Completed</div>
-        </div>
-        <div class="stat-tile">
-          <div id="st-notes" class="stat-num" style="color:var(--primary)">0</div>
-          <div class="stat-label">With Notes</div>
-        </div>
-        <div class="stat-tile">
-          <div id="st-saved" class="stat-num" style="color:var(--warning)">0</div>
-          <div class="stat-label">Saved</div>
-        </div>
+      <p style="margin:0;font-size:13px;color:var(--text-muted)">Your progress, planner target, bookmarks, and notes stay saved locally in this browser. Export a JSON backup anytime.</p>
+      <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);margin:0">
+        <div class="stat-card" style="text-align:center;padding:12px 6px"><div id="bk-done" class="stat-val" style="color:var(--green);font-size:20px">0</div><div class="stat-lbl">Done</div></div>
+        <div class="stat-card" style="text-align:center;padding:12px 6px"><div id="bk-notes" class="stat-val" style="color:var(--amber);font-size:20px">0</div><div class="stat-lbl">Notes</div></div>
+        <div class="stat-card" style="text-align:center;padding:12px 6px"><div id="bk-saved" class="stat-val" style="font-size:20px">0</div><div class="stat-lbl">Saved</div></div>
       </div>
-      <button id="btn-export-json" class="conn-btn primary haptic-target" style="width:100%;height:46px">Download Full Backup (.json)</button>
-      <label class="conn-btn haptic-target" style="width:100%;height:46px;background:var(--secondary-container);color:var(--on-secondary-container);cursor:pointer">
+      <button id="btn-export" class="btn-watch haptic" style="width:100%;background:var(--amber);color:#0B0C0F;box-shadow:none">Download Backup (.json)</button>
+      <label class="btn-notes haptic" style="width:100%;cursor:pointer">
         Import Backup (.json)
-        <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+        <input id="input-import" type="file" accept=".json,application/json" class="hidden" />
       </label>
-      <button id="btn-reset-all" class="conn-btn haptic-target" style="width:100%;height:42px;color:var(--error)">Reset All Local Data</button>
+      <button id="btn-reset" style="color:var(--coral);font-size:13px;font-weight:600;padding:8px">Reset All Local Data</button>
     </div>
   </div>
 
-  <!-- Toast Host -->
-  <div id="toast-host" class="toast-host"></div>
+  <!-- Toast -->
+  <div id="toast-wrap" class="toast-wrap"></div>
 
   <script>
     // =====================================================================
-    // 1. COMPLETE PLAYLIST DATA (153 Classes — Edu Teria 5000 & 7500 MCQ)
+    // 1. PLAYLIST DATA (153 Classes — Edu Teria 5000 & 7500 MCQ)
     // =====================================================================
     const PLAYLIST_ID = "PLDeEY0PpkH3uMOz5HO7DHSfkDKS8qx9YV";
     const VIDEOS = [
@@ -1812,886 +1237,564 @@
       {"n": 152, "id": "dlD0fNsWXcE", "dur": "1:54:04", "t": "Edu Teria 7500 Set-49 Solution By -Jagdev Sir", "s": "7500"},
       {"n": 153, "id": "9HfqkY15OaM", "dur": "2:21:45", "t": "Edu Teria 7500 Set-50 Solution By -Jagdev Sir", "s": "7500"}
     ];
-
-    // Drop user-provided class notes here (keyed by YouTube video id)
     const COURSE_NOTES_DEFAULT = {};
 
     // =====================================================================
-    // 2. MATERIAL HAPTIC ENGINE (Vibration + Web Audio Micro-Tactile Sound)
+    // 2. HAPTICS ENGINE
     // =====================================================================
     const Haptics = (() => {
-      let audioCtx = null;
-      const patterns = {
-        tap: [10],
-        select: [12, 18, 12],
-        toggleOn: [16, 22, 26],
-        toggleOff: [14],
-        complete: [20, 28, 34, 24, 52],
-        error: [38, 28, 38],
-        nav: [14]
-      };
-      const tones = {
-        tap: { f1: 520, f2: 360, dur: 0.028, gain: 0.035 },
-        select: { f1: 420, f2: 640, dur: 0.045, gain: 0.04 },
-        toggleOn: { f1: 500, f2: 780, dur: 0.06, gain: 0.045 },
-        toggleOff: { f1: 480, f2: 320, dur: 0.04, gain: 0.032 },
-        complete: { f1: 523.25, f2: 783.99, dur: 0.14, gain: 0.055 },
-        error: { f1: 240, f2: 180, dur: 0.11, gain: 0.05 },
-        nav: { f1: 440, f2: 520, dur: 0.036, gain: 0.03 }
-      };
-
-      function getCtx() {
-        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx && audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
-        return audioCtx;
-      }
-
-      function fire(kind = "tap") {
+      let ctx = null;
+      const pats = { tap: [10], ok: [14, 22, 26], done: [20, 26, 36] };
+      const fire = (kind = "tap") => {
         if (!state.haptics) return;
-        // Real physical vibration (Android / supported mobile browsers)
+        try { if (navigator.vibrate) navigator.vibrate(pats[kind] || pats.tap); } catch {}
         try {
-          if (navigator.vibrate) navigator.vibrate(patterns[kind] || patterns.tap);
-        } catch {}
-        // Subtle tactile micro-sound for desktop & iOS
-        try {
-          const ctx = getCtx();
-          const t = tones[kind] || tones.tap;
+          if (!ctx && (window.AudioContext || window.webkitAudioContext)) {
+            ctx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
           if (!ctx) return;
           const now = ctx.currentTime;
           const osc = ctx.createOscillator();
           const g = ctx.createGain();
-          osc.type = kind === "complete" ? "triangle" : "sine";
-          osc.frequency.setValueAtTime(t.f1, now);
-          osc.frequency.exponentialRampToValueAtTime(t.f2, now + t.dur);
+          osc.type = kind === "done" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(kind === "done" ? 540 : 480, now);
+          osc.frequency.exponentialRampToValueAtTime(kind === "done" ? 780 : 340, now + 0.045);
           g.gain.setValueAtTime(0.0001, now);
-          g.gain.linearRampToValueAtTime(t.gain, now + 0.008);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + t.dur + 0.02);
-          osc.connect(g);
-          g.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + t.dur + 0.03);
+          g.gain.linearRampToValueAtTime(0.035, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.07);
         } catch {}
-      }
+      };
       return { fire };
     })();
 
-    // Global ink ripple listener for all .haptic-target controls
     document.addEventListener("pointerdown", (e) => {
-      const target = e.target.closest(".haptic-target");
-      if (!target || target.disabled) return;
-      const rect = target.getBoundingClientRect();
-      const size = Math.max(rect.width, rect.height);
+      const el = e.target.closest(".haptic");
+      if (!el || el.disabled) return;
+      const r = el.getBoundingClientRect();
+      const s = Math.max(r.width, r.height);
       const rip = document.createElement("span");
-      rip.className = "m3-ripple";
-      rip.style.width = rip.style.height = `${size}px`;
-      rip.style.left = `${e.clientX - rect.left - size / 2}px`;
-      rip.style.top = `${e.clientY - rect.top - size / 2}px`;
-      target.appendChild(rip);
-      setTimeout(() => rip.remove(), 560);
+      rip.className = "ripple";
+      rip.style.width = rip.style.height = `${s}px`;
+      rip.style.left = `${e.clientX - r.left - s/2}px`;
+      rip.style.top = `${e.clientY - r.top - s/2}px`;
+      el.appendChild(rip);
+      setTimeout(() => rip.remove(), 500);
     }, { passive: true });
 
-    // Expressive celebratory confetti burst when completing a class
-    function celebrationBurst(originEl) {
-      const rect = originEl.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const colors = ["var(--primary)", "var(--tertiary)", "var(--success)", "#FFB800", "#FF6B6B"];
-      for (let i = 0; i < 18; i++) {
-        const dot = document.createElement("span");
-        dot.className = "burst-dot";
-        dot.style.left = `${cx}px`;
-        dot.style.top = `${cy}px`;
-        dot.style.background = colors[i % colors.length];
-        dot.style.borderRadius = i % 2 === 0 ? "50%" : "3px";
-        document.body.appendChild(dot);
-        const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.4;
-        const dist = 48 + Math.random() * 56;
-        const dx = Math.cos(angle) * dist;
-        const dy = Math.sin(angle) * dist - 20;
-        dot.animate([
-          { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
-          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.3) rotate(${Math.random() * 240}deg)`, opacity: 0 }
-        ], { duration: 640 + Math.random() * 220, easing: "cubic-bezier(0.16, 1, 0.3, 1)" }).onfinish = () => dot.remove();
-      }
-    }
-
     // =====================================================================
-    // 3. STATE & SAFE STORAGE
+    // 3. STATE & STORAGE
     // =====================================================================
-    const STORAGE_KEY = "eduteria_m3_expressive_v2";
-    function defaultState() {
-      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      return {
-        currentId: VIDEOS[0].id,
-        completed: {},
-        bookmarks: {},
-        courseNotes: { ...COURSE_NOTES_DEFAULT },
-        myNotes: {},
-        seed: "cobalt",
-        mode: prefersDark ? "dark" : "light",
-        haptics: true,
-        engine: "standard", // standard | nocookie
-        autoNext: true
-      };
-    }
+    const STORE_KEY = "eduteria_study_dark_v3";
+    const defaultState = () => ({
+      currentId: VIDEOS[0].id,
+      completed: {},
+      bookmarks: {},
+      courseNotes: { ...COURSE_NOTES_DEFAULT },
+      myNotes: {},
+      dailyGoal: 2,
+      haptics: true,
+      privacyPlayer: false
+    });
 
-    let memState = null;
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("eduteria_course_hub_v1");
+        const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem("eduteria_m3_expressive_v2") || localStorage.getItem("eduteria_course_hub_v1");
         if (!raw) return defaultState();
         const p = JSON.parse(raw);
-        const d = defaultState();
         return {
-          currentId: VIDEOS.some(v => v.id === p.currentId) ? p.currentId : d.currentId,
+          ...defaultState(),
+          currentId: VIDEOS.some(v => v.id === p.currentId) ? p.currentId : VIDEOS[0].id,
           completed: p.completed || {},
           bookmarks: p.bookmarks || {},
           courseNotes: { ...COURSE_NOTES_DEFAULT, ...(p.courseNotes || {}) },
           myNotes: p.myNotes || {},
-          seed: ["cobalt", "emerald", "terracotta", "berry"].includes(p.seed) ? p.seed : d.seed,
-          mode: p.mode === "dark" || p.mode === "light" ? p.mode : d.mode,
+          dailyGoal: [1, 2, 3, 5].includes(p.dailyGoal) ? p.dailyGoal : 2,
           haptics: typeof p.haptics === "boolean" ? p.haptics : true,
-          engine: p.engine === "nocookie" ? "nocookie" : "standard",
-          autoNext: typeof p.autoNext === "boolean" ? p.autoNext : true
+          privacyPlayer: !!p.privacyPlayer
         };
-      } catch {
-        return memState || defaultState();
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
-        memState = JSON.parse(JSON.stringify(state));
-      }
-      const badge = $("save-badge");
-      if (badge) {
-        badge.textContent = "Saved ✓";
-        badge.classList.add("ok");
-        clearTimeout(saveState._t);
-        saveState._t = setTimeout(() => badge.classList.remove("ok"), 1500);
-      }
+      } catch { return defaultState(); }
     }
 
     let state = loadState();
-    let activeFilter = "all";
-    let searchQuery = "";
-    let notesTab = "class-notes";
-    let mobileTab = "class-notes";
-    let editingClass = false;
-    let sidebarHidden = false;
-    let notesWide = false;
+    let activeNav = "home";
+    let heroIdx = 0;
+    let heroTimer = null;
+    let vidFilter = "all";
+    let vidQuery = "";
+    let pmOpen = false;
+    let pmTab = "class"; // class | my
+    let cnEditing = false;
+    let ytPlayer = null;
+    let ytReady = false;
     let saveTimer = null;
 
-    // =====================================================================
-    // 4. YOUTUBE PLAYER CONTROLLER (IFrame API + Safe Direct Fallback)
-    // =====================================================================
-    let ytPlayer = null;
-    let ytApiReady = false;
-    let playerLoadedId = null;
-    let playerStarted = false;
-
-    function loadYouTubeApi() {
-      if (window.YT && window.YT.Player) { ytApiReady = true; return; }
-      if (document.getElementById("yt-api-script")) return;
-      const tag = document.createElement("script");
-      tag.id = "yt-api-script";
-      tag.src = "https://www.youtube.com/iframe_api";
-      tag.onerror = () => { ytApiReady = false; };
-      document.head.appendChild(tag);
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+      const s = $("save-status");
+      if (s) { s.textContent = "Saved ✓"; s.style.color = "var(--green)"; clearTimeout(saveState._t); saveState._t = setTimeout(() => s.style.color = "var(--text-muted)", 1400); }
     }
 
-    window.onYouTubeIframeAPIReady = () => {
-      ytApiReady = true;
-      if (playerStarted) mountPlayer(state.currentId, true);
+    // =====================================================================
+    // 4. HELPERS
+    // =====================================================================
+    const $ = id => document.getElementById(id);
+    const getById = id => VIDEOS.find(v => v.id === id) || VIDEOS[0];
+    const secName = s => s === "5000" ? "5000 MCQ" : s === "7500" ? "7500 MCQ" : "Special";
+    const hasNote = id => !!(state.courseNotes[id] || "").trim() || !!(state.myNotes[id] || "").trim();
+    const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    const shortDur = d => {
+      const p = d.split(":").map(Number);
+      if (p.length === 3) return `${p[0]}h ${p[1]}m`;
+      return `${p[0]}m`;
+    };
+    const fmtTime = sec => {
+      const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+      return h > 0 ? `${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}` : `${m}:${String(s).padStart(2,"0")}`;
+    };
+    const toast = msg => {
+      const w = $("toast-wrap");
+      w.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => w.innerHTML = "", 2000);
     };
 
-    function clearPlayer() {
-      if (ytPlayer && typeof ytPlayer.destroy === "function") {
-        try { ytPlayer.destroy(); } catch {}
-      }
-      ytPlayer = null;
-      const mount = $("yt-mount");
-      if (mount) mount.innerHTML = "";
-    }
-
-    function mountPlayer(videoId, autoplay = false) {
-      $("player-error").classList.remove("show");
-      playerLoadedId = videoId;
-      const host = state.engine === "nocookie"
-        ? "https://www.youtube-nocookie.com"
-        : "https://www.youtube.com";
-      const isHttps = window.location.protocol === "https:";
-
-      if (state.engine === "standard" && ytApiReady && window.YT && window.YT.Player) {
-        clearPlayer();
-        const div = document.createElement("div");
-        div.id = "yt-api-holder";
-        $("yt-mount").appendChild(div);
-        const playerVars = {
-          rel: 0,
-          modestbranding: 1,
-          playsinline: 1,
-          autoplay: autoplay ? 1 : 0
-        };
-        if (isHttps) playerVars.origin = window.location.origin;
-        ytPlayer = new YT.Player("yt-api-holder", {
-          videoId,
-          width: "100%",
-          height: "100%",
-          host,
-          playerVars,
-          events: {
-            onStateChange: (ev) => {
-              if (ev.data === YT.PlayerState.ENDED && state.autoNext) {
-                const idx = getCurrent().n - 1;
-                if (!state.completed[videoId]) {
-                  state.completed[videoId] = true;
-                  saveState();
-                  renderAll();
-                }
-                if (idx < VIDEOS.length - 1) {
-                  showToast("Starting next class...");
-                  selectVideo(VIDEOS[idx + 1].id, true);
-                }
-              }
-            },
-            onError: (ev) => {
-              const code = ev.data;
-              Haptics.fire("error");
-              const msgMap = {
-                100: "Error 100: This video is private or has been removed.",
-                101: "Error 101: Embedded playback is blocked on this domain or network. Try Privacy Player or open on YouTube.",
-                150: "Error 150: Embedded playback is unavailable here. Try Privacy Player or open directly on YouTube.",
-                152: "Error 152: Player configuration error. Please try Privacy Player.",
-                153: "Error 153: Missing HTTP Referer. Open this app from an HTTPS link instead of a local file."
-              };
-              $("player-error-msg").textContent = msgMap[code] || `YouTube player error (${code}). Try Privacy Player or open on YouTube.`;
-              $("player-error").classList.add("show");
-            }
-          }
-        });
-      } else {
-        clearPlayer();
-        const iframe = document.createElement("iframe");
-        iframe.src = `${host}/embed/${videoId}?rel=0&modestbranding=1&playsinline=1${autoplay ? "&autoplay=1" : ""}`;
-        iframe.title = "YouTube class player";
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        iframe.allowFullscreen = true;
-        $("yt-mount").appendChild(iframe);
-      }
-
-      $("video-poster").classList.add("is-hidden");
-      playerStarted = true;
-    }
-
-    function seekToSeconds(sec) {
-      if (!playerStarted) mountPlayer(state.currentId, true);
-      if (ytPlayer && typeof ytPlayer.seekTo === "function") {
-        ytPlayer.seekTo(sec, true);
-        if (ytPlayer.playVideo) ytPlayer.playVideo();
-        showToast(`Jumped to ${fmtTime(sec)}`);
-      } else {
-        const host = state.engine === "nocookie" ? "https://www.youtube-nocookie.com" : "https://www.youtube.com";
-        const f = $("yt-mount").querySelector("iframe");
-        if (f) f.src = `${host}/embed/${state.currentId}?rel=0&playsinline=1&autoplay=1&start=${sec}`;
-        showToast(`Jumped to ${fmtTime(sec)}`);
-      }
-    }
-
-    function getCurrentTimestamp() {
-      try {
-        if (ytPlayer && typeof ytPlayer.getCurrentTime === "function") {
-          return Math.floor(ytPlayer.getCurrentTime() || 0);
-        }
-      } catch {}
-      return 0;
-    }
-
-    function fmtTime(sec) {
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = sec % 60;
-      return h > 0
-        ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
-        : `${m}:${String(s).padStart(2, "0")}`;
-    }
-
-    // =====================================================================
-    // 5. HELPERS
-    // =====================================================================
-    const $ = (id) => document.getElementById(id);
-    const getCurrent = () => VIDEOS.find(v => v.id === state.currentId) || VIDEOS[0];
-    const secLabel = (s) => s === "5000" ? "5000 MCQ" : s === "7500" ? "7500 MCQ" : "Special";
-    const hasNotes = (id) => !!(state.courseNotes[id] || "").trim() || !!(state.myNotes[id] || "").trim();
-    const wordCount = (t) => (t || "").trim() ? t.trim().split(/\s+/).length : 0;
-
-    function esc(s) {
-      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-    }
-
-    function formatInline(text) {
-      let out = esc(text);
-      // Clickable timestamps like [12:34] or [1:02:10]
-      out = out.replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, (m, ts) => {
-        const parts = ts.split(":").map(Number);
-        const sec = parts.length === 3 ? parts[0]*3600 + parts[1]*60 + parts[2] : parts[0]*60 + parts[1];
-        return `<button type="button" class="ts-chip haptic-target" data-seek="${sec}">⏱ ${ts}</button>`;
+    function inlineMd(t) {
+      let o = esc(t);
+      o = o.replace(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g, (_, ts) => {
+        const p = ts.split(":").map(Number);
+        const sec = p.length === 3 ? p[0]*3600+p[1]*60+p[2] : p[0]*60+p[1];
+        return `<button type="button" class="ts-btn haptic" data-seek="${sec}">⏱ ${ts}</button>`;
       });
-      out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
-      out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-      out = out.replace(/\*([^*]+)\*/g, "<em>$1</em>");
-      if (/^\s*(ans|answer)\s*[:\-–]/i.test(text)) {
-        out = `<span class="ans-pill">${out}</span>`;
-      }
-      return out;
+      o = o.replace(/`([^`]+)`/g, "<code>$1</code>");
+      o = o.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      o = o.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+      if (/^\s*(ans|answer)\s*[:\-–]/i.test(t)) o = `<span class="ans">${o}</span>`;
+      return o;
     }
 
     function renderMd(md) {
-      if (!md || !md.trim()) return "";
-      const lines = md.replace(/\r\n/g, "\n").split("\n");
-      const out = [];
-      let ul = false, ol = false;
+      const lines = (md || "").replace(/\r\n/g,"\n").split("\n");
+      const out = []; let ul = false, ol = false;
       const close = () => { if (ul) { out.push("</ul>"); ul = false; } if (ol) { out.push("</ol>"); ol = false; } };
       for (const raw of lines) {
         const t = raw.trim();
         if (!t) { close(); continue; }
-        if (/^-{3,}$/.test(t)) { close(); out.push("<hr/>"); continue; }
-        if (t.startsWith("### ")) { close(); out.push(`<h3>${formatInline(t.slice(4))}</h3>`); continue; }
-        if (t.startsWith("## ")) { close(); out.push(`<h2>${formatInline(t.slice(3))}</h2>`); continue; }
-        if (t.startsWith("# ")) { close(); out.push(`<h1>${formatInline(t.slice(2))}</h1>`); continue; }
-        if (t.startsWith("> ")) { close(); out.push(`<blockquote>${formatInline(t.slice(2))}</blockquote>`); continue; }
-        if (/^[-*•]\s+/.test(t)) { if (ol) { out.push("</ol>"); ol = false; } if (!ul) { out.push("<ul>"); ul = true; } out.push(`<li>${formatInline(t.replace(/^[-*•]\s+/, ""))}</li>`); continue; }
-        if (/^\d+\.\s+/.test(t)) { if (ul) { out.push("</ul>"); ul = false; } if (!ol) { out.push("<ol>"); ol = true; } out.push(`<li>${formatInline(t.replace(/^\d+\.\s+/, ""))}</li>`); continue; }
-        close();
-        out.push(`<p>${formatInline(t)}</p>`);
+        if (t.startsWith("### ")) { close(); out.push(`<h3>${inlineMd(t.slice(4))}</h3>`); continue; }
+        if (t.startsWith("## ")) { close(); out.push(`<h2>${inlineMd(t.slice(3))}</h2>`); continue; }
+        if (t.startsWith("# ")) { close(); out.push(`<h1>${inlineMd(t.slice(2))}</h1>`); continue; }
+        if (t.startsWith("> ")) { close(); out.push(`<blockquote>${inlineMd(t.slice(2))}</blockquote>`); continue; }
+        if (/^[-*•]\s+/.test(t)) { if (ol) { out.push("</ol>"); ol = false; } if (!ul) { out.push("<ul>"); ul = true; } out.push(`<li>${inlineMd(t.replace(/^[-*•]\s+/,""))}</li>`); continue; }
+        if (/^\d+\.\s+/.test(t)) { if (ul) { out.push("</ul>"); ul = false; } if (!ol) { out.push("<ol>"); ol = true; } out.push(`<li>${inlineMd(t.replace(/^\d+\.\s+/,""))}</li>`); continue; }
+        close(); out.push(`<p>${inlineMd(t)}</p>`);
       }
       close();
       return out.join("\n");
     }
 
-    function showToast(msg) {
-      const host = $("toast-host");
-      host.innerHTML = "";
-      const el = document.createElement("div");
-      el.className = "m3-snackbar";
-      el.textContent = msg;
-      host.appendChild(el);
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => {
-        el.style.opacity = "0";
-        el.style.transition = "opacity 200ms";
-        setTimeout(() => { if (el.parentNode) el.remove(); }, 220);
-      }, 2100);
-    }
-
-    function dlFile(name, text, type) {
-      const b = new Blob([text], { type });
-      const u = URL.createObjectURL(b);
-      const a = document.createElement("a");
-      a.href = u; a.download = name;
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(u), 400);
-    }
-
     // =====================================================================
-    // 6. THEME & RESPONSIVE MOUNT
+    // 5. YOUTUBE PLAYER
     // =====================================================================
-    function applyTheme() {
-      document.documentElement.dataset.theme = state.seed;
-      document.documentElement.dataset.mode = state.mode;
-      $("mode-icon").textContent = state.mode === "dark" ? "☀️" : "🌙";
-      document.querySelectorAll(".seed-dot").forEach(d => {
-        d.classList.toggle("active", d.dataset.seed === state.seed);
-      });
-      const hBtn = $("btn-haptics");
-      hBtn.classList.toggle("is-on", state.haptics);
-      hBtn.title = `Haptics & tactile sound: ${state.haptics ? "ON" : "OFF"}`;
-      $("btn-engine-std").classList.toggle("active", state.engine === "standard");
-      $("btn-engine-nc").classList.toggle("active", state.engine === "nocookie");
-      $("btn-auto-next").textContent = `Auto-Next: ${state.autoNext ? "ON" : "OFF"}`;
-      $("btn-auto-next").classList.toggle("active", state.autoNext);
+    function loadYtApi() {
+      if (window.YT && window.YT.Player) { ytReady = true; return; }
+      if (document.getElementById("yt-api")) return;
+      const s = document.createElement("script");
+      s.id = "yt-api";
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
     }
+    window.onYouTubeIframeAPIReady = () => { ytReady = true; };
 
-    function syncResponsiveLayout() {
-      const isDesk = window.innerWidth >= 1080;
-      const card = $("notes-card");
-      const deskHost = $("desktop-notes-host");
-      const mobHost = $("mobile-notes-host");
-      $("btn-sidebar-toggle").style.display = isDesk ? "grid" : "none";
-      $("btn-widen-notes").style.display = isDesk ? "grid" : "none";
-
-      if (isDesk) {
-        if (card.parentElement !== deskHost) deskHost.appendChild(card);
-        deskHost.classList.remove("hidden");
-        mobHost.classList.add("hidden");
-        $("mobile-playlist-wrap").classList.add("hidden");
+    function mountVideo(id) {
+      if (ytPlayer && ytPlayer.destroy) { try { ytPlayer.destroy(); } catch {} }
+      ytPlayer = null;
+      const mount = $("pm-iframe-mount");
+      mount.innerHTML = "";
+      const host = state.privacyPlayer ? "https://www.youtube-nocookie.com" : "https://www.youtube.com";
+      if (!state.privacyPlayer && ytReady && window.YT && window.YT.Player) {
+        const div = document.createElement("div");
+        div.id = "yt-holder";
+        mount.appendChild(div);
+        ytPlayer = new YT.Player("yt-holder", {
+          videoId: id, width: "100%", height: "100%", host,
+          playerVars: { rel: 0, modestbranding: 1, playsinline: 1, autoplay: 1, ...(location.protocol === "https:" ? { origin: location.origin } : {}) },
+          events: {
+            onStateChange: e => {
+              if (e.data === YT.PlayerState.ENDED) {
+                state.completed[id] = true; saveState(); renderAll();
+                const i = getById(id).n - 1;
+                if (i < VIDEOS.length - 1) openPlayer(VIDEOS[i + 1].id, "class");
+              }
+            }
+          }
+        });
       } else {
-        deskHost.classList.add("hidden");
-        if (card.parentElement !== mobHost) mobHost.appendChild(card);
-        const showNotes = mobileTab === "class-notes" || mobileTab === "my-notes";
-        mobHost.classList.toggle("hidden", !showNotes);
-        $("mobile-playlist-wrap").classList.toggle("hidden", mobileTab !== "playlist");
-        if (showNotes) notesTab = mobileTab;
+        const f = document.createElement("iframe");
+        f.src = `${host}/embed/${id}?rel=0&modestbranding=1&playsinline=1&autoplay=1`;
+        f.title = "YouTube class video";
+        f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        f.allowFullscreen = true;
+        mount.appendChild(f);
       }
-      document.querySelectorAll(".mobile-nav-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.mtab === mobileTab);
-      });
+    }
+
+    function seekTo(sec) {
+      if (ytPlayer && ytPlayer.seekTo) { ytPlayer.seekTo(sec, true); if (ytPlayer.playVideo) ytPlayer.playVideo(); }
+      else {
+        const host = state.privacyPlayer ? "https://www.youtube-nocookie.com" : "https://www.youtube.com";
+        const f = $("pm-iframe-mount").querySelector("iframe");
+        if (f) f.src = `${host}/embed/${state.currentId}?rel=0&playsinline=1&autoplay=1&start=${sec}`;
+      }
+      toast(`Jumped to ${fmtTime(sec)}`);
     }
 
     // =====================================================================
-    // 7. RENDERERS
+    // 6. CARD BUILDER
     // =====================================================================
-    function renderProgress() {
-      const done = VIDEOS.filter(v => state.completed[v.id]).length;
-      const ratio = done / VIDEOS.length;
-      const offset = 140 * (1 - ratio);
-      $("header-wave-fg").setAttribute("stroke-dashoffset", String(offset));
-      $("mobile-wave-fg").setAttribute("stroke-dashoffset", String(offset));
-      $("header-progress-readout").textContent = `${done} / ${VIDEOS.length} (${Math.round(ratio * 100)}%)`;
-      $("mobile-progress-readout").textContent = `${done} / ${VIDEOS.length} Done`;
+    function videoCardHtml(v) {
+      const done = !!state.completed[v.id];
+      const noted = hasNote(v.id);
+      return `
+        <article class="vid-card" data-card="${v.id}">
+          <div class="vid-thumb" data-watch="${v.id}">
+            <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy" />
+            <span class="vid-dur">${v.dur}</span>
+          </div>
+          <div class="vid-info">
+            <div class="vid-meta">Set ${v.n} &middot; ${secName(v.s)} &middot; ${shortDur(v.dur)}${noted ? " &middot; Notes" : ""}</div>
+            <div class="vid-title" data-watch="${v.id}">${esc(v.t)}</div>
+            <div class="vid-actions">
+              <button type="button" class="btn-watch sm haptic" data-watch="${v.id}">▶ Watch</button>
+              <button type="button" class="btn-notes sm haptic" data-notes="${v.id}">📄 Notes</button>
+            </div>
+          </div>
+          <button type="button" class="check-circle haptic ${done ? "done" : ""}" data-chk="${v.id}" aria-label="Toggle completed">✓</button>
+        </article>`;
     }
 
-    function getFiltered() {
-      const q = searchQuery.trim().toLowerCase();
-      return VIDEOS.filter(v => {
-        if (activeFilter === "5000" && v.s !== "5000") return false;
-        if (activeFilter === "7500" && v.s !== "7500") return false;
-        if (activeFilter === "special" && v.s !== "special") return false;
-        if (activeFilter === "done" && !state.completed[v.id]) return false;
-        if (activeFilter === "notes" && !hasNotes(v.id)) return false;
-        if (activeFilter === "saved" && !state.bookmarks[v.id]) return false;
-        if (q) return `${v.n} class ${v.n} set ${v.t} ${secLabel(v.s)}`.toLowerCase().includes(q);
-        return true;
-      });
+    function bindCardHandlers(el) {
+      el.querySelectorAll("[data-watch]").forEach(b => b.addEventListener("click", () => { Haptics.fire("ok"); openPlayer(b.dataset.watch, "class"); }));
+      el.querySelectorAll("[data-notes]").forEach(b => b.addEventListener("click", () => { Haptics.fire("tap"); openPlayer(b.dataset.notes, "class", true); }));
+      el.querySelectorAll("[data-chk]").forEach(b => b.addEventListener("click", () => toggleDone(b.dataset.chk)));
     }
 
-    function renderChips(id) {
+    // =====================================================================
+    // 7. RENDERING VIEWS
+    // =====================================================================
+    function getFeaturedList() {
+      // First 5 incomplete classes (or first 5 overall)
+      const inc = VIDEOS.filter(v => !state.completed[v.id]).slice(0, 5);
+      return inc.length >= 3 ? inc : VIDEOS.slice(0, 5);
+    }
+
+    function renderHero() {
+      const list = getFeaturedList();
+      if (heroIdx >= list.length) heroIdx = 0;
+      const v = list[heroIdx];
+      $("hero-img").src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+      $("hero-meta").textContent = `Class ${v.n} · ${secName(v.s)} · ${shortDur(v.dur)}`;
+      $("hero-title").textContent = v.t;
+      $("hero-watch").onclick = () => { Haptics.fire("ok"); openPlayer(v.id, "class"); };
+      $("hero-notes").onclick = () => { Haptics.fire("tap"); openPlayer(v.id, "class", true); };
+      $("hero-dots").innerHTML = list.map((_, i) => `<button type="button" class="hero-dot ${i === heroIdx ? "active" : ""}" data-dot="${i}" aria-label="Slide ${i+1}"></button>`).join("");
+      $("hero-dots").querySelectorAll("[data-dot]").forEach(d => d.addEventListener("click", () => {
+        Haptics.fire("tap"); heroIdx = Number(d.dataset.dot); renderHero();
+      }));
+    }
+
+    function renderHome() {
       const done = VIDEOS.filter(v => state.completed[v.id]).length;
-      const nt = VIDEOS.filter(v => hasNotes(v.id)).length;
-      const sv = VIDEOS.filter(v => state.bookmarks[v.id]).length;
+      const noted = VIDEOS.filter(v => hasNote(v.id)).length;
+      const pct = Math.round((done / VIDEOS.length) * 100);
+      renderHero();
+      $("home-prog-right").textContent = `${done}/${VIDEOS.length} videos`;
+      $("home-prog-sub").textContent = `Jagdev Sir · 351h 30m total · ${pct}% complete`;
+      $("home-prog-fill").style.width = `${pct}%`;
+      $("home-prog-thumb").style.left = `${pct}%`;
+      $("book-sub").textContent = `All ${VIDEOS.length} classes · ${noted} with notes · Export Markdown / JSON`;
+
+      const nextList = VIDEOS.filter(v => !state.completed[v.id]).slice(0, 6);
+      const list = nextList.length ? nextList : VIDEOS.slice(0, 6);
+      const el = $("continue-list");
+      el.innerHTML = list.map(videoCardHtml).join("");
+      bindCardHandlers(el);
+    }
+
+    function renderVideos() {
+      const done = VIDEOS.filter(v => state.completed[v.id]).length;
+      const noted = VIDEOS.filter(v => hasNote(v.id)).length;
+      const saved = VIDEOS.filter(v => state.bookmarks[v.id]).length;
       const defs = [
         ["all", `All (${VIDEOS.length})`],
         ["5000", "5000 MCQ"],
         ["7500", "7500 MCQ"],
         ["special", "Special"],
         ["done", `Done (${done})`],
-        ["notes", `Notes (${nt})`],
-        ["saved", `Saved (${sv})`]
+        ["notes", `Notes (${noted})`],
+        ["saved", `Saved (${saved})`]
       ];
-      const wrap = $(id);
-      wrap.innerHTML = defs.map(([k, lbl]) =>
-        `<button type="button" data-f="${k}" class="m3-chip haptic-target ${activeFilter === k ? "active" : ""}">${lbl}</button>`
-      ).join("");
-      wrap.querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          Haptics.fire("tap");
-          activeFilter = btn.dataset.f;
-          renderPlaylist();
-        });
+      $("videos-chips").innerHTML = defs.map(([k, l]) => `<button type="button" class="chip haptic ${vidFilter === k ? "active" : ""}" data-f="${k}">${l}</button>`).join("");
+      $("videos-chips").querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
+        Haptics.fire("tap"); vidFilter = b.dataset.f; renderVideos();
+      }));
+
+      const q = vidQuery.trim().toLowerCase();
+      const filtered = VIDEOS.filter(v => {
+        if (vidFilter === "5000" && v.s !== "5000") return false;
+        if (vidFilter === "7500" && v.s !== "7500") return false;
+        if (vidFilter === "special" && v.s !== "special") return false;
+        if (vidFilter === "done" && !state.completed[v.id]) return false;
+        if (vidFilter === "notes" && !hasNote(v.id)) return false;
+        if (vidFilter === "saved" && !state.bookmarks[v.id]) return false;
+        if (q) return `${v.n} set ${v.n} ${v.t} ${secName(v.s)}`.toLowerCase().includes(q);
+        return true;
       });
+      $("videos-clear").classList.toggle("hidden", !vidQuery);
+      $("videos-count").textContent = `${filtered.length} classes`;
+      const el = $("videos-list");
+      el.innerHTML = filtered.length
+        ? filtered.map(videoCardHtml).join("")
+        : `<div class="empty-notes">No classes match your search.</div>`;
+      bindCardHandlers(el);
     }
 
-    function renderPlaylist() {
-      renderChips("chips-desk");
-      renderChips("chips-mob");
-      const list = getFiltered();
-      $("meta-count-desk").textContent = list.length === VIDEOS.length ? `All ${VIDEOS.length} classes` : `Showing ${list.length} of ${VIDEOS.length}`;
-      $("clear-desk").classList.toggle("hidden", !searchQuery);
-
-      const html = list.length ? list.map(v => {
-        const active = v.id === state.currentId;
-        const done = !!state.completed[v.id];
-        const saved = !!state.bookmarks[v.id];
-        const noted = hasNotes(v.id);
-        return `
-          <div class="pl-item ${active ? "active" : ""}" data-vid="${v.id}">
-            <div class="pl-thumb-wrap">
-              <img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy" />
-              <span class="pl-num">#${v.n}</span>
-              <span class="pl-dur">${v.dur}</span>
-            </div>
-            <div class="pl-body">
-              <div class="pl-title">${esc(v.t)}</div>
-              <div class="pl-badges">
-                <span>${secLabel(v.s)}</span>
-                ${noted ? `<span style="color:var(--success);font-weight:700">&bull; Notes</span>` : ""}
-                ${saved ? `<span style="color:var(--warning)">★</span>` : ""}
-              </div>
-            </div>
-            <button type="button" class="pl-check haptic-target ${done ? "done" : ""}" data-chk="${v.id}" title="${done ? "Mark incomplete" : "Mark completed"}">✓</button>
-          </div>
-        `;
-      }).join("") : `<div style="text-align:center;padding:30px 12px;color:var(--on-surface-variant);font-size:13px">No matching classes found. Try clearing your search or filter.</div>`;
-
-      ["list-desk", "list-mob"].forEach(id => {
-        const el = $(id);
-        el.innerHTML = html;
-        el.querySelectorAll("[data-vid]").forEach(row => {
-          row.addEventListener("click", (e) => {
-            const c = e.target.closest("[data-chk]");
-            if (c) { e.stopPropagation(); toggleDone(c.dataset.chk, c); return; }
-            selectVideo(row.dataset.vid, true);
-          });
-        });
-      });
+    function renderPlanner() {
+      const done = VIDEOS.filter(v => state.completed[v.id]).length;
+      const left = VIDEOS.length - done;
+      const noted = VIDEOS.filter(v => hasNote(v.id)).length;
+      const days = Math.ceil(left / state.dailyGoal);
+      $("pl-done").textContent = done;
+      $("pl-left").textContent = left;
+      $("pl-notes").textContent = noted;
+      $("pl-eta").textContent = left === 0 ? "Done!" : `${days} days`;
+      $("today-goal-label").textContent = `${state.dailyGoal} ${state.dailyGoal === 1 ? "class" : "classes"}`;
+      document.querySelectorAll(".goal-pill").forEach(b => b.classList.toggle("active", Number(b.dataset.goal) === state.dailyGoal));
+      const up = VIDEOS.filter(v => !state.completed[v.id]).slice(0, state.dailyGoal);
+      const el = $("planner-list");
+      el.innerHTML = up.length ? up.map(videoCardHtml).join("") : `<div class="empty-notes">All 153 classes completed!</div>`;
+      bindCardHandlers(el);
     }
 
-    function renderStage() {
-      const v = getCurrent();
-      const idx = v.n - 1;
-      $("badge-num").textContent = `Class ${v.n} / ${VIDEOS.length}`;
-      $("badge-sec").textContent = secLabel(v.s);
-      $("badge-dur").textContent = v.dur;
-      $("badge-has-note").classList.toggle("hidden", !(state.courseNotes[v.id] || "").trim());
-      $("stage-title").textContent = v.t;
-      $("poster-title").textContent = `Class ${v.n}: ${v.t}`;
-      $("poster-img").src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
-
-      const ytUrl = `https://www.youtube.com/watch?v=${v.id}&list=${PLAYLIST_ID}`;
-      $("link-yt").href = ytUrl;
-      $("btn-error-yt").href = ytUrl;
-
-      $("btn-prev").disabled = idx <= 0;
-      $("btn-next").disabled = idx >= VIDEOS.length - 1;
-
-      const done = !!state.completed[v.id];
-      $("done-icon").textContent = done ? "✓" : "○";
-      $("done-label").textContent = done ? "Completed" : "Complete";
-      $("btn-done").classList.toggle("completed", done);
-
-      const saved = !!state.bookmarks[v.id];
-      $("save-icon").textContent = saved ? "★" : "☆";
-      $("btn-save").classList.toggle("saved", saved);
-
-      if (playerStarted && playerLoadedId !== v.id) {
-        mountPlayer(v.id, true);
-      } else if (!playerStarted) {
-        $("video-poster").classList.remove("is-hidden");
-      }
-    }
-
-    function renderNotes() {
-      const v = getCurrent();
-      $("ntab-class").classList.toggle("active", notesTab === "class-notes");
-      $("ntab-my").classList.toggle("active", notesTab === "my-notes");
-      $("body-class-notes").classList.toggle("hidden", notesTab !== "class-notes");
-      $("body-my-notes").classList.toggle("hidden", notesTab !== "my-notes");
-      $("class-note-title").textContent = `Class ${v.n} Notes`;
+    function renderPlayerNotes() {
+      const v = getById(state.currentId);
+      $("ntab-class").classList.toggle("active", pmTab === "class");
+      $("ntab-my").classList.toggle("active", pmTab === "my");
+      $("pane-class").classList.toggle("hidden", pmTab !== "class");
+      $("pane-my").classList.toggle("hidden", pmTab !== "my");
+      $("cn-label").textContent = `Class ${v.n} Notes`;
 
       const cn = state.courseNotes[v.id] || "";
-      $("editor-class").value = cn;
-      $("count-class").textContent = `${wordCount(cn)} words`;
-
-      if (editingClass) {
-        $("preview-wrap").classList.add("hidden");
-        $("edit-wrap").classList.remove("hidden");
-        $("btn-edit-class").textContent = "Preview";
+      $("cn-editor").value = cn;
+      $("cn-words").textContent = `${cn.trim() ? cn.trim().split(/\s+/).length : 0} words`;
+      if (cnEditing) {
+        $("cn-preview").classList.add("hidden");
+        $("cn-editor-wrap").classList.remove("hidden");
+        $("btn-cn-edit").textContent = "Preview";
       } else {
-        $("edit-wrap").classList.add("hidden");
-        $("preview-wrap").classList.remove("hidden");
-        $("btn-edit-class").textContent = cn.trim() ? "Edit" : "Edit / Paste";
+        $("cn-editor-wrap").classList.add("hidden");
+        $("cn-preview").classList.remove("hidden");
+        $("btn-cn-edit").textContent = cn.trim() ? "Edit" : "Paste";
         if (cn.trim()) {
-          $("empty-class-notes").classList.add("hidden");
-          $("md-output").classList.remove("hidden");
-          $("md-output").innerHTML = renderMd(cn);
-          $("md-output").querySelectorAll("[data-seek]").forEach(btn => {
-            btn.addEventListener("click", () => {
-              Haptics.fire("select");
-              seekToSeconds(Number(btn.dataset.seek));
-            });
-          });
+          $("cn-empty").classList.add("hidden");
+          $("cn-md").classList.remove("hidden");
+          $("cn-md").innerHTML = renderMd(cn);
+          $("cn-md").querySelectorAll("[data-seek]").forEach(b => b.addEventListener("click", () => { Haptics.fire("tap"); seekTo(Number(b.dataset.seek)); }));
         } else {
-          $("md-output").classList.add("hidden");
-          $("empty-class-notes").classList.remove("hidden");
+          $("cn-md").classList.add("hidden");
+          $("cn-empty").classList.remove("hidden");
         }
       }
 
       const mn = state.myNotes[v.id] || "";
-      $("editor-my").value = mn;
-      $("count-my").textContent = `${mn.length} chars`;
+      $("mn-editor").value = mn;
+      $("mn-chars").textContent = `${mn.length} chars`;
+    }
+
+    function renderPlayerMeta() {
+      const v = getById(state.currentId);
+      const idx = v.n - 1;
+      $("pm-bar-title").textContent = `Class ${v.n} · ${v.t}`;
+      $("pm-meta-line").textContent = `CLASS ${v.n} / ${VIDEOS.length} · ${secName(v.s)} · ${v.dur}`;
+      $("pm-title").textContent = v.t;
+      $("pm-ext-yt").href = `https://www.youtube.com/watch?v=${v.id}&list=${PLAYLIST_ID}`;
+      $("pm-prev").disabled = idx <= 0;
+      $("pm-next").disabled = idx >= VIDEOS.length - 1;
+      const done = !!state.completed[v.id];
+      $("pm-done").textContent = done ? "✓ Completed" : "○ Complete";
+      $("pm-done").classList.toggle("done", done);
+      $("pm-save").textContent = state.bookmarks[v.id] ? "★ Saved" : "☆ Save";
+      $("pm-engine").textContent = state.privacyPlayer ? "Privacy: ON" : "Standard Player";
+      $("pm-engine").classList.toggle("primary", state.privacyPlayer);
     }
 
     function renderAll() {
-      applyTheme();
-      syncResponsiveLayout();
-      renderProgress();
-      renderStage();
-      renderNotes();
-      renderPlaylist();
+      $("btn-haptics").classList.toggle("on", state.haptics);
+      $("btn-haptics").title = state.haptics ? "Haptics ON" : "Haptics OFF";
+      renderHome();
+      renderVideos();
+      renderPlanner();
+      if (pmOpen) { renderPlayerMeta(); renderPlayerNotes(); }
     }
 
     // =====================================================================
-    // 8. ACTIONS & EVENTS
+    // 8. ACTIONS
     // =====================================================================
-    function selectVideo(id, autoPlay = false) {
-      if (!VIDEOS.some(v => v.id === id)) return;
-      Haptics.fire("select");
+    function switchNav(tab) {
+      activeNav = tab;
+      document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === `tab-${tab}`));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.nav === tab));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openPlayer(id, tab = "class", startEdit = false) {
       state.currentId = id;
-      editingClass = false;
+      pmTab = tab;
+      cnEditing = startEdit && !(state.courseNotes[id] || "").trim();
+      pmOpen = true;
       saveState();
-      if (window.innerWidth < 1080 && mobileTab === "playlist") mobileTab = "class-notes";
+      $("player-modal").classList.add("open");
+      document.body.style.overflow = "hidden";
+      renderPlayerMeta();
+      renderPlayerNotes();
+      mountVideo(id);
+    }
+
+    function closePlayer() {
+      pmOpen = false;
+      $("player-modal").classList.remove("open");
+      document.body.style.overflow = "";
+      if (ytPlayer && ytPlayer.destroy) { try { ytPlayer.destroy(); } catch {} }
+      ytPlayer = null;
+      $("pm-iframe-mount").innerHTML = "";
       renderAll();
-      if (autoPlay) mountPlayer(id, true);
-      const activeEl = $("list-desk").querySelector(`[data-vid="${id}"]`);
-      if (activeEl) activeEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
 
-    function toggleDone(id, btnEl) {
-      if (state.completed[id]) {
-        delete state.completed[id];
-        Haptics.fire("toggleOff");
-      } else {
-        state.completed[id] = true;
-        Haptics.fire("complete");
-        if (btnEl) {
-          btnEl.classList.remove("pop-anim");
-          void btnEl.offsetWidth;
-          btnEl.classList.add("pop-anim");
-          celebrationBurst(btnEl);
-        }
-        showToast("Class marked complete");
-      }
-      saveState();
-      renderProgress();
-      renderStage();
-      renderPlaylist();
-    }
-
-    function toggleBookmark(id) {
-      if (state.bookmarks[id]) {
-        delete state.bookmarks[id];
-        Haptics.fire("toggleOff");
-        showToast("Bookmark removed");
-      } else {
-        state.bookmarks[id] = true;
-        Haptics.fire("toggleOn");
-        showToast("Class saved ★");
-      }
-      saveState();
-      renderStage();
-      renderPlaylist();
-    }
-
-    function insertText(ta, text) {
-      const s = ta.selectionStart ?? ta.value.length;
-      const e = ta.selectionEnd ?? ta.value.length;
-      ta.value = ta.value.slice(0, s) + text + ta.value.slice(e);
-      ta.focus();
-      ta.selectionStart = ta.selectionEnd = s + text.length;
-      ta.dispatchEvent(new Event("input"));
+    function toggleDone(id) {
+      if (state.completed[id]) { delete state.completed[id]; Haptics.fire("tap"); }
+      else { state.completed[id] = true; Haptics.fire("done"); toast("Class marked complete"); }
+      saveState(); renderAll();
     }
 
     function scheduleSave(fn) {
-      const badge = $("save-badge");
-      if (badge) { badge.textContent = "Saving..."; badge.classList.remove("ok"); }
+      const s = $("save-status");
+      if (s) { s.textContent = "Saving..."; s.style.color = "var(--text-muted)"; }
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => { fn(); saveState(); }, 260);
     }
 
-    // Bind Controls
-    $("btn-hero-play").addEventListener("click", () => {
-      Haptics.fire("select");
-      mountPlayer(state.currentId, true);
-    });
+    function downloadFile(name, content, type) {
+      const b = new Blob([content], { type });
+      const u = URL.createObjectURL(b);
+      const a = document.createElement("a");
+      a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 400);
+    }
 
-    $("btn-prev").addEventListener("click", () => {
-      const idx = getCurrent().n - 1;
-      if (idx > 0) selectVideo(VIDEOS[idx - 1].id, playerStarted);
-    });
-    $("btn-next").addEventListener("click", () => {
-      const idx = getCurrent().n - 1;
-      if (idx < VIDEOS.length - 1) selectVideo(VIDEOS[idx + 1].id, playerStarted);
-    });
-    $("btn-done").addEventListener("click", (e) => toggleDone(state.currentId, e.currentTarget));
-    $("btn-save").addEventListener("click", () => toggleBookmark(state.currentId));
-
-    $("btn-engine-std").addEventListener("click", () => {
-      Haptics.fire("tap");
-      state.engine = "standard";
-      saveState(); applyTheme();
-      if (playerStarted) mountPlayer(state.currentId, true);
-      showToast("Switched to Standard YouTube Player");
-    });
-    $("btn-engine-nc").addEventListener("click", () => {
-      Haptics.fire("tap");
-      state.engine = "nocookie";
-      saveState(); applyTheme();
-      if (playerStarted) mountPlayer(state.currentId, true);
-      showToast("Switched to Privacy Player");
-    });
-    $("btn-retry-nocookie").addEventListener("click", () => {
-      Haptics.fire("tap");
-      state.engine = "nocookie";
-      saveState(); applyTheme();
-      mountPlayer(state.currentId, true);
-    });
-    $("btn-auto-next").addEventListener("click", () => {
-      state.autoNext = !state.autoNext;
-      Haptics.fire(state.autoNext ? "toggleOn" : "toggleOff");
-      saveState(); applyTheme();
-    });
-
+    // Event bindings
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => { Haptics.fire("tap"); switchNav(b.dataset.nav); }));
+    $("btn-all-videos").addEventListener("click", () => { Haptics.fire("tap"); switchNav("videos"); });
     $("btn-haptics").addEventListener("click", () => {
-      state.haptics = !state.haptics;
-      saveState(); applyTheme();
-      if (state.haptics) Haptics.fire("toggleOn");
-      showToast(`Haptics ${state.haptics ? "ON" : "OFF"}`);
-    });
-    $("btn-mode").addEventListener("click", () => {
-      Haptics.fire("toggleOn");
-      state.mode = state.mode === "dark" ? "light" : "dark";
-      saveState(); applyTheme();
-    });
-    document.querySelectorAll(".seed-dot").forEach(dot => {
-      dot.addEventListener("click", () => {
-        Haptics.fire("select");
-        state.seed = dot.dataset.seed;
-        saveState(); applyTheme();
-        showToast(`Theme: ${dot.title}`);
-      });
+      state.haptics = !state.haptics; saveState(); renderAll();
+      if (state.haptics) Haptics.fire("ok");
+      toast(`Haptics ${state.haptics ? "ON" : "OFF"}`);
     });
 
-    $("btn-sidebar-toggle").addEventListener("click", () => {
+    $("videos-search").addEventListener("input", e => { vidQuery = e.target.value; renderVideos(); });
+    $("videos-clear").addEventListener("click", () => { vidQuery = ""; $("videos-search").value = ""; renderVideos(); });
+
+    document.querySelectorAll(".goal-pill").forEach(b => b.addEventListener("click", () => {
+      Haptics.fire("tap"); state.dailyGoal = Number(b.dataset.goal); saveState(); renderPlanner();
+      toast(`Target set to ${state.dailyGoal}/day`);
+    }));
+
+    // Player controls
+    $("pm-close").addEventListener("click", () => { Haptics.fire("tap"); closePlayer(); });
+    $("pm-prev").addEventListener("click", () => { const i = getById(state.currentId).n - 1; if (i > 0) openPlayer(VIDEOS[i - 1].id, pmTab); });
+    $("pm-next").addEventListener("click", () => { const i = getById(state.currentId).n - 1; if (i < VIDEOS.length - 1) openPlayer(VIDEOS[i + 1].id, pmTab); });
+    $("pm-done").addEventListener("click", () => toggleDone(state.currentId));
+    $("pm-save").addEventListener("click", () => {
+      const id = state.currentId;
+      if (state.bookmarks[id]) { delete state.bookmarks[id]; toast("Bookmark removed"); }
+      else { state.bookmarks[id] = true; toast("Class saved"); }
+      Haptics.fire("tap"); saveState(); renderAll();
+    });
+    $("pm-engine").addEventListener("click", () => {
+      state.privacyPlayer = !state.privacyPlayer; Haptics.fire("tap"); saveState();
+      renderPlayerMeta(); mountVideo(state.currentId);
+      toast(state.privacyPlayer ? "Switched to Privacy Player" : "Switched to Standard Player");
+    });
+
+    // Notes tabs
+    $("ntab-class").addEventListener("click", () => { Haptics.fire("tap"); pmTab = "class"; renderPlayerNotes(); });
+    $("ntab-my").addEventListener("click", () => { Haptics.fire("tap"); pmTab = "my"; renderPlayerNotes(); });
+    $("btn-cn-edit").addEventListener("click", () => { Haptics.fire("tap"); cnEditing = !cnEditing; renderPlayerNotes(); });
+    $("btn-cn-add").addEventListener("click", () => { Haptics.fire("tap"); cnEditing = true; renderPlayerNotes(); $("cn-editor").focus(); });
+    $("btn-cn-done").addEventListener("click", () => { Haptics.fire("ok"); cnEditing = false; renderPlayerNotes(); renderAll(); });
+    $("cn-editor").addEventListener("input", e => {
+      const v = e.target.value, id = state.currentId;
+      $("cn-words").textContent = `${v.trim() ? v.trim().split(/\s+/).length : 0} words`;
+      scheduleSave(() => { if (v.trim()) state.courseNotes[id] = v; else delete state.courseNotes[id]; });
+    });
+    $("btn-cn-md").addEventListener("click", () => {
+      const v = getById(state.currentId);
+      const md = `# Class ${v.n}: ${v.t}\n\nVideo: https://www.youtube.com/watch?v=${v.id}&list=${PLAYLIST_ID}\n\n## Class Notes\n\n${state.courseNotes[v.id] || "_No notes yet._"}\n\n## My Notes\n\n${state.myNotes[v.id] || "_Empty._"}\n`;
+      downloadFile(`eduteria-class-${v.n}.md`, md, "text/markdown;charset=utf-8");
+      toast(`Downloaded class ${v.n} notes`);
+    });
+
+    $("mn-editor").addEventListener("input", e => {
+      const v = e.target.value, id = state.currentId;
+      $("mn-chars").textContent = `${v.length} chars`;
+      scheduleSave(() => { if (v.trim()) state.myNotes[id] = v; else delete state.myNotes[id]; });
+    });
+    $("btn-ts").addEventListener("click", () => {
       Haptics.fire("tap");
-      sidebarHidden = !sidebarHidden;
-      $("playlist-sidebar").classList.toggle("is-collapsed", sidebarHidden);
-    });
-    $("btn-widen-notes").addEventListener("click", () => {
-      Haptics.fire("tap");
-      notesWide = !notesWide;
-      $("notes-card").classList.toggle("is-wide", notesWide);
-    });
-    $("btn-jump-active").addEventListener("click", () => {
-      Haptics.fire("tap");
-      const el = $("list-desk").querySelector(`[data-vid="${state.currentId}"]`);
-      if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
-    });
-
-    const onSearch = (val) => {
-      searchQuery = val;
-      if ($("search-desk").value !== val) $("search-desk").value = val;
-      if ($("search-mob").value !== val) $("search-mob").value = val;
-      renderPlaylist();
-    };
-    $("search-desk").addEventListener("input", e => onSearch(e.target.value));
-    $("search-mob").addEventListener("input", e => onSearch(e.target.value));
-    $("clear-desk").addEventListener("click", () => { Haptics.fire("tap"); onSearch(""); });
-
-    $("ntab-class").addEventListener("click", () => {
-      Haptics.fire("tap"); notesTab = "class-notes";
-      if (window.innerWidth < 1080) mobileTab = "class-notes";
-      syncResponsiveLayout(); renderNotes();
-    });
-    $("ntab-my").addEventListener("click", () => {
-      Haptics.fire("tap"); notesTab = "my-notes";
-      if (window.innerWidth < 1080) mobileTab = "my-notes";
-      syncResponsiveLayout(); renderNotes();
-    });
-    document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        Haptics.fire("tap");
-        mobileTab = btn.dataset.mtab;
-        if (mobileTab !== "playlist") notesTab = mobileTab;
-        syncResponsiveLayout(); renderNotes();
-      });
-    });
-
-    $("btn-edit-class").addEventListener("click", () => {
-      Haptics.fire("tap"); editingClass = !editingClass; renderNotes();
-      if (editingClass) $("editor-class").focus();
-    });
-    $("btn-empty-paste").addEventListener("click", () => {
-      Haptics.fire("tap"); editingClass = true; renderNotes(); $("editor-class").focus();
-    });
-    $("btn-done-edit").addEventListener("click", () => {
-      Haptics.fire("toggleOn"); editingClass = false; renderNotes(); renderStage(); renderPlaylist();
-    });
-    $("editor-class").addEventListener("input", (e) => {
-      const val = e.target.value;
-      const vid = state.currentId;
-      $("count-class").textContent = `${wordCount(val)} words`;
-      scheduleSave(() => {
-        if (val.trim()) state.courseNotes[vid] = val; else delete state.courseNotes[vid];
-        renderStage(); renderPlaylist();
-      });
-    });
-    document.querySelectorAll("[data-md]").forEach(btn => {
-      btn.addEventListener("click", () => { Haptics.fire("tap"); insertText($("editor-class"), btn.dataset.md); });
-    });
-
-    $("editor-my").addEventListener("input", (e) => {
-      const val = e.target.value;
-      const vid = state.currentId;
-      $("count-my").textContent = `${val.length} chars`;
-      scheduleSave(() => {
-        if (val.trim()) state.myNotes[vid] = val; else delete state.myNotes[vid];
-        renderPlaylist();
-      });
-    });
-    $("btn-insert-ts").addEventListener("click", () => {
-      Haptics.fire("select");
-      const ts = fmtTime(getCurrentTimestamp());
-      const ta = $("editor-my");
+      let sec = 0;
+      try { if (ytPlayer && ytPlayer.getCurrentTime) sec = Math.floor(ytPlayer.getCurrentTime() || 0); } catch {}
+      const ta = $("mn-editor");
       const pre = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
-      insertText(ta, `${pre}[${ts}] `);
-      showToast(`Timestamp [${ts}] added`);
+      ta.value += `${pre}[${fmtTime(sec)}] `;
+      ta.focus();
+      ta.dispatchEvent(new Event("input"));
     });
-    document.querySelectorAll("[data-tag]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        Haptics.fire("tap");
-        const ta = $("editor-my");
-        const pre = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
-        insertText(ta, pre + btn.dataset.tag);
-      });
+    document.querySelectorAll("[data-qtag]").forEach(b => b.addEventListener("click", () => {
+      Haptics.fire("tap");
+      const ta = $("mn-editor");
+      const pre = ta.value && !ta.value.endsWith("\n") ? "\n" : "";
+      ta.value += pre + b.dataset.qtag; ta.focus(); ta.dispatchEvent(new Event("input"));
+    }));
+    $("btn-mn-copy").addEventListener("click", async () => {
+      const t = $("mn-editor").value;
+      if (!t.trim()) return toast("No notes to copy");
+      try { await navigator.clipboard.writeText(t); toast("Notes copied"); } catch { toast("Copy unavailable"); }
     });
-    $("btn-copy-my").addEventListener("click", async () => {
-      const txt = $("editor-my").value;
-      if (!txt.trim()) { showToast("No personal notes to copy"); return; }
-      try { await navigator.clipboard.writeText(txt); Haptics.fire("toggleOn"); showToast("Copied ✓"); }
-      catch { showToast("Copy unavailable"); }
-    });
-    $("btn-clear-my").addEventListener("click", () => {
+    $("btn-mn-clear").addEventListener("click", () => {
       if (!(state.myNotes[state.currentId] || "").trim()) return;
-      if (!confirm("Clear your personal notes for this class?")) return;
-      Haptics.fire("toggleOff");
-      delete state.myNotes[state.currentId];
-      saveState(); renderNotes(); renderPlaylist();
-    });
-    $("btn-dl-md").addEventListener("click", () => {
-      Haptics.fire("select");
-      const v = getCurrent();
-      const md = `# Class ${v.n}: ${v.t}\n\nVideo: https://www.youtube.com/watch?v=${v.id}&list=${PLAYLIST_ID}\nDuration: ${v.dur}\n\n## Class Notes\n\n${state.courseNotes[v.id] || "_Not added yet._"}\n\n## My Notes\n\n${state.myNotes[v.id] || "_Empty._"}\n`;
-      dlFile(`eduteria-class-${v.n}.md`, md, "text/markdown;charset=utf-8");
-      showToast(`Saved eduteria-class-${v.n}.md`);
+      if (!confirm("Clear personal notes for this class?")) return;
+      delete state.myNotes[state.currentId]; saveState(); renderPlayerNotes(); renderAll();
     });
 
-    // Backup Modal
-    const openModal = () => {
+    // Backup modal
+    const openBackup = () => {
       Haptics.fire("tap");
-      $("st-done").textContent = VIDEOS.filter(v => state.completed[v.id]).length;
-      $("st-notes").textContent = VIDEOS.filter(v => hasNotes(v.id)).length;
-      $("st-saved").textContent = VIDEOS.filter(v => state.bookmarks[v.id]).length;
+      $("bk-done").textContent = VIDEOS.filter(v => state.completed[v.id]).length;
+      $("bk-notes").textContent = VIDEOS.filter(v => hasNote(v.id)).length;
+      $("bk-saved").textContent = VIDEOS.filter(v => state.bookmarks[v.id]).length;
       $("modal-backup").classList.add("open");
     };
-    $("btn-backup").addEventListener("click", openModal);
-    $("btn-close-backup").addEventListener("click", () => { Haptics.fire("tap"); $("modal-backup").classList.remove("open"); });
+    $("btn-open-backup").addEventListener("click", openBackup);
+    $("btn-complete-book").addEventListener("click", openBackup);
+    $("btn-close-backup").addEventListener("click", () => $("modal-backup").classList.remove("open"));
     $("modal-backup").addEventListener("click", e => { if (e.target === $("modal-backup")) $("modal-backup").classList.remove("open"); });
-
-    $("btn-export-json").addEventListener("click", () => {
-      Haptics.fire("select");
-      dlFile("eduteria-backup.json", JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2), "application/json");
-      showToast("Backup downloaded!");
+    $("btn-export").addEventListener("click", () => {
+      downloadFile("eduteria-study-backup.json", JSON.stringify({ ...state, exportedAt: new Date().toISOString() }, null, 2), "application/json");
+      toast("Backup downloaded");
     });
-    $("input-import-json").addEventListener("change", (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
+    $("input-import").addEventListener("change", e => {
+      const f = e.target.files?.[0]; if (!f) return;
       const r = new FileReader();
       r.onload = () => {
         try {
@@ -2700,39 +1803,36 @@
           if (d.bookmarks) state.bookmarks = { ...state.bookmarks, ...d.bookmarks };
           if (d.courseNotes) state.courseNotes = { ...state.courseNotes, ...d.courseNotes };
           if (d.myNotes) state.myNotes = { ...state.myNotes, ...d.myNotes };
-          if (d.currentId && VIDEOS.some(v => v.id === d.currentId)) state.currentId = d.currentId;
-          saveState(); renderAll(); openModal(); Haptics.fire("complete");
-          showToast("Backup imported ✓");
-        } catch {
-          Haptics.fire("error");
-          showToast("Invalid JSON file");
-        }
+          if (d.dailyGoal) state.dailyGoal = d.dailyGoal;
+          saveState(); renderAll(); openBackup(); toast("Backup restored");
+        } catch { toast("Invalid JSON file"); }
       };
-      r.readAsText(f);
-      e.target.value = "";
+      r.readAsText(f); e.target.value = "";
     });
-    $("btn-reset-all").addEventListener("click", () => {
-      if (!confirm("Reset all saved progress, bookmarks, and notes?")) return;
-      Haptics.fire("error");
-      state = defaultState();
-      saveState(); renderAll(); openModal();
-      showToast("Local data reset");
+    $("btn-reset").addEventListener("click", () => {
+      if (!confirm("Reset all saved progress and notes?")) return;
+      state = defaultState(); saveState(); renderAll(); openBackup(); toast("All local data reset");
     });
 
-    // Keyboard shortcuts
-    document.addEventListener("keydown", (e) => {
-      const tag = (e.target.tagName || "").toLowerCase();
-      if (tag === "input" || tag === "textarea" || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.key === "[") { const i = getCurrent().n - 1; if (i > 0) selectVideo(VIDEOS[i - 1].id, playerStarted); }
-      else if (e.key === "]") { const i = getCurrent().n - 1; if (i < VIDEOS.length - 1) selectVideo(VIDEOS[i + 1].id, playerStarted); }
-      else if (e.key === "m" || e.key === "M") toggleDone(state.currentId, $("btn-done"));
-      else if (e.key === "/") { e.preventDefault(); if (window.innerWidth >= 1080) $("search-desk").focus(); else { mobileTab = "playlist"; syncResponsiveLayout(); $("search-mob").focus(); } }
+    // Escape closes modals
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if ($("modal-backup").classList.contains("open")) $("modal-backup").classList.remove("open");
+        else if (pmOpen) closePlayer();
+      }
     });
 
-    window.addEventListener("resize", syncResponsiveLayout);
+    // Auto-advance hero carousel every 5.5s when on Home & modal closed
+    heroTimer = setInterval(() => {
+      if (activeNav === "home" && !pmOpen) {
+        const len = getFeaturedList().length;
+        heroIdx = (heroIdx + 1) % len;
+        renderHero();
+      }
+    }, 5500);
 
-    // Boot!
-    loadYouTubeApi();
+    // Boot
+    loadYtApi();
     renderAll();
   </script>
 </body>
